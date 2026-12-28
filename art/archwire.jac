@@ -22,4 +22,6 @@ graph import {
     paint --> effects { OUT }
     paint --> music { * }
     paint --> sound { * }
+    paint --> kept { * }
+    foes --> kept { eye }
 }

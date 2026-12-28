@@ -72,3 +72,10 @@ node Back(Component) {
 }
 
 sem Back.land = "It is seen only from that kingdom.";
+
+node Critter(Component) {
+    has kind: str = "flutter",
+        roam: float = 3.0;
+}
+
+sem Critter.kind = "flutter, which flies off as Wick comes, or eel, which circles.";

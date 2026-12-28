@@ -44,6 +44,7 @@ obj Wick(Rules) {
         foes: Foes | None = None,
         boss: Boss | None = None,
         finds: Finds | None = None,
+        life: Life | None = None,
         screen: Screen | None = None,
         camera: Side = Side(),
         land: str = "root",

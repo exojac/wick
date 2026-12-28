@@ -132,7 +132,10 @@ impl Bot.step(kind: str, x: float, y: float) {
     if hero.clinging and self.jumped < -3 and y > hy - 0.5 {
         self.jumped = 15;
     }
-    if kind in ["clear", "boss"] and not run.grounded and hy < y - 0.6 and hero.spare
+    if kind in ["clear", "boss"]
+        and not run.grounded
+        and hy < y - 0.6
+        and hero.spare
         and self.jumped < -3
         and "updraft" in rules.tale.skills
     {

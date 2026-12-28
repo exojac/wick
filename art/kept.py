@@ -1,0 +1,204 @@
+"""Art kept in the files of other tools, as an artist would hand it over: an Aseprite
+butterfly, a Photoshop mural and a Spine eel."""
+import json, struct, zlib
+from paint import *
+
+RAW = os.path.join(OUT, "kept")
+
+
+def rgba(s):
+    return (np.concatenate([np.clip(spread(s.rgb, s.a), 0, 1), np.clip(s.a, 0, 1)[..., None]], -1) * 255 + 0.5).astype(np.uint8)
+
+
+def aseprite():
+    """A butterfly of light: two layers, a tag that flaps and one that rests."""
+    w, h, n = 96, 84, 8
+    frames = []
+    for f in range(n):
+        t = f / 6
+        open_ = abs(math.cos(math.pi * t)) if f < 6 else (0.25, 0.16)[f - 6]
+        wing = Sheet(w, h)
+        for sd in (-1, 1):
+            for (px, py, r1, r2, a) in ((20, -15, 21, 14, -0.5), (15, 12, 14, 10, 0.6)):
+                o = curve([(48 + sd * (px * open_ + math.cos(q) * r1 * open_ * math.cos(a) - math.sin(q) * r2 * math.sin(a) * open_), 42 + py + math.cos(q) * r1 * math.sin(a) + math.sin(q) * r2 * math.cos(a)) for q in np.linspace(0, 6.28, 12)[:-1]])
+                wing.solid(o, [hexc(c) for c in ("#2a6ab0", "#5fc4ee", "#c8f6ff", "#ffffff")], round_=9, brush=1, rough=0, up=0.6)
+        body = Sheet(w, h)
+        body.solid(stroke([(48, 26), (48, 44), (48, 60)], 7, lambda v: math.sin(math.pi * min(1, 0.2 + v * 0.8))), [hexc("#122038"), hexc("#2a4468"), hexc("#7fb0d8")], round_=4, brush=0, rough=0)
+        for sd in (-1, 1):
+            strokes(body, [stroke([(48, 28), (48 + sd * 5, 18), (48 + sd * 10, 14)], 2, (1, 0.5))], [hexc("#2a4468")])
+        frames.append((wing, body))
+    def chunk(kind, data):
+        return struct.pack("<IH", len(data) + 6, kind) + data
+    def text(t):
+        b = t.encode()
+        return struct.pack("<H", len(b)) + b
+    out = b""
+    for f, layers in enumerate(frames):
+        ch = []
+        if f == 0:
+            for name in ("wings", "body"):
+                ch.append(chunk(0x2004, struct.pack("<HHHHHHB3x", 1, 0, 0, 0, 0, 0, 255) + text(name)))
+            tags = [("fly", 0, 5), ("rest", 6, 7)]
+            ch.append(chunk(0x2018, struct.pack("<H8x", len(tags)) + b"".join(struct.pack("<HHBH6x3xx", a, b, 0, 0) + text(t) for t, a, b in tags)))
+            ch.append(chunk(0x2022, struct.pack("<III", 1, 2, 0) + text("pivot") + struct.pack("<IiiII", 0, 0, 0, w, h) + struct.pack("<ii", 48, 44)))
+            ch.append(chunk(0x2022, struct.pack("<III", 1, 0, 0) + text("body") + struct.pack("<IiiII", 0, 38, 20, 20, 44)))
+        for k, s in enumerate(layers):
+            px = rgba(s)
+            ys, xs = np.where(px[..., 3] > 0)
+            y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+            c = px[y0:y1, x0:x1]
+            ch.append(chunk(0x2005, struct.pack("<HhhBHh5x", k, int(x0), int(y0), 255, 2, 0) + struct.pack("<HH", c.shape[1], c.shape[0]) + zlib.compress(c.tobytes())))
+            if f == 3 and k == 0:
+                ch.append(chunk(0x2020, struct.pack("<I", 1) + text("flap")))
+        body = b"".join(ch)
+        out += struct.pack("<IHHH2xI", len(body) + 16, 0xF1FA, len(ch), 60 if f < 6 else 700, len(ch)) + body
+    head = struct.pack("<IHHHHHIH8xB3xHBBhhHH84x", 128 + len(out), 0xA5E0, n, w, h, 32, 1, 60, 0, 0, 1, 1, 0, 0, 0, 0)
+    open(os.path.join(RAW, "flutter.aseprite"), "wb").write(head + out)
+
+
+def packbits(row):
+    out, i = b"", 0
+    row = bytes(row)
+    while i < len(row):
+        j = i
+        while j + 1 < len(row) and row[j + 1] == row[i] and j - i < 127:
+            j += 1
+        if j - i >= 2:
+            out += bytes([257 - (j - i + 1), row[i]])
+            i = j + 1
+            continue
+        k = i
+        while k < len(row) and k - i < 128 and not (k + 2 < len(row) and row[k] == row[k + 1] == row[k + 2]):
+            k += 1
+        out += bytes([k - i - 1]) + row[i:k]
+        i = k
+    return out
+
+
+def psd():
+    """A mural of the light being carried down, in five layers."""
+    w, h = 900, 640
+    pal = [hexc(c) for c in ("#0a1530", "#1a3360", "#3a6a98", "#7fb4cc", "#dff6ee")]
+    gold = [hexc(c) for c in ("#4a2c10", "#a06a24", "#e8b454", "#fff0b8")]
+    slab = Sheet(w, h)
+    slab.solid(curve([(20, 40), (450, 14), (880, 40), (890, 330), (872, 612), (450, 630), (28, 608), (10, 320)]), pal[:4], round_=36, grain=60, rough=0.3, seed=3, brush=5, up=0.2, tone=-0.1)
+    frame_ = Sheet(w, h)
+    for (inset, wd) in ((44, 16), (74, 6)):
+        o = [(inset, inset + 10), (w - inset, inset + 10), (w - inset, h - inset), (inset, h - inset), (inset, inset + 10)]
+        for a, b in zip(o, o[1:]):
+            frame_.solid(stroke([a, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), b], wd, (1, 1)), gold, round_=wd / 2, brush=1, rough=0.1, tone=-0.08)
+    figures = Sheet(w, h)
+    for k in range(6):
+        x = 170 + k * 112
+        s_ = 1 - 0.10 * abs(k - 2.5)
+        figures.solid(curve([(x, 330 - 40 * s_), (x + 34 * s_, 400), (x + 50 * s_, 540), (x - 50 * s_, 540), (x - 34 * s_, 400)]), [pal[0], pal[1], pal[2]], round_=20, brush=2, rough=0.1, seed=k)
+        figures.solid(curve([(x + 24 * math.cos(q), 300 - 30 * s_ + 28 * math.sin(q)) for q in np.linspace(0, 6.28, 10)[:-1]]), [pal[2], pal[3], pal[4]], round_=16, brush=1, rough=0)
+    flames = Sheet(w, h)
+    for k in range(6):
+        x = 170 + k * 112
+        s_ = 1 - 0.10 * abs(k - 2.5)
+        y = 262 - 30 * s_
+        flames.solid(curve([(x, y - 74), (x + 20, y - 22), (x + 15, y + 6), (x - 15, y + 6), (x - 20, y - 22)]), [hexc(c) for c in ("#c8480c", "#ff9a34", "#ffd878", "#fffbe0")], round_=14, brush=1, rough=0)
+    light = Sheet(w, h)
+    yy, xx = np.mgrid[0:h, 0:w]
+    g = np.zeros((h, w))
+    for k in range(6):
+        g += np.exp(-(((xx - 170 - k * 112) / 80) ** 2 + ((yy - 210) / 80) ** 2))
+    light.rgb[:] = hexc("#ffb050")
+    light.a = np.clip(g * 0.5, 0, 0.8)
+    layers = [("Slab", slab, 255, b"norm"), ("Frame", frame_, 255, b"norm"), ("Carriers", figures, 235, b"norm"), ("Flames", flames, 255, b"norm"), ("Glow", light, 200, b"scrn")]
+    recs, chans = b"", b""
+    for (name, s, op, blend) in layers:
+        px = rgba(s)
+        ys, xs = np.where(px[..., 3] > 0)
+        y0, y1, x0, x1 = int(ys.min()), int(ys.max()) + 1, int(xs.min()), int(xs.max()) + 1
+        c = px[y0:y1, x0:x1]
+        parts = []
+        for cid, lane in ((-1, 3), (0, 0), (1, 1), (2, 2)):
+            rows = [packbits(r) for r in c[..., lane]]
+            parts.append((cid, struct.pack(">H", 1) + b"".join(struct.pack(">H", len(r)) for r in rows) + b"".join(rows)))
+        nm = name.encode()
+        nm = bytes([len(nm)]) + nm
+        nm += b"\0" * (-len(nm) % 4)
+        uni = name.encode("utf-16-be")
+        luni = b"8BIMluni" + struct.pack(">I", 4 + len(uni) + (len(uni) % 4 and 2)) + struct.pack(">I", len(name)) + uni + (b"\0\0" if len(uni) % 4 else b"")
+        extra = struct.pack(">I", 0) + struct.pack(">I", 0) + nm + luni
+        recs += struct.pack(">iiiiH", y0, x0, y1, x1, 4) + b"".join(struct.pack(">hI", cid, len(d)) for cid, d in parts) + b"8BIM" + blend + bytes([op, 0, 0, 0]) + struct.pack(">I", len(extra)) + extra
+        chans += b"".join(d for _, d in parts)
+    info = struct.pack(">h", len(layers)) + recs + chans
+    info += b"\0" * (len(info) % 2)
+    mask = struct.pack(">I", len(info)) + info + struct.pack(">I", 0)
+    flat = np.zeros((h, w, 3), np.uint8)
+    out = b"8BPS" + struct.pack(">H6xHIIHH", 1, 3, h, w, 8, 3) + struct.pack(">I", 0) + struct.pack(">I", 0) + struct.pack(">I", len(mask)) + mask + struct.pack(">H", 0) + flat.transpose(2, 0, 1).tobytes()
+    open(os.path.join(RAW, "mural.psd"), "wb").write(out)
+
+
+def spine():
+    """An eel: one mesh bent by a chain of bones, fins on its bones, and two clips."""
+    L, H, N = 760, 130, 9
+    s = Sheet(L, H)
+    prof = lambda v: math.sin(math.pi * min(1, 0.10 + v * 0.9)) ** 0.6 * (1 - 0.55 * v)
+    s.solid(stroke([(26, 65), (L * 0.35, 65), (L * 0.7, 65), (L - 8, 65)], 104, lambda v: prof(1 - v) if False else prof(v)), [hexc(c) for c in ("#0a1530", "#17406e", "#2c86a8", "#86dcd8", "#eafff6")], light=(-0.2, -0.95), round_=40, grain=30, rough=0.1, brush=2, up=0.9)
+    for k in range(16):
+        x = 90 + k * 40
+        strokes(s, [stroke([(x, 65 - 40 * prof(x / L)), (x + 12, 65), (x, 65 + 34 * prof(x / L))], 4, lambda v: math.sin(math.pi * v))], [hexc("#17406e")], 3)
+    from foes import eye
+    eye(s, 74, 52, 9, hexc("#ffe08a"))
+    fin = Sheet(120, 110)
+    fin.solid(curve([(10, 100), (40, 30), (100, 6), (92, 54), (60, 96)]), [hexc(c) for c in ("#123a66", "#2c86a8", "#a8f0e8")], round_=12, brush=1, rough=0.1)
+    for k in range(5):
+        strokes(fin, [stroke([(16, 98), (50, 60 - k * 4), (96, 14 + k * 16)], 3, (1, 0.3))], [hexc("#123a66")], 3)
+    page = np.zeros((256, 1024, 4), np.uint8)
+    page[4:4 + H, 4:4 + L] = rgba(s)
+    f = rgba(fin)
+    turned = np.rot90(f, 1)
+    page[4:4 + turned.shape[0], 800:800 + turned.shape[1]] = turned
+    Image.fromarray(page, "RGBA").save(os.path.join(RAW, "eel.png"))
+    open(os.path.join(RAW, "eel.atlas"), "w").write(f"eel.png\nsize:1024,256\nfilter:Linear,Linear\nbody\nbounds:4,4,{L},{H}\nfin\nbounds:800,4,120,110\nrotate:90\n")
+    seg = (L - 60) / N
+    bones = [dict(name="root")]
+    for k in range(N):
+        b = dict(name=f"seg{k}", parent="root" if k == 0 else f"seg{k - 1}")
+        b["x"] = L / 2 - 30 if k == 0 else -seg
+        bones.append(b)
+    bones.append(dict(name="fin", parent="seg2", y=20))
+    bones.append(dict(name="fin_low", parent="seg3", y=-16, scaleY=-1))
+    cols, rows = 19, 3
+    uvs, verts, tris = [], [], []
+    for i in range(cols):
+        for j in range(rows):
+            u, v = i / (cols - 1), j / (rows - 1)
+            uvs += [round(u, 4), round(v, 4)]
+            x, y = L / 2 - u * L, H / 2 - v * H
+            t = max(0, min(N - 1.001, (L / 2 - 30 - x) / seg))
+            k = int(t)
+            fr = t - k
+            row = []
+            for b, sh in ((k, 1 - fr), (k + 1, fr)):
+                if sh > 0.001 and b < N:
+                    row += [b + 1, round(x - (L / 2 - 30 - b * seg), 2), round(y, 2), round(sh, 4)]
+            verts += [len(row) // 4] + row
+    for i in range(cols - 1):
+        for j in range(rows - 1):
+            a = i * rows + j
+            tris += [a, a + 1, a + rows, a + rows, a + 1, a + rows + 1]
+    def swim(length, amp):
+        out = {}
+        for k in range(N):
+            keys = []
+            for q in range(5):
+                t = q / 4 * length
+                keys.append(dict(time=round(t, 4), value=round(amp * (0.4 + k * 0.13) * math.sin(q / 4 * 2 * math.pi - k * 0.85), 3)))
+            for a, b in zip(keys, keys[1:]):
+                d = b["time"] - a["time"]
+                a["curve"] = [a["time"] + d * 0.36, a["value"], b["time"] - d * 0.36, b["value"]]
+            out[f"seg{k}"] = dict(rotate=keys)
+        out["fin"] = dict(rotate=[dict(value=-12), dict(time=length / 2, value=16), dict(time=length, value=-12)])
+        return out
+    data = dict(skeleton=dict(spine="4.1.0", width=L, height=H), bones=bones, slots=[dict(name="fin_low", bone="fin_low", attachment="fin"), dict(name="body", bone="root", attachment="body"), dict(name="fin", bone="fin", attachment="fin")], skins=[dict(name="default", attachments=dict(body=dict(body=dict(type="mesh", uvs=uvs, vertices=verts, triangles=tris, hull=2 * cols, width=L, height=H)), fin=dict(fin=dict(x=20, y=36, width=120, height=110)), fin_low=dict(fin=dict(x=20, y=36, scaleX=0.8, scaleY=0.8, width=120, height=110))))], animations=dict(swim=dict(bones=swim(1.8, 13), events=[dict(time=0.9, name="Turn Over")]), dart=dict(bones=swim(0.7, 20))), events={"Turn Over": {}})
+    json.dump(data, open(os.path.join(RAW, "eel.json"), "w"))
+
+
+if __name__ == "__main__":
+    os.makedirs(RAW, exist_ok=True)
+    aseprite(); psd(); spine()

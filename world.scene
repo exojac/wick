@@ -65,6 +65,206 @@ haze = 0.0
 order = -1
 
 [[entity]]
+id = "flutter"
+name = "flutter"
+at = [-10.0, 2.2, -0.15]
+size = [0.5, 0.5, 1.0]
+
+[entity.Sprite]
+sheet = "kept/flutter"
+clip = "fly"
+lit = 0.25
+shine = 0.35
+haze = 0.2
+order = 7
+
+[entity.Animator]
+
+[entity.Critter]
+kind = "flutter"
+roam = 2.2
+
+[[entity]]
+id = "flutter-2"
+name = "flutter-2"
+at = [-2.5, 1.9, -0.15]
+size = [0.5, 0.5, 1.0]
+
+[entity.Sprite]
+sheet = "kept/flutter"
+clip = "fly"
+lit = 0.25
+shine = 0.35
+haze = 0.2
+order = 7
+
+[entity.Animator]
+
+[entity.Critter]
+kind = "flutter"
+roam = 2.2
+
+[[entity]]
+id = "flutter-3"
+name = "flutter-3"
+at = [3.6, 1.8, -0.15]
+size = [0.5, 0.5, 1.0]
+
+[entity.Sprite]
+sheet = "kept/flutter"
+clip = "fly"
+lit = 0.25
+shine = 0.35
+haze = 0.2
+order = 7
+
+[entity.Animator]
+
+[entity.Critter]
+kind = "flutter"
+roam = 2.2
+
+[[entity]]
+id = "flutter-4"
+name = "flutter-4"
+at = [13.6, 3.2, -0.15]
+size = [0.5, 0.5, 1.0]
+
+[entity.Sprite]
+sheet = "kept/flutter"
+clip = "fly"
+lit = 0.25
+shine = 0.35
+haze = 0.2
+order = 7
+
+[entity.Animator]
+
+[entity.Critter]
+kind = "flutter"
+roam = 2.2
+
+[[entity]]
+id = "flutter-5"
+name = "flutter-5"
+at = [31.0, 2.4, -0.15]
+size = [0.5, 0.5, 1.0]
+
+[entity.Sprite]
+sheet = "kept/flutter"
+clip = "fly"
+lit = 0.25
+shine = 0.35
+haze = 0.2
+order = 7
+
+[entity.Animator]
+
+[entity.Critter]
+kind = "flutter"
+roam = 2.2
+
+[[entity]]
+id = "flutter-6"
+name = "flutter-6"
+at = [35.2, 5.2, -0.15]
+size = [0.5, 0.5, 1.0]
+
+[entity.Sprite]
+sheet = "kept/flutter"
+clip = "fly"
+lit = 0.25
+shine = 0.35
+haze = 0.2
+order = 7
+
+[entity.Animator]
+
+[entity.Critter]
+kind = "flutter"
+roam = 2.2
+
+[[entity]]
+id = "flutter-7"
+name = "flutter-7"
+at = [58.8, 2.8, -0.15]
+size = [0.5, 0.5, 1.0]
+
+[entity.Sprite]
+sheet = "kept/flutter"
+clip = "fly"
+lit = 0.25
+shine = 0.35
+haze = 0.2
+order = 7
+
+[entity.Animator]
+
+[entity.Critter]
+kind = "flutter"
+roam = 2.2
+
+[[entity]]
+id = "flutter-8"
+name = "flutter-8"
+at = [63.6, 3.0, -0.15]
+size = [0.5, 0.5, 1.0]
+
+[entity.Sprite]
+sheet = "kept/flutter"
+clip = "fly"
+lit = 0.25
+shine = 0.35
+haze = 0.2
+order = 7
+
+[entity.Animator]
+
+[entity.Critter]
+kind = "flutter"
+roam = 2.2
+
+[[entity]]
+id = "flutter-9"
+name = "flutter-9"
+at = [75.0, 2.4, -0.15]
+size = [0.5, 0.5, 1.0]
+
+[entity.Sprite]
+sheet = "kept/flutter"
+clip = "fly"
+lit = 0.25
+shine = 0.35
+haze = 0.2
+order = 7
+
+[entity.Animator]
+
+[entity.Critter]
+kind = "flutter"
+roam = 2.2
+
+[[entity]]
+id = "flutter-10"
+name = "flutter-10"
+at = [102.0, 2.6, -0.15]
+size = [0.5, 0.5, 1.0]
+
+[entity.Sprite]
+sheet = "kept/flutter"
+clip = "fly"
+lit = 0.25
+shine = 0.35
+haze = 0.2
+order = 7
+
+[entity.Animator]
+
+[entity.Critter]
+kind = "flutter"
+roam = 2.2
+
+[[entity]]
 id = "root-far"
 name = "root-far"
 at = [-74.7778, 4.0, 60.0]
@@ -5496,6 +5696,63 @@ alpha = 0.25
 add = 1.0
 lit = 0.0
 haze = 0.0
+
+[[entity]]
+id = "mural"
+name = "mural"
+at = [122.2, -18.6, 2.6]
+size = [0.72, 0.72, 0.1]
+
+[entity.Instance]
+scene = "kept/mural"
+
+[[entity]]
+id = "muralglow"
+name = "muralglow"
+at = [122.2, -17.6, 1.2]
+
+[entity.Light]
+color = [1.0, 0.7, 0.35]
+power = 14.0
+reach = 5.0
+
+[[entity]]
+id = "eel"
+name = "eel"
+at = [143.0, -26.6, 0.5]
+size = [0.62, 0.62, 1.0]
+
+[entity.Puppet]
+puppet = "kept/eel"
+lit = 0.9
+shine = 0.4
+order = -1
+
+[entity.Animator]
+clip = "swim"
+
+[entity.Critter]
+kind = "eel"
+roam = 5.6
+
+[[entity]]
+id = "eel-2"
+name = "eel-2"
+at = [171.5, -29.0, 0.5]
+size = [0.62, 0.62, 1.0]
+
+[entity.Puppet]
+puppet = "kept/eel"
+lit = 0.9
+shine = 0.4
+order = -1
+
+[entity.Animator]
+clip = "swim"
+
+[entity.Critter]
+kind = "eel"
+roam = 6.0
 
 [[entity]]
 id = "sign-6"
@@ -11370,6 +11627,126 @@ alpha = 0.25
 add = 1.0
 lit = 0.0
 haze = 0.0
+
+[[entity]]
+id = "flutter-11"
+name = "flutter-11"
+at = [333.0, 9.6, -0.15]
+size = [0.6, 0.6, 1.0]
+
+[entity.Sprite]
+sheet = "kept/flutter"
+clip = "fly"
+lit = 0.25
+shine = 0.35
+haze = 0.2
+order = 7
+
+[entity.Animator]
+
+[entity.Critter]
+kind = "flutter"
+roam = 2.6
+
+[[entity]]
+id = "flutter-12"
+name = "flutter-12"
+at = [338.0, 10.2, -0.15]
+size = [0.6, 0.6, 1.0]
+
+[entity.Sprite]
+sheet = "kept/flutter"
+clip = "fly"
+lit = 0.25
+shine = 0.35
+haze = 0.2
+order = 7
+
+[entity.Animator]
+
+[entity.Critter]
+kind = "flutter"
+roam = 2.6
+
+[[entity]]
+id = "flutter-13"
+name = "flutter-13"
+at = [341.0, 9.4, -0.15]
+size = [0.6, 0.6, 1.0]
+
+[entity.Sprite]
+sheet = "kept/flutter"
+clip = "fly"
+lit = 0.25
+shine = 0.35
+haze = 0.2
+order = 7
+
+[entity.Animator]
+
+[entity.Critter]
+kind = "flutter"
+roam = 2.6
+
+[[entity]]
+id = "flutter-14"
+name = "flutter-14"
+at = [348.0, 11.0, -0.15]
+size = [0.6, 0.6, 1.0]
+
+[entity.Sprite]
+sheet = "kept/flutter"
+clip = "fly"
+lit = 0.25
+shine = 0.35
+haze = 0.2
+order = 7
+
+[entity.Animator]
+
+[entity.Critter]
+kind = "flutter"
+roam = 2.6
+
+[[entity]]
+id = "flutter-15"
+name = "flutter-15"
+at = [351.0, 10.2, -0.15]
+size = [0.6, 0.6, 1.0]
+
+[entity.Sprite]
+sheet = "kept/flutter"
+clip = "fly"
+lit = 0.25
+shine = 0.35
+haze = 0.2
+order = 7
+
+[entity.Animator]
+
+[entity.Critter]
+kind = "flutter"
+roam = 2.6
+
+[[entity]]
+id = "flutter-16"
+name = "flutter-16"
+at = [356.0, 11.4, -0.15]
+size = [0.6, 0.6, 1.0]
+
+[entity.Sprite]
+sheet = "kept/flutter"
+clip = "fly"
+lit = 0.25
+shine = 0.35
+haze = 0.2
+order = 7
+
+[entity.Animator]
+
+[entity.Critter]
+kind = "flutter"
+roam = 2.6
 
 [[entity]]
 id = "gate-in"

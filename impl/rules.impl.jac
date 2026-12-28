@@ -59,6 +59,8 @@ impl Wick._start(stage: Stage) {
     finds.begin(stage);
     (self.hero, self.foes, self.boss, self.finds) = (hero, foes, boss, finds);
     self.screen = Screen(tale, tale.health);
+    self.life = Life(hero);
+    self.life.begin(stage);
     if tale.home {
         hero.resting = tale.home;
     }
@@ -200,6 +202,9 @@ impl Wick.tick(stage: Stage, pad: Pad) {
     finds.tick(stage, pad);
     foes.tick(stage);
     boss.tick(stage);
+    if self.life is not None {
+        self.life.tick(stage);
+    }
     self.near = finds.near;
     self._where(stage);
     self._seasons(stage);

@@ -18,6 +18,7 @@ glob world: Level = Level(
         schema[Tyrant](),
         schema[Frame](),
         schema[Back](),
+        schema[Critter](),
     ],
     looks=LOOKS,
 );

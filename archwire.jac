@@ -3,7 +3,7 @@ graph layers {
     layer lore { parts | tale | lands | looks; }
 
     """Everyone and everything that moves by the rules."""
-    layer cast { hero | foes | boss | finds; }
+    layer cast { hero | foes | boss | finds | life; }
 
     screen | rules | main | trial | page;
 }
@@ -35,6 +35,7 @@ graph import {
         Tyrant,
         Frame,
         Back,
+        Critter,
     }
     looks ++> main { LOOKS }
     tale ++> hero { Tale, STEP, HEAL }
@@ -48,6 +49,9 @@ graph import {
     foes ++> rules { Foes }
     boss ++> rules { Boss, LIFE }
     finds ++> rules { Finds }
+    tale ++> life { STEP }
+    hero ++> life { Hero }
+    life ++> rules { Life }
     screen ++> rules { Screen }
     rules ++> main { Wick, KEYS, BUTTONS }
     rules ++> trial { Wick, KEYS }

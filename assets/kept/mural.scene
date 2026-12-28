@@ -1,0 +1,50 @@
+# made of 05267c1206abd7366fa710ca42d40f24858603c141ffd1de7d20ba7a43410d49
+format = 1
+
+[[entity]]
+id = "slab"
+name = "Slab"
+at = [0, -0.035, 2]
+
+[entity.Sprite]
+image = "kept/mural/slab"
+dots = 100
+
+[[entity]]
+id = "frame"
+name = "Frame"
+at = [0.005, -0.055, 1.5]
+
+[entity.Sprite]
+image = "kept/mural/frame"
+dots = 100
+
+[[entity]]
+id = "carriers"
+name = "Carriers"
+at = [0, -0.805, 1]
+
+[entity.Sprite]
+image = "kept/mural/carriers"
+dots = 100
+alpha = 0.9216
+
+[[entity]]
+id = "flames"
+name = "Flames"
+at = [0, 1.155, 0.5]
+
+[entity.Sprite]
+image = "kept/mural/flames"
+dots = 100
+
+[[entity]]
+id = "glow"
+name = "Glow"
+at = [0, 1.095, 0]
+
+[entity.Sprite]
+image = "kept/mural/glow"
+dots = 100
+alpha = 0.7843
+add = 1.0

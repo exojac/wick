@@ -1,0 +1,8 @@
+eel.png
+size:1024,256
+filter:Linear,Linear
+body
+bounds:4,4,760,130
+fin
+bounds:800,4,120,110
+rotate:90

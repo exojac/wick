@@ -192,8 +192,14 @@ class World(Scene):
         self.add("plank", (x, y, 0), Sprite=dict(image="props/plank", wide=wide, pivot_y=0.84, order=1), Body=dict(oneway=True))
 
 
+def flutter(s, x, y, roam=2.2, z=-0.15, size=0.5):
+    s.add("flutter", (x, y, z), size=(size, size, 1), Sprite=dict(sheet="kept/flutter", clip="fly", lit=0.25, shine=0.35, haze=0.2, order=7), Animator={}, Critter=dict(kind="flutter", roam=roam))
+
+
 def root(s):
     k = "root"
+    for x, y in [(-10, 2.2), (-2.5, 1.9), (3.6, 1.8), (13.6, 3.2), (31, 2.4), (35.2, 5.2), (58.8, 2.8), (63.6, 3.0), (75, 2.4), (102, 2.6)]:
+        flutter(s, x, y)
     s.deep(k, -26, 104, 1.0, 11)
     s.region(k, -30, 107.5, -14, 40)
     s.frame(-22, 107, -3.0, 13.0)
@@ -265,6 +271,10 @@ def drown(s):
     s.add("bubbles", (143, -28.4, 0.2), Particles=dict(rate=7.0, life=4.0, speed=1.1, vary=0.6, spread=8.0, radius=5.0, size=0.045, color=[0.6, 0.85, 1.0], alpha=0.6, alphas=[0.0, 1.0, 1.0, 1.0, 0.0]))
     s.add("bubbles", (172, -30.2, 0.2), Particles=dict(rate=8.0, life=5.0, speed=1.1, vary=0.6, spread=8.0, radius=6.0, size=0.045, color=[0.6, 0.85, 1.0], alpha=0.6, alphas=[0.0, 1.0, 1.0, 1.0, 0.0]))
     s.perch("rest-drown", 116.5, -23.08, k)
+    s.add("mural", (122.2, -18.6, 2.6), size=(0.72, 0.72, 0.1), Instance=dict(scene="kept/mural"))
+    s.add("muralglow", (122.2, -17.6, 1.2), Light=dict(color=[1.0, 0.7, 0.35], power=14.0, reach=5.0))
+    for x, y, roam in [(143, -26.6, 5.6), (171.5, -29.0, 6.0)]:
+        s.add("eel", (x, y, 0.5), size=(0.62, 0.62, 1), Puppet=dict(puppet="kept/eel", lit=0.9, shine=0.4, order=-1), Animator=dict(clip="swim"), Critter=dict(kind="eel", roam=roam))
     s.sign(136.0, -22.0, "The water holds you. Swim with  A  D  W  S", 4.2)
     s.foe("chime", 128.0, -19.6, 4.0); s.foe("acolyte", 130.0, -22.9, 3.0)
     s.isle("reef1", k, 141.0, -21.2, 2.8, 1.0); s.isle("reef2", k, 147.0, -20.4, 2.6, 1.0)
@@ -396,6 +406,8 @@ def hall(s):
     s.ground("hallfloor", "root", [(284.8, 7.35), (290, 7.4), (298, 7.4), (312, 7.4), (327, 7.4), (334, 7.45), (342, 8.0), (350, 8.6), (358, 9.0), (372, 9.4)], deep=12, grows=False)
     s.ground("morning", "root", [(328.2, 7.44), (334, 7.47), (342, 8.02), (350, 8.62), (358, 9.02), (371, 9.4)], deep=2, solid=False, order=1)
     s.perch("rest-hall", 291.0, 7.4, k)
+    for x, y in [(333, 9.6), (338, 10.2), (341, 9.4), (348, 11.0), (351, 10.2), (356, 11.4)]:
+        flutter(s, x, y, 2.6, size=0.6)
     s.gate("gate-in", 299.4, 7.35, "arena", 4.6)
     s.gate("gate-out", 325.6, 7.35, "won", 4.6)
     s.roof("hallroof", "root", [(281, 18.4), (290, 17.6), (298.4, 17.0), (299.2, 12.6), (300.4, 12.4), (301.6, 17.4), (312, 18.6), (323.4, 17.6), (324.6, 12.4), (326.4, 12.4), (327.2, 14.0), (328.4, 22.0)], high=8.0)
