@@ -8,38 +8,48 @@ DARK = [hexc(c) for c in ("#0c0a16", "#191427", "#2b2240", "#463a5e")]
 STEEL = [hexc(c) for c in ("#3a4256", "#7f8ea6", "#c9d6e2", "#ffffff")]
 
 
+BARE = {}
+
+
 def head():
     s = Sheet(170, 190)
-    # the shape of a drop of wax, a little wider below
-    o = curve([(85, 14), (118, 34), (140, 78), (141, 122), (118, 156), (85, 166), (52, 156), (29, 122), (30, 78), (52, 34)])
-    s.solid(o, WAX, stuff="flesh", light=(-0.35, -0.85), round_=62, rough=0.02, grain=60, seed=3, brush=1, up=0.35)
-    solid_ = s.a[..., None] > 0.5
-    s.rgb = np.where(solid_, nd.gaussian_filter(s.rgb * s.a[..., None], (3, 3, 0)) / np.maximum(nd.gaussian_filter(s.a, 3), 1e-3)[..., None], s.rgb)
-    s.z = nd.gaussian_filter(s.z, 2.5)
-    # drips
-    for (x, y, l, w) in [(60, 40, 30, 13), (74, 24, 40, 11), (112, 44, 38, 12), (97, 22, 24, 11)]:
-        s.solid(stroke([(x, y - 14), (x + 1, y + l * 0.5), (x, y + l)], w, lambda v: 0.55 + 0.45 * v), WAX, stuff="flesh", round_=6, rough=0, seed=5, brush=1, tone=0.10, up=0.2)
-    s.solid(curve([(85 + 27 * math.cos(a), 20 + 11 * math.sin(a)) for a in np.linspace(0, 6.28, 10)[:-1]]), WAX, stuff="flesh", round_=9, rough=0, brush=1, tone=0.12)
-    # the wick
-    strokes(s, [stroke([(85, 24), (83, 12), (88, 1)], 7, (1, 0.7))], [hexc("#2a1a1c")], 6)
-    # eyes: two tall dark ovals, close together, a little to the front
-    for x, w in ((82, 14.5), (119, 12.5)):
-        e = curve([(x + w * math.cos(a), 108 + 23 * math.sin(a)) for a in np.linspace(0, 6.28, 14)[:-1]])
-        m = fill(s.h, s.w, e)
-        s.lay(m, hexc("#120d1c"), s.z - 2)
-        hl = fill(s.h, s.w, curve([(x - 3 + 4 * math.cos(a), 98 + 6 * math.sin(a)) for a in np.linspace(0, 6.28, 9)[:-1]]))
-        s.lay(hl * 0.9, hexc("#ffe9c0"), None, 0.7)
-    # a little warmth low on the cheeks
     yy, xx = np.mgrid[0:s.h, 0:s.w]
-    for x in (60, 134):
-        s.tint(hexc("#f0a080"), 0.30, np.exp(-(((xx - x) / 13) ** 2 + ((yy - 134) / 8) ** 2)) * (s.a > 0.5))
-    # wax lets light through near the flame
-    g = np.exp(-(((xx - 85) / 60) ** 2 + ((yy - 10) / 42) ** 2)) * s.a
-    s.tint(hexc("#ffc26a"), 0.55, g)
-    deep = np.exp(-(((xx - 85) / 70) ** 2 + ((yy - 20) / 105) ** 2)) * s.a
-    s.tint(hexc("#ff9a5a"), 0.26, deep * (1 - g))
-    g = np.maximum(g, deep * 0.28)
-    s.glow = np.maximum(s.glow, g * 0.75)
+    o = curve([(80, 18), (114, 30), (138, 72), (143, 118), (122, 153), (88, 164), (54, 156), (31, 126), (30, 82), (48, 38)])
+    s.solid(o, [hexc(c) for c in ("#8a7390", "#c9b0ae", "#ecd9c0", "#fff6e2", "#fffdf4")], light=(-0.35, -0.85), stuff="flesh", round_=60, rough=0, grain=60, seed=3, up=0.30, tone=0.06)
+    body = s.a.copy()
+    s.shaded("#8d74a8", 0.86, (-20, -15), 1.6)
+    s.shaded("#b79ab8", 0.45, (-34, -24), 4.0)
+    glow_ = np.exp(-(((xx - 84) / 58) ** 2 + ((yy - 24) / 46) ** 2)) * s.a
+    s.tint(hexc("#ffb45e"), 0.62, glow_)
+    # wax that has run down from the flame and set: a heavy rim and long drips, each with its shade
+    drips = Sheet(170, 190)
+    rim = [(44, 40), (52, 22), (84, 12), (116, 22), (126, 42)]
+    runs = [(48, 78, 13), (62, 58, 11), (76, 96, 14), (92, 54, 11), (106, 74, 13), (120, 60, 11)]
+    path = [(44, 36)]
+    for (x, deep, wd) in runs:
+        path += [(x - wd * 0.62, 44), (x - wd * 0.50, deep - 7), (x, deep + 3), (x + wd * 0.50, deep - 7), (x + wd * 0.62, 44)]
+    outline = np.concatenate([curve([(40, 40), (50, 22), (84, 11), (118, 21), (130, 42)], False, 8), np.array(path[::-1], float)])
+    drips.solid(curve([tuple(v) for v in outline[::1]], True, 3), [hexc(c) for c in ("#b58e86", "#ecd2b0", "#fff0d2", "#fffaf0")], light=(-0.4, -0.8), stuff="flesh", round_=9, rough=0, seed=5, up=0.35, tone=0.12)
+    under = nd.shift(drips.a, (5, 4), order=1) * (1 - drips.a) * body
+    s.rgb = s.rgb * (1 - (under * 0.55)[..., None]) + hexc("#7d5a72") * (under * 0.55)[..., None]
+    drips.shaded("#b58aa0", 0.6, (-3.5, -3), 0.8)
+    for (x, deep, wd) in runs:
+        strokes(drips, [stroke([(x - wd * 0.18, 34), (x - wd * 0.2, (deep + 34) / 2), (x - wd * 0.12, deep - 7)], 2.6, (0.5, 1))], [hexc("#fffdf4")], 1)
+    s.put(drips, 0, 0)
+    s.solid(curve([(85 + 27 * math.cos(a), 21 + 9 * math.sin(a)) for a in np.linspace(0, 6.28, 10)[:-1]]), [hexc(c) for c in ("#c4783a", "#ffb45a", "#ffe6a8")], stuff="flesh", round_=8, rough=0, tone=0.1)
+    s.glow = np.maximum(s.glow, fill(s.h, s.w, curve([(85 + 24 * math.cos(a), 21 + 7 * math.sin(a)) for a in np.linspace(0, 6.28, 10)[:-1]])) * 0.8)
+    strokes(s, [stroke([(85, 24), (82, 12), (88, 2)], 8, (1, 0.7))], [hexc("#1c0f14")], 6)
+    for x in (58, 136):
+        s.tint(hexc("#ee8a72"), 0.34, np.exp(-(((xx - x) / 11) ** 2 + ((yy - 138) / 6) ** 2)) * (s.a > 0.5))
+    BARE["wax"] = s.rgb.copy()
+    # eyes: two tall dark almonds, close together, a little to the front
+    for x, w, sd in ((82, 15.5, -1), (119, 13.5, 1)):
+        e = curve([(x + w * math.cos(a) + sd * 1.5 * math.sin(a), 110 + 25 * math.sin(a)) for a in np.linspace(0, 6.28, 14)[:-1]])
+        s.lay(nd.gaussian_filter(fill(s.h, s.w, e), 2.5) * 0.35, hexc("#7d5a72"), s.z)
+        s.lay(fill(s.h, s.w, e), hexc("#0f0a18"), s.z - 2)
+        s.lay(fill(s.h, s.w, curve([(x + w * 0.55 * math.cos(a), 124 + 7 * math.sin(a)) for a in np.linspace(0, 6.28, 9)[:-1]])) * 0.30, hexc("#7a5a9a"))
+        s.lay(fill(s.h, s.w, curve([(x - 4 + 4.6 * math.cos(a), 98 + 6.6 * math.sin(a)) for a in np.linspace(0, 6.28, 9)[:-1]])), hexc("#fff2d0"), None, 0.7)
+    s.glow = np.maximum(s.glow, glow_ * 0.35)
     s.save("hero/head", glow=True)
 
 
@@ -47,19 +57,19 @@ def blink():
     s = Sheet(170, 190)
     for x, w in ((82, 15), (119, 13)):
         m = fill(s.h, s.w, curve([(x + (w + 2) * math.cos(a), 108 + 26 * math.sin(a)) for a in np.linspace(0, 6.28, 14)[:-1]]))
-        s.lay(m, hexc("#efdfc8"), 4.0)
+        s.lay(nd.gaussian_filter(m, 1.0), BARE["wax"], 4.0)
         strokes(s, [stroke([(x - w, 110), (x, 116), (x + w, 110)], 5, (0.8, 0.8))], [hexc("#120d1c")], 4)
     s.save("hero/blink", normal=False)
 
 
 def faces():
     """Other looks of his eyes, laid over the ones he has: set, struck, startled, at ease."""
-    wax, dark = hexc("#f1e3cc"), hexc("#120d1c")
+    dark = hexc("#0f0a18")
     for name in ("set", "hurt", "wide", "calm"):
         s = Sheet(170, 190)
         for x, w, sd in ((82, 15, -1), (119, 13, 1)):
-            cover = fill(s.h, s.w, curve([(x + (w + 3) * math.cos(a), 108 + 27 * math.sin(a)) for a in np.linspace(0, 6.28, 14)[:-1]]))
-            s.lay(nd.gaussian_filter(cover, 1.0), wax, 4.0)
+            cover = fill(s.h, s.w, curve([(x + (w + 3) * math.cos(a), 110 + 28 * math.sin(a)) for a in np.linspace(0, 6.28, 14)[:-1]]))
+            s.lay(nd.gaussian_filter(cover, 1.0), BARE["wax"], 4.0)
             if name == "set":
                 m = fill(s.h, s.w, curve([(x + w * math.cos(a), 111 + 19 * math.sin(a)) for a in np.linspace(0, 6.28, 14)[:-1]]))
                 yy, xx = np.mgrid[0:s.h, 0:s.w]
@@ -86,8 +96,10 @@ def cloak():
     for (x0, x1, t) in [(104, 66, 0.5), (112, 104, 0.4), (120, 150, 0.45), (98, 44, 0.4), (128, 184, 0.35)]:
         strokes(s, [stroke([(x0, 40), ((x0 + x1) / 2, 120), (x1, 222)], 9, lambda v: math.sin(math.pi * min(1, v + 0.05)))], [mix(CLOAK[1], CLOAK[0], 0.5)], 3)
         strokes(s, [stroke([(x0 - 7, 46), ((x0 + x1) / 2 - 8, 120), (x1 - 9, 216)], 5, lambda v: math.sin(math.pi * min(1, v + 0.05)))], [mix(CLOAK[2], CLOAK[3], t)], 5)
-    a = s.a.copy()
-    s.a = a
+    s.shaded("#5a4a86", 0.75, (-16, -7), 2.0)
+    band = [(26, 200), (45, 217), (61, 198), (79, 223), (98, 202), (118, 227), (138, 204), (157, 221), (173, 198), (202, 204)]
+    for a_, b_ in zip(band, band[1:]):
+        strokes(s, [stroke([a_, ((a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2 + 1), b_], 5, (0.9, 0.9))], [hexc("#d9a45c")], 2)
     s.light_rim(CLOAK[4], 0.7, (-0.7, -0.7), 2.4)
     s.light_rim(hexc("#ffb878"), 0.55, (0.5, -0.9), 2.4)
     s.save("hero/cloak")
@@ -248,7 +260,7 @@ def write():
             out.append(f"marks.{m} = {at}")
         if name == "idle":
             out.append('show.lids = [0.0, "", 1.9, "hero/blink", 2.02, ""]')
-        face = dict(strike_a="set", strike_b="set", strike_up="set", strike_down="set", dash="set", cling="set", hurt="hurt", fall="wide", sit="calm", heal="calm").get(name)
+        face = dict(strike_a="set", strike_b="set", strike_up="set", strike_down="set", dash="set", cling="set", hurt="hurt", fall="wide", sit="calm", heal="calm", run="set").get(name)
         if face:
             out.append(f'show.lids = [0.0, "hero/{face}"]')
         out.append("")

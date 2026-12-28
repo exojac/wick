@@ -337,6 +337,29 @@ class Sheet:
         out.z, out.glow = self.z[y0:y1, x0:x1].copy(), self.glow[y0:y1, x0:x1].copy()
         return out
 
+    def ink(self, width=4.5, color="#0d0812", seed=5):
+        """A line round the shape that swells and thins, as a brush pen's does, heavier below."""
+        n = noise(self.h, self.w, 38, seed, 3)
+        d = nd.distance_transform_edt(self.a <= 0.5)
+        gy = np.gradient(nd.gaussian_filter(self.a, 3))[0]
+        heavy = np.clip(-gy * 9, -0.25, 0.45)
+        line = smooth(0.7, -0.7, d - width * np.clip(0.80 + 0.55 * n + heavy, 0.35, 1.5))
+        soft = np.maximum(line, 0)
+        keep = self.a[..., None]
+        out = self.a + soft * (1 - self.a)
+        k = np.where(out > 1e-5, self.a / np.maximum(out, 1e-5), 0)[..., None]
+        self.rgb = self.rgb * k + hexc(color) * (1 - k)
+        self.a = out
+        return self
+
+    def shaded(self, color, amount=0.7, way=(-9, -11), soft=2.0, where=None):
+        """A shadow with an edge, on the side away from the light."""
+        inside = self.a > 0.5 if where is None else where > 0.5
+        far = nd.shift(inside.astype(float), (way[1], way[0]), order=0)
+        k = nd.gaussian_filter(np.clip(inside - far, 0, 1), soft) * inside * amount
+        self.rgb = self.rgb * (1 - k[..., None]) + self.rgb * hexc(color) * k[..., None]
+        return self
+
     def normals(self, strength=1.0):
         z = nd.gaussian_filter(self.z, 0.8)
         gy, gx = np.gradient(z)
@@ -347,6 +370,8 @@ class Sheet:
     def save(self, name, normal=True, glow=None, strength=1.0):
         path = os.path.join(OUT, name)
         os.makedirs(os.path.dirname(path), exist_ok=True)
+        if name.split("/")[0] in ("hero", "foes", "boss") and name.split("/")[1] not in ("flame", "blink", "set", "hurt", "wide", "calm", "cinder_eyes", "chime_tail"):
+            self.ink(5.0)
         rgb = spread(self.rgb, self.a)
         save_rgba(path + ".png", rgb, self.a)
         if normal:

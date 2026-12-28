@@ -184,14 +184,19 @@ def spine():
         rr = 5.5 - q * 0.13
         m = fill(H, L, curve([(x + rr * 1.4 * math.cos(a), y + rr * math.sin(a)) for a in np.linspace(0, 6.28, 9)[:-1]])) * s.a
         s.lay(m * 0.6, skin[4])
-    strokes(s, [stroke([(12, 72), (44, 80), (84, 72)], 4, (0.6, 0.2))], [skin[0]], 2)
+    maw = curve([(8, 66), (40, 70), (92, 66), (70, 82), (34, 88), (16, 80)], steps=6)
+    s.lay(fill(H, L, maw) * s.a, hexc("#3a0f22"))
+    for q in range(8):
+        x = 16 + q * 9
+        s.lay(fill(H, L, np.array([(x, 66 + q * 0.35), (x + 3.4 + (q % 3), 76 - q * 0.5), (x + 6.5, 67 + q * 0.2)], float)), hexc("#dff4ea"))
+        s.lay(fill(H, L, np.array([(x + 3, 85 - q * 0.9), (x + 6, 76 - q * 0.3), (x + 9, 84 - q * 1.2)], float)) * s.a, hexc("#b4d4d0"))
     for q in range(3):
         strokes(s, [stroke([(112 + q * 13, 52), (120 + q * 13, 66), (112 + q * 13, 82)], 4, (0.3, 0.3))], [skin[0]], 2)
-    for q in range(6):
-        s.lay(fill(H, L, np.array([(20 + q * 10, 74 + q * 0.8), (24 + q * 10, 84), (28 + q * 10, 75 + q * 0.6)], float)), hexc("#e8fff4"))
+    s.shaded("#4a6a9a", 0.7, (-3, -13), 2.5)
     from foes import eye
     eye(s, 62, 54, 9, hexc("#ffe08a"))
     s.lay(fill(H, L, curve([(62 + 2.6 * math.cos(a), 54 + 6.4 * math.sin(a)) for a in np.linspace(0, 6.28, 9)[:-1]])), skin[0])
+    s.ink(4.0)
     fin = Sheet(120, 110)
     fin.solid(curve([(10, 100), (40, 30), (100, 6), (92, 54), (60, 96)]), [hexc(c) for c in ("#123a66", "#2c86a8", "#a8f0e8")], round_=12, brush=1, rough=0.1)
     for k in range(5):

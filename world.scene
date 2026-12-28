@@ -15,8 +15,8 @@ at = [-15.0, 0.6, 0.0]
 
 [entity.Puppet]
 puppet = "hero/wick"
-lit = 0.85
-shine = 0.5
+lit = 0.42
+shine = 0.4
 order = 3
 
 [entity.Animator]

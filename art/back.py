@@ -354,7 +354,7 @@ def pillar(name, seed, w=460, h=1500):
             strokes(s, [stroke([(x + q * 13 - 12, y + 10), (x + q * 13 - 12 + r.normal() * 6, y + t * 0.6), (x + q * 13 - 12 + r.normal() * 8, y + t)], 5, (1, 0.2))], [moss[1]], 3)
         s.solid(curve([(x - r.uniform(20, 46), y), (x - 8, y - 14), (x + r.uniform(18, 44), y + 2), (x + 12, y + r.uniform(20, 70)), (x - 14, y + r.uniform(18, 50))]), moss, stuff="moss", round_=10, seed=seed + 60 + n, ragged=6, brush=2, tone=-0.14, up=0.7)
     s.a *= nd.binary_dilation(shaft, iterations=24)
-    faded(s)
+    faded(s, 0.36)
     s.save(f"back/{name}")
 
 
@@ -466,7 +466,7 @@ def chimney(name, seed, w=520, h=1500):
         s.glow = np.maximum(s.glow, soft * 0.7)
         for k in range(3):
             strokes(s, [stroke([(cx - 16 + k * 16, y - 20), (cx - 16 + k * 16, y + 56)], 6, (1, 1))], [iron[0]], 5)
-    faded(s)
+    faded(s, 0.40)
     s.save(f"back/{name}", glow=True)
 
 
