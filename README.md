@@ -34,4 +34,4 @@ exojac test          # a bot carries the light from the first step to the last
 
 `art/world.py` writes `world.scene` anew. Once the scene is edited by hand, leave that script alone.
 
-The font is Cinzel, by the Cinzel Project Authors, under the SIL Open Font License (`assets/fonts/OFL.txt`).
+The font is Cinzel, by the Cinzel Project Authors, under the SIL Open Font License (`assets/fonts/Cinzel-OFL.txt`).
