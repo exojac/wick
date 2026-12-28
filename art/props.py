@@ -145,7 +145,8 @@ def arc():
         t = f / (frames - 1)
         first, last = -1.75 + 2.3 * t ** 1.6, min(1.62, -1.0 + 5.4 * (t + 0.10))
         u = np.clip((a - first) / max(0.05, last - first), 0, 1)
-        shape = np.sin(np.pi * u) ** 0.75 * ((a > first) & (a < last))
+        shape = np.clip(u, 0, 1) ** 1.15 * np.clip(1 - u, 0, 1) ** 0.42 * 1.75 * ((a > first) & (a < last))
+        shape = np.clip(shape, 0, 1)
         rim = 232.0 + 14 * t - 12 * (1 - shape)
         thick = (138 * (1 - t) ** 0.7 + 14) * shape + 0.5
         body = smooth(rim + 2, rim - 4, d) * smooth(rim - thick, rim - thick * 0.25, d) * (shape > 0.02)

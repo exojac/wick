@@ -6117,7 +6117,7 @@ size = [0.62, 0.62, 1.0]
 puppet = "kept/eel"
 lit = 0.75
 shine = 0.0
-color = [0.34, 0.5, 0.72]
+color = [0.72, 0.82, 0.95]
 order = -1
 
 [entity.Animator]
@@ -6137,7 +6137,7 @@ size = [0.62, 0.62, 1.0]
 puppet = "kept/eel"
 lit = 0.75
 shine = 0.0
-color = [0.34, 0.5, 0.72]
+color = [0.72, 0.82, 0.95]
 order = -1
 
 [entity.Animator]
@@ -9911,6 +9911,32 @@ deep = 2.0
 [entity.Body]
 
 [[entity]]
+id = "cap"
+name = "cap"
+at = [199.0, 4.13, -0.012]
+
+[entity.Sprite]
+image = "ground/brick_cap2"
+dots = 118.0
+pivot_x = 0.42
+pivot_y = 1.0
+mirror = false
+order = 2
+
+[[entity]]
+id = "cap-2"
+name = "cap-2"
+at = [209.0, 4.13, -0.012]
+
+[entity.Sprite]
+image = "ground/brick_cap2"
+dots = 118.0
+pivot_x = 0.42
+pivot_y = 1.0
+mirror = true
+order = 2
+
+[[entity]]
 id = "rest-kiln"
 name = "rest-kiln"
 at = [202.0, 3.97, 0.02]
@@ -10166,6 +10192,45 @@ fade = 2.2
 deep = 2.0
 
 [entity.Body]
+
+[[entity]]
+id = "cap-3"
+name = "cap-3"
+at = [223.0, 6.13, -0.012]
+
+[entity.Sprite]
+image = "ground/brick_cap2"
+dots = 118.0
+pivot_x = 0.42
+pivot_y = 1.0
+mirror = false
+order = 2
+
+[[entity]]
+id = "cap-4"
+name = "cap-4"
+at = [230.0, 6.13, -0.012]
+
+[entity.Sprite]
+image = "ground/brick_cap1"
+dots = 118.0
+pivot_x = 0.42
+pivot_y = 1.0
+mirror = true
+order = 2
+
+[[entity]]
+id = "cap-5"
+name = "cap-5"
+at = [243.0, 3.13, -0.012]
+
+[entity.Sprite]
+image = "ground/brick_cap2"
+dots = 118.0
+pivot_x = 0.42
+pivot_y = 1.0
+mirror = true
+order = 2
 
 [[entity]]
 id = "vent"
@@ -10447,6 +10512,32 @@ deep = 2.0
 [entity.Body]
 
 [[entity]]
+id = "cap-6"
+name = "cap-6"
+at = [243.0, 9.73, -0.012]
+
+[entity.Sprite]
+image = "ground/brick_cap2"
+dots = 118.0
+pivot_x = 0.42
+pivot_y = 1.0
+mirror = false
+order = 2
+
+[[entity]]
+id = "cap-7"
+name = "cap-7"
+at = [247.0, 9.73, -0.012]
+
+[entity.Sprite]
+image = "ground/brick_cap2"
+dots = 118.0
+pivot_x = 0.42
+pivot_y = 1.0
+mirror = true
+order = 2
+
+[[entity]]
 id = "gift-updraft"
 name = "gift-updraft"
 at = [245.0, 11.4, 0.0]
@@ -10608,6 +10699,32 @@ deep = 2.0
 [entity.Body]
 
 [[entity]]
+id = "cap-8"
+name = "cap-8"
+at = [257.0, 7.53, -0.012]
+
+[entity.Sprite]
+image = "ground/brick_cap2"
+dots = 118.0
+pivot_x = 0.42
+pivot_y = 1.0
+mirror = false
+order = 2
+
+[[entity]]
+id = "cap-9"
+name = "cap-9"
+at = [262.0, 7.53, -0.012]
+
+[entity.Sprite]
+image = "ground/brick_cap1"
+dots = 118.0
+pivot_x = 0.42
+pivot_y = 1.0
+mirror = true
+order = 2
+
+[[entity]]
 id = "jar-15"
 name = "jar-15"
 at = [258.0, 7.4, 0.1]
@@ -10748,6 +10865,32 @@ deep = 2.0
 [entity.Body]
 
 [[entity]]
+id = "cap-10"
+name = "cap-10"
+at = [271.0, 7.53, -0.012]
+
+[entity.Sprite]
+image = "ground/brick_cap2"
+dots = 118.0
+pivot_x = 0.42
+pivot_y = 1.0
+mirror = false
+order = 2
+
+[[entity]]
+id = "cap-11"
+name = "cap-11"
+at = [285.0, 7.53, -0.012]
+
+[entity.Sprite]
+image = "ground/brick_cap2"
+dots = 118.0
+pivot_x = 0.42
+pivot_y = 1.0
+mirror = true
+order = 2
+
+[[entity]]
 id = "guard4"
 name = "guard4"
 at = [276.0, 7.4, 0.04]
@@ -10819,6 +10962,32 @@ fade = 2.2
 deep = 2.0
 
 [entity.Body]
+
+[[entity]]
+id = "cap-12"
+name = "cap-12"
+at = [280.6, 20.13, -0.012]
+
+[entity.Sprite]
+image = "ground/brick_cap2"
+dots = 118.0
+pivot_x = 0.42
+pivot_y = 1.0
+mirror = false
+order = 2
+
+[[entity]]
+id = "cap-13"
+name = "cap-13"
+at = [283.6, 20.13, -0.012]
+
+[entity.Sprite]
+image = "ground/brick_cap1"
+dots = 118.0
+pivot_x = 0.42
+pivot_y = 1.0
+mirror = true
+order = 2
 
 [[entity]]
 id = "kilnroof"
@@ -12463,7 +12632,8 @@ image = "back/root_trunk3"
 dots = 41.3333
 pivot_y = 0.0
 mirror = false
-color = [1.0, 0.86, 0.72]
+color = [0.86, 0.66, 0.62]
+haze = 0.62
 
 [entity.Back]
 land = "dawn"
@@ -12479,7 +12649,8 @@ image = "back/root_trunk4"
 dots = 36.4706
 pivot_y = 0.0
 mirror = true
-color = [1.0, 0.86, 0.72]
+color = [0.86, 0.66, 0.62]
+haze = 0.62
 
 [entity.Back]
 land = "dawn"
@@ -12495,7 +12666,8 @@ image = "back/root_trunk1"
 dots = 47.6923
 pivot_y = 0.0
 mirror = false
-color = [1.0, 0.86, 0.72]
+color = [0.86, 0.66, 0.62]
+haze = 0.62
 
 [entity.Back]
 land = "dawn"
@@ -12511,7 +12683,8 @@ image = "back/root_trunk3"
 dots = 38.75
 pivot_y = 0.0
 mirror = false
-color = [1.0, 0.86, 0.72]
+color = [0.86, 0.66, 0.62]
+haze = 0.62
 
 [entity.Back]
 land = "dawn"
@@ -12527,7 +12700,8 @@ image = "back/root_trunk4"
 dots = 62.0
 pivot_y = 0.0
 mirror = true
-color = [1.0, 0.86, 0.72]
+color = [0.86, 0.66, 0.62]
+haze = 0.62
 
 [entity.Back]
 land = "dawn"
@@ -12543,7 +12717,8 @@ image = "back/root_trunk2"
 dots = 59.0476
 pivot_y = 0.0
 mirror = true
-color = [1.0, 0.86, 0.72]
+color = [0.86, 0.66, 0.62]
+haze = 0.62
 
 [entity.Back]
 land = "dawn"
@@ -12610,7 +12785,7 @@ image = "fx/fog"
 wide = 15.0
 tall = 6.4
 color = [0.3, 0.22, 0.42]
-alpha = 0.8
+alpha = 0.42
 lit = 0.0
 haze = 0.0
 
@@ -12628,7 +12803,7 @@ image = "fx/fog"
 wide = 15.0
 tall = 6.4
 color = [0.3, 0.22, 0.42]
-alpha = 0.8
+alpha = 0.42
 lit = 0.0
 haze = 0.0
 
@@ -12646,7 +12821,7 @@ image = "fx/fog"
 wide = 15.0
 tall = 6.4
 color = [0.3, 0.22, 0.42]
-alpha = 0.8
+alpha = 0.42
 lit = 0.0
 haze = 0.0
 
@@ -12664,7 +12839,7 @@ image = "fx/fog"
 wide = 15.0
 tall = 6.4
 color = [0.3, 0.22, 0.42]
-alpha = 0.8
+alpha = 0.42
 lit = 0.0
 haze = 0.0
 
@@ -12682,7 +12857,7 @@ image = "fx/fog"
 wide = 15.0
 tall = 6.4
 color = [0.3, 0.22, 0.42]
-alpha = 0.8
+alpha = 0.42
 lit = 0.0
 haze = 0.0
 
@@ -12700,7 +12875,7 @@ image = "fx/fog"
 wide = 15.0
 tall = 6.4
 color = [0.3, 0.22, 0.42]
-alpha = 0.8
+alpha = 0.42
 lit = 0.0
 haze = 0.0
 
@@ -12718,7 +12893,7 @@ image = "fx/fog"
 wide = 15.0
 tall = 6.4
 color = [0.3, 0.22, 0.42]
-alpha = 0.8
+alpha = 0.42
 lit = 0.0
 haze = 0.0
 
@@ -12736,7 +12911,26 @@ image = "fx/fog"
 wide = 15.0
 tall = 6.4
 color = [0.3, 0.22, 0.42]
-alpha = 0.8
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "dawn"
+
+[[entity]]
+id = "dawn-sun"
+name = "dawn-sun"
+at = [349.0, 13.5, 44.0]
+
+[entity.Sprite]
+order = -20
+image = "fx/glow"
+wide = 46.0
+tall = 46.0
+color = [1.0, 0.78, 0.42]
+alpha = 0.95
+add = 1.0
 lit = 0.0
 haze = 0.0
 
@@ -13126,6 +13320,7 @@ vary = 0.45
 sway = 0.09
 spread = 0.35
 order = 1
+color = [1.25, 1.02, 0.62]
 
 [[entity]]
 id = "rest-hall"

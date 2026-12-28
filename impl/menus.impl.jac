@@ -46,7 +46,7 @@ impl Opening.draw(panel: Panel) {
     (w, h) = (float(panel.width), float(panel.height));
     seen = min(1.0, self.since * 0.9) * max(0.0, 1.0 - self.leaving * 1.4);
     panel.picture(
-        "ui/plain", -0.1 * w, -0.1 * h, 1.2 * w, 1.2 * h, tone(0x04060cff, 0.55 * seen)
+        "ui/plain", -0.1 * w, -0.1 * h, 1.2 * w, 1.2 * h, tone(0x04060cff, 0.24 * seen)
     );
     x = w / 2.0;
     beat = 1.0 + 0.05 * math.sin(self.since * 5.0);

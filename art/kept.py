@@ -166,12 +166,32 @@ def spine():
     L, H, N = 760, 130, 9
     s = Sheet(L, H)
     prof = lambda v: math.sin(math.pi * min(1, 0.10 + v * 0.9)) ** 0.6 * (1 - 0.55 * v)
-    s.solid(stroke([(26, 65), (L * 0.35, 65), (L * 0.7, 65), (L - 8, 65)], 104, lambda v: prof(1 - v) if False else prof(v)), [hexc(c) for c in ("#0a1530", "#17406e", "#2c86a8", "#86dcd8", "#eafff6")], light=(-0.2, -0.95), round_=40, grain=30, rough=0.1, brush=2, up=0.9)
-    for k in range(16):
-        x = 90 + k * 40
-        strokes(s, [stroke([(x, 65 - 40 * prof(x / L)), (x + 12, 65), (x, 65 + 34 * prof(x / L))], 4, lambda v: math.sin(math.pi * v))], [hexc("#17406e")], 3)
+    skin = [hexc(c) for c in ("#081226", "#12304e", "#235d78", "#4fa3a8", "#b8ece0")]
+    back = [(150, 26), (200, 6), (262, 18), (330, 8), (400, 22), (470, 16), (540, 34), (610, 36), (680, 52), (758, 64)]
+    crest = curve(back + [(680, 66), (400, 62), (160, 56)], steps=6)
+    s.solid(crest, [skin[1], skin[2], skin[3]], stuff="wing", round_=16, brush=0, rough=0.1)
+    s.a *= 0.8
+    for q in range(22):
+        x = 164 + q * 26
+        strokes(s, [stroke([(x, 60), (x + 6, 40 + q * 0.6), (x + 16, 18 + q * 1.9)], 3, (1, 0.3))], [skin[1]], 2)
+    cut = s.a * fill(H, L, crest)
+    s.a = np.minimum(s.a, cut)
+    body = [(10, 62), (30, 40), (74, 27), (128, 27), (250, 33), (400, 40), (560, 50), (754, 63), (560, 78), (400, 92), (250, 101), (150, 102), (96, 100), (60, 90), (26, 84), (16, 74)]
+    s.solid(curve(body), skin, stuff="flesh", light=(-0.2, -0.95), round_=38, grain=40, rough=0.1, up=0.7)
+    for q in range(30):
+        x = 130 + q * 20 + 5 * math.sin(q * 2.3)
+        y = 50 + 6 * math.sin(q * 1.7) + q * 0.4
+        rr = 5.5 - q * 0.13
+        m = fill(H, L, curve([(x + rr * 1.4 * math.cos(a), y + rr * math.sin(a)) for a in np.linspace(0, 6.28, 9)[:-1]])) * s.a
+        s.lay(m * 0.6, skin[4])
+    strokes(s, [stroke([(12, 72), (44, 80), (84, 72)], 4, (0.6, 0.2))], [skin[0]], 2)
+    for q in range(3):
+        strokes(s, [stroke([(112 + q * 13, 52), (120 + q * 13, 66), (112 + q * 13, 82)], 4, (0.3, 0.3))], [skin[0]], 2)
+    for q in range(6):
+        s.lay(fill(H, L, np.array([(20 + q * 10, 74 + q * 0.8), (24 + q * 10, 84), (28 + q * 10, 75 + q * 0.6)], float)), hexc("#e8fff4"))
     from foes import eye
-    eye(s, 74, 52, 9, hexc("#ffe08a"))
+    eye(s, 62, 54, 9, hexc("#ffe08a"))
+    s.lay(fill(H, L, curve([(62 + 2.6 * math.cos(a), 54 + 6.4 * math.sin(a)) for a in np.linspace(0, 6.28, 9)[:-1]])), skin[0])
     fin = Sheet(120, 110)
     fin.solid(curve([(10, 100), (40, 30), (100, 6), (92, 54), (60, 96)]), [hexc(c) for c in ("#123a66", "#2c86a8", "#a8f0e8")], round_=12, brush=1, rough=0.1)
     for k in range(5):

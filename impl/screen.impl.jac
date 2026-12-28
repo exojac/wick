@@ -22,8 +22,8 @@ impl Screen.draw(panel: Panel, near: str, ask: bool, boss: float, begun: float) 
         -0.1 * panel.width,
         0.0,
         1.2 * panel.width,
-        170.0 * s,
-        tone(0x08060eff, seen * 0.55),
+        200.0 * s,
+        tone(0x08060eff, seen * 0.42),
     );
     pop = max(0.0, 1.0 - self.since * 3.2);
     (x0, y0) = (34.0 * s, 26.0 * s);
@@ -135,14 +135,6 @@ impl Screen._title(panel: Panel, s: float) {
     a = min(1.0, tale.shown * 1.1) * min(1.0, max(0.0, (3.6 - tale.shown) * 0.9));
     (x, y) = (panel.width / 2.0, 34.0 * s);
     (w, _) = panel.measure(tale.title, 46.0 * s);
-    panel.picture(
-        "ui/shade",
-        -0.1 * panel.width,
-        0.0,
-        1.2 * panel.width,
-        250.0 * s,
-        tone(0x0c0818ff, a * 0.9),
-    );
     panel.text(tale.title, x, y, 46.0 * s, tone(0xfff3dcff, a), "center");
     line = (w * 0.5 + 34.0 * s) * min(1.0, tale.shown * 0.9);
     panel.canvas.line(

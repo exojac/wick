@@ -298,7 +298,7 @@ def drown(s):
     s.add("mural", (122.2, -18.6, 2.6), size=(0.72, 0.72, 0.1), Instance=dict(scene="kept/mural"))
     s.add("muralglow", (122.2, -17.6, 1.2), Light=dict(color=[1.0, 0.7, 0.35], power=14.0, reach=5.0))
     for x, y, roam in [(143, -26.6, 5.6), (174.5, -27.9, 4.6)]:
-        s.add("eel", (x, y, 0.5), size=(0.62, 0.62, 1), Puppet=dict(puppet="kept/eel", lit=0.75, shine=0.0, color=[0.34, 0.5, 0.72], order=-1), Animator=dict(clip="swim"), Critter=dict(kind="eel", roam=roam))
+        s.add("eel", (x, y, 0.5), size=(0.62, 0.62, 1), Puppet=dict(puppet="kept/eel", lit=0.75, shine=0.0, color=[0.72, 0.82, 0.95], order=-1), Animator=dict(clip="swim"), Critter=dict(kind="eel", roam=roam))
     s.sign(136.0, -22.0, "The water holds you. Swim with  A  D  W  S", 4.2)
     s.foe("chime", 128.0, -19.6, 4.0); s.foe("acolyte", 130.0, -22.9, 3.0)
     s.isle("reef1", k, 141.0, -21.2, 2.8, 1.0); s.isle("reef2", k, 147.0, -20.4, 2.6, 1.0)
@@ -370,6 +370,19 @@ def tiles(s, id, x, y, rows, deep=2.0):
         now = steps[now]
     corners = [p for k, p in enumerate(line) if (line[k - 1][0] - p[0]) * (line[(k + 1) % len(line)][1] - p[1]) != (line[k - 1][1] - p[1]) * (line[(k + 1) % len(line)][0] - p[0])]
     s.add(id, (0, 0, 0), Bank=dict(points=pts(*[(x + i, y - j) for i, j in corners]), smooth=False, fill="ground/brick_in", top="ground/brick_top", side="ground/brick_side", dots=96.0, lip=0.31, inside=[0.92, 0.88, 0.9], fade=2.2, deep=deep), Body={})
+    caps(s, x, y, rows)
+
+
+def caps(s, x, y, rows):
+    """Broken stones on the top corners of a block, over the ends of its courses."""
+    def there(i, j):
+        return 0 <= j < len(rows) and 0 <= i < len(rows[j]) and rows[j][i] != "."
+    for j, row in enumerate(rows):
+        for i in range(len(row)):
+            if there(i, j) and not there(i, j - 1):
+                for beside, at, m in ((i - 1, x + i, False), (i + 1, x + i + 1, True)):
+                    if not there(beside, j) and not there(beside, j - 1):
+                        s.add("cap", (at, y - j + 0.13, -0.012), Sprite=dict(image=f"ground/brick_cap{1 + int(abs(at) * 3) % 2}", dots=118.0, pivot_x=0.42, pivot_y=1.0, mirror=m, order=2))
 
 
 def wall(s, x, y, z, across, down, seed):
@@ -463,11 +476,12 @@ def hall(s):
     for n in range(3):
         s.back("dawn", "dawn-far", (266 + n * 113.5, 14, 60), image="back/dawn_far", wide=113.8, lit=0.0, haze=0.0, mirror=bool(n % 2))
     for x, z, sz, m in [(326, 22, 1.5, 2), (339, 26, 1.7, 3), (352, 20, 1.3, 0), (366, 25, 1.6, 2), (333, 12, 1.0, 3), (358, 11, 1.05, 1)]:
-        s.back("dawn", "dawn-tree", (x, 1.0 - z * 0.1, z), image=f"back/root_trunk{1 + m}", dots=62.0 / sz, pivot_y=0.0, mirror=bool(m % 2), color=[1.0, 0.86, 0.72])
+        s.back("dawn", "dawn-tree", (x, 1.0 - z * 0.1, z), image=f"back/root_trunk{1 + m}", dots=62.0 / sz, pivot_y=0.0, mirror=bool(m % 2), color=[0.86, 0.66, 0.62], haze=0.62)
     for x, z, w in [(334, 16, 30), (350, 14, 34), (366, 18, 30)]:
         s.back("dawn", "dawn-mist", (x, 6.5, z), image="fx/fog", wide=float(w), color=[1.0, 0.82, 0.62], alpha=0.5, lit=0.0, haze=0.0)
     for n, x in enumerate(range(328, 368, 5)):
-        s.back("dawn", "dawn-dusk", (x, 8.3 + 0.075 * (x - 328), 1.6 + 0.3 * (n % 2)), image="fx/fog", wide=15.0, tall=6.4, color=[0.30, 0.22, 0.42], alpha=0.8, lit=0.0, haze=0.0, order=-3)
+        s.back("dawn", "dawn-dusk", (x, 8.3 + 0.075 * (x - 328), 1.6 + 0.3 * (n % 2)), image="fx/fog", wide=15.0, tall=6.4, color=[0.30, 0.22, 0.42], alpha=0.42, lit=0.0, haze=0.0, order=-3)
+    s.back("dawn", "dawn-sun", (349.0, 13.5, 44), image="fx/glow", wide=46.0, tall=46.0, color=[1.0, 0.78, 0.42], alpha=0.95, add=1.0, lit=0.0, haze=0.0)
     for n, x in enumerate([331, 348, 361]):
         s.back("dawn", "dawn-bank", (x, 2.4 + 0.09 * (x - 329), 4.4), image="back/root_crag", dots=110.0, pivot_y=0.0, color=[0.44, 0.38, 0.52], lit=0.6, haze=0.8, mirror=bool(n % 2))
     for x, z, a in [(331, 5, 0.5), (338, 9, 0.6), (345, 4, 0.5), (353, 8, 0.6), (361, 5, 0.5)]:
@@ -478,7 +492,7 @@ def hall(s):
     s.ground("hallfloor", "root", [(284.4, 7.0), (285.6, 7.38), (290, 7.4), (298, 7.4), (312, 7.4), (327, 7.4), (334, 7.45), (342, 8.0), (350, 8.6), (358, 9.0), (372, 9.4)], deep=12, grows=False, z=-0.005)
     for n, (x, y, d) in enumerate([(284.9, 3.9, 215.0), (285.5, 1.4, 190.0), (284.5, -0.9, 200.0)]):
         s.add("rubble", (x, y, -0.02 - 0.01 * n), Sprite=dict(image="back/root_crag", dots=d, pivot_y=0.0, mirror=bool(n % 2), order=1))
-    s.ground("morning", "root", [(328.2, 7.44), (334, 7.47), (342, 8.02), (350, 8.62), (358, 9.02), (371, 9.4)], deep=2, solid=False, order=1)
+    s.ground("morning", "root", [(328.2, 7.44), (334, 7.47), (342, 8.02), (350, 8.62), (358, 9.02), (371, 9.4)], deep=2, solid=False, order=1, color=[1.25, 1.02, 0.62])
     s.perch("rest-hall", 291.0, 7.4, k)
     for x, y in [(333, 9.6), (338, 10.2), (341, 9.4), (348, 11.0), (351, 10.2), (356, 11.4)]:
         flutter(s, x, y, 2.6, size=0.6)

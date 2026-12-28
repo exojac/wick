@@ -373,6 +373,27 @@ def shock():
     open(os.path.join(OUT, "fx/shock.sheet"), "w").write("\n".join(lines))
 
 
+def ends():
+    """The corners of the Kiln's walls: a few big stones, chipped, with straw blown over them."""
+    pal = [hexc(c) for c in KINDS["kiln"]["rock"]]
+    soot = [hexc(c) for c in KINDS["kiln"]["moss"]]
+    for n in (1, 2):
+        r = rng(930 + n)
+        s = Sheet(170, 230)
+        rows = [(26, 46, 26, 150), (72, 42, 40, 132), (112, 36, 22, 104), (148, 34, 44, 96)][: 3 + n % 2]
+        for q, (y, hh, x0, wide) in enumerate(rows):
+            x0 = x0 + r.uniform(-7, 7)
+            o = np.array([(x0 + 6, y + r.uniform(0, 6)), (x0 + wide * 0.4, y - r.uniform(0, 5)), (x0 + wide, y + r.uniform(0, 5)), (x0 + wide - r.uniform(2, 12), y + hh), (x0 + wide * 0.5, y + hh + r.uniform(0, 5)), (x0 + r.uniform(4, 16), y + hh - r.uniform(0, 5)), (x0 - r.uniform(0, 5), y + hh * 0.5)], float)
+            s.solid(o, pal, light=(-0.4, -0.85), round_=13, grain=16, rough=0.5, seed=n * 9 + q, brush=3, up=0.35, tone=0.06 - 0.05 * q, ragged=2)
+        for q in range(3):
+            x_ = 40 + q * 44 + r.uniform(-6, 6)
+            s.solid(curve([(x_ - 34, 34), (x_ - 10, 16 - r.uniform(0, 8)), (x_ + 24, 20), (x_ + 38, 36), (x_ + 12, 44), (x_ - 16, 46)]), soot, stuff="moss", round_=9, seed=n * 7 + q, brush=2, up=0.8, ragged=4)
+        fade = 1 - smooth(120, 168, np.arange(170)) * 0.9
+        s.a = s.a * fade[None, :]
+        s.light_rim(pal[4], 0.5, (-0.4, -1), 1.8)
+        s.save(f"ground/brick_cap{n}")
+
+
 def relics():
     """What the ground has swallowed: a shell, ribs, a stone candle with its face, a bell."""
     for kind in ("root", "drown", "kiln"):
@@ -443,7 +464,7 @@ def isles():
             island(kind, f"{kind}_isle{k + 1}", 600 + n * 40 + k * 7, w, h)
 
 
-ALL = dict(isles=isles, masonry=masonry, cracks=cracks, lava=lava, wave=wave, shade=shade, stacks=stacks, relics=relics, niche=niche, shock=shock)
+ALL = dict(isles=isles, masonry=masonry, cracks=cracks, lava=lava, wave=wave, shade=shade, stacks=stacks, relics=relics, niche=niche, ends=ends, shock=shock)
 if __name__ == "__main__":
     for n, f in ALL.items():
         if len(sys.argv) < 2 or n in sys.argv[1:]:
