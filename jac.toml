@@ -1,0 +1,12 @@
+[project]
+name = "Wick"
+
+[spaces.web]
+files = ["world.scene", "assets"]
+
+[spaces.page.ui]
+plugin = "dom"
+
+[spaces.page.document]
+title = "Wick"
+lang = "en"

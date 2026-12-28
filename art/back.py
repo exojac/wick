@@ -1,0 +1,417 @@
+"""What stands behind and before the play: trunks, arches, roots, crags, haze and light."""
+import sys
+from paint import *
+from ground import KINDS
+
+FAR = {
+    "root": dict(deep="#0a1a2a", mid="#1d4a5c", glow="#9fe0c8", warm="#dff7d8"),
+    "drown": dict(deep="#070d26", mid="#1c3272", glow="#7fb8f0", warm="#d8ecff"),
+    "kiln": dict(deep="#170a10", mid="#5a2420", glow="#ff9a4a", warm="#ffe2a8"),
+}
+
+
+def strand(s, pts, width, pal, seed, tone=0.0, taper=(1, 0.5), rough=0.5, brush=4):
+    s.solid(stroke(pts, width, taper, 14), pal, round_=max(6, width * 0.42), grain=44, rough=rough * 0.5, seed=seed, brush=brush, up=0.05, tone=tone, light=(-0.7, -0.35))
+
+
+def trunk(kind, name, seed, w=640, h=1500, strands=7):
+    """A great root that climbs out of sight, wound of many."""
+    pal = [hexc(c) for c in KINDS[kind]["rock"]]
+    moss = [hexc(c) for c in KINDS[kind]["moss"]]
+    r = rng(seed)
+    s = Sheet(w, h)
+    lean = r.uniform(-0.1, 0.1) * w
+    order = list(range(strands))
+    r.shuffle(order)
+    for n in order:
+        t = (n / (strands - 1) - 0.5)
+        foot = w / 2 + t * w * 0.94
+        waist = w / 2 + t * w * 0.24 + lean * 0.4
+        top = w / 2 - t * w * 0.42 * r.uniform(0.4, 1.2) + lean
+        pts = [(foot, h + 30), (mix(foot, waist, 0.55), h * 0.86), (waist + r.normal() * 14, h * 0.6), (w / 2 + t * w * 0.05 + r.normal() * 22 + lean * 0.7, h * 0.36), (top, h * 0.12), (top + r.normal() * 30, -40)]
+        strand(s, pts, r.uniform(66, 128), pal, seed + n, tone=-0.06 - 0.16 * abs(t) + r.uniform(-0.05, 0.05), taper=(1.0, 0.8))
+    for n in range(5):
+        a = r.uniform(0.1, 0.9) * h
+        sd = r.choice([-1, 1])
+        x = w / 2 + lean * (1 - a / h)
+        lg = r.uniform(120, 250)
+        strand(s, [(x + sd * 30, a), (x + sd * lg * 0.55, a - r.uniform(10, 60)), (x + sd * lg, a + r.uniform(20, 150))], r.uniform(16, 34), pal, seed + 30 + n, taper=(1, 0.15), tone=-0.04)
+    for n in range(30):
+        ys, xs = np.where(s.a > 0.9)
+        k = r.integers(len(ys))
+        x, y = xs[k], ys[k]
+        t = r.uniform(26, 110)
+        ww = r.uniform(10, 26)
+        s.solid(curve([(x - ww, y), (x, y - 14), (x + ww, y), (x + ww * 0.7, y + t * 0.5), (x + r.normal() * 5, y + t), (x - ww * 0.8, y + t * 0.45)]) , moss, round_=9, seed=seed + 60 + n, ragged=6, brush=2, tone=-0.20, up=0.8)
+        s.a = np.minimum(s.a, 1)
+    s.save(f"back/{name}")
+
+
+def arch(kind, name, seed, w=1400, h=900):
+    """A root that bends over from ground to ground."""
+    pal = [hexc(c) for c in KINDS[kind]["rock"]]
+    moss = [hexc(c) for c in KINDS[kind]["moss"]]
+    r = rng(seed)
+    s = Sheet(w, h)
+    for n in range(6):
+        o = (n - 2.5) * 22
+        pts = [(w * 0.07 + o, h + 30), (w * 0.10 + o * 0.6, h * 0.55), (w * 0.27, h * 0.20 + o * 0.7), (w * 0.52, h * 0.10 + o + r.normal() * 8), (w * 0.76, h * 0.24 + o * 0.7), (w * 0.90 + o * 0.5, h * 0.6), (w * 0.95 + o, h + 30)]
+        strand(s, pts, r.uniform(54, 92), pal, seed + n, tone=-0.03 + r.uniform(-0.07, 0.07), taper=lambda v: 1.15 - 0.5 * math.sin(math.pi * v))
+    for n in range(22):
+        t = r.uniform(0.2, 0.8)
+        line = curve([(w * 0.10, h * 0.55), (w * 0.27, h * 0.17), (w * 0.52, h * 0.06), (w * 0.76, h * 0.20), (w * 0.90, h * 0.6)], False, 20)
+        x, y = line[int(t * (len(line) - 1))]
+        y += 6
+        s.solid(curve([(x - r.uniform(34, 80), y + 8), (x - 20, y - 14), (x + r.uniform(28, 70), y), (x + 24, y + r.uniform(20, 60)), (x - 14, y + r.uniform(14, 44))]), moss, round_=13, seed=seed + 40 + n, ragged=6, brush=2, tone=-0.02, up=0.8)
+    for n in range(12):
+        x = r.uniform(0.2, 0.8) * w
+        t = r.uniform(80, 300)
+        y0 = h * 0.2
+        strokes(s, [stroke([(x, y0), (x + r.normal() * 12, y0 + t * 0.5), (x + r.normal() * 10, y0 + t)], 5, (1, 0.3))], [moss[1]], 3)
+    s.save(f"back/{name}")
+
+
+def hang(kind, name, seed, w=1100, h=620, count=13):
+    """Roots that hang from above."""
+    pal = [hexc(c) for c in KINDS[kind]["rock"]]
+    r = rng(seed)
+    s = Sheet(w, h)
+    for n in range(count):
+        x = w * (0.05 + 0.9 * n / (count - 1)) + r.normal() * 22
+        t = r.uniform(0.3, 0.98) * h * (0.55 + 0.45 * math.sin(math.pi * n / (count - 1)))
+        strand(s, [(x + r.normal() * 40, -30), (x, t * 0.4), (x + r.normal() * 28, t * 0.75), (x + r.normal() * 34, t)], r.uniform(24, 70), pal, seed + n, taper=(1.2, 0.06), tone=-0.05 + r.uniform(-0.08, 0.08))
+    for n in range(9):
+        x0, x1 = sorted(r.uniform(0.05, 0.95, 2) * w)
+        strand(s, [(x0, -20), ((x0 + x1) / 2, r.uniform(40, 170)), (x1, -20)], r.uniform(20, 46), pal, seed + 40 + n, taper=(1, 1), tone=0.0)
+    s.save(f"back/{name}")
+
+
+def crag(kind, name, seed, w=1200, h=760):
+    """Rock that rises from below, broken in tall blocks."""
+    pal = [hexc(c) for c in KINDS[kind]["rock"]]
+    moss = [hexc(c) for c in KINDS[kind]["moss"]]
+    r = rng(seed)
+    s = Sheet(w, h)
+    spots = [(r.uniform(0.08, 0.92) * w, r.uniform(0.32, 1.0)) for _ in range(17)]
+    spots.sort(key=lambda v: -v[1] * math.sin(math.pi * v[0] / w))
+    for n, (x, t) in enumerate(spots):
+        tall = t * h * math.sin(math.pi * min(0.97, max(0.03, x / w))) ** 0.7
+        wide = r.uniform(80, 190)
+        pts = [(x - wide * 0.6, h + 20), (x - wide * 0.5, h - tall * 0.6), (x - wide * 0.36, h - tall * 0.93), (x + r.normal() * 14, h - tall), (x + wide * 0.4, h - tall * 0.9), (x + wide * 0.52, h - tall * 0.5), (x + wide * 0.64, h + 20)]
+        s.solid(curve(pts, steps=5), pal, round_=34, grain=40, rough=0.8, seed=seed + n, brush=6, up=0.45, tone=-0.1 + r.uniform(-0.07, 0.05))
+        s.solid(curve([(x - wide * 0.42, h - tall * 0.9), (x, h - tall * 1.02), (x + wide * 0.44, h - tall * 0.87), (x + wide * 0.2, h - tall * 0.78), (x - wide * 0.12, h - tall * 0.8)]), moss, round_=14, ragged=7, seed=seed + 50 + n, brush=3, tone=-0.1, up=0.8)
+    s.save(f"back/{name}")
+
+
+def far(kind, seed, w=2048, h=1152):
+    """The farthest of all: haze with light in it, and shapes lost in it."""
+    f = {k: hexc(v) for k, v in FAR[kind].items()}
+    yy, xx = np.mgrid[0:h, 0:w] / np.array([h, w])[:, None, None]
+    n = noise(h, w, 420, seed, 4)
+    base = ramp(np.clip(0.18 + 0.62 * np.exp(-(((xx - 0.52) / 0.34) ** 2 + ((yy - 0.36) / 0.36) ** 2)) + n * 0.10, 0, 1), [f["deep"], mix(f["deep"], f["mid"], 0.6), f["mid"], mix(f["mid"], f["glow"], 0.55), f["glow"]])
+    r = rng(seed + 1)
+    for depth in range(5):
+        t = depth / 4
+        col = mix(mix(f["mid"], f["glow"], 0.42 - 0.3 * t), f["deep"], 0.15 + 0.5 * t)
+        m = np.zeros((h, w))
+        for q in range(4 + depth * 2):
+            x = r.uniform(-0.05, 1.05) * w
+            wide = r.uniform(36, 80) * (0.6 + t)
+            o = stroke([(x, h + 40), (x + r.normal() * 40, h * 0.6), (x + r.normal() * 70, h * 0.25), (x + r.normal() * 120, -60)], wide, (1.5, 0.8))
+            m = np.maximum(m, fill(h, w, o))
+            for z in range(3):
+                y = r.uniform(0.05, 0.7) * h
+                sd = r.choice([-1, 1])
+                m = np.maximum(m, fill(h, w, stroke([(x, y + 60), (x + sd * 80, y), (x + sd * r.uniform(150, 320), y - r.uniform(-60, 120))], wide * 0.4, (1, 0.1))))
+        ground = h * (0.98 - 0.10 * (4 - depth) * 0.6) + noise(1, w, 260, seed + depth + 5, 4)[0] * 46
+        m = np.maximum(m, (np.arange(h)[:, None] > ground[None]).astype(float))
+        m = nd.gaussian_filter(m, 7 - depth * 1.1)
+        haze = np.clip(0.55 + 0.45 * t + (yy - 0.6) * 0.35, 0.2, 1)
+        base = base * (1 - (m * haze)[..., None]) + col * (m * haze)[..., None]
+    glow = np.exp(-(((xx - 0.52) / 0.2) ** 2 + ((yy - 0.3) / 0.22) ** 2))
+    base = np.clip(base + (f["warm"] * 0.22) * glow[..., None], 0, 1)
+    s = Sheet(w, h)
+    s.rgb, s.a = kuwahara(base, 6), np.ones((h, w))
+    s.save(f"back/{kind}_far", normal=False)
+
+
+def light():
+    """Light, haze and specks, white, to be given their color in the game."""
+    h, w = 1024, 420
+    yy, xx = np.mgrid[0:h, 0:w]
+    x = (xx / w - 0.5) / (0.16 + 0.30 * yy / h)
+    n = noise(1, w, 34, 5, 3)[0]
+    beam = np.exp(-x * x * 1.6) * (0.72 + 0.5 * n[None]) * smooth(0, 0.12, yy / h) * (1 - smooth(0.35, 1.0, yy / h))
+    beam *= smooth(0, 0.16, xx / w) * smooth(0, 0.16, 1 - xx / w)
+    white = np.ones((h, w, 3))
+    save_rgba(os.path.join(OUT, "fx/ray.png"), white, np.clip(beam, 0, 1) * 0.9)
+    n_ = 256
+    yy, xx = np.mgrid[0:n_, 0:n_] / (n_ / 2) - 1 + 1 / n_
+    d = np.sqrt(xx * xx + yy * yy)
+    save_rgba(os.path.join(OUT, "fx/glow.png"), np.ones((n_, n_, 3)), np.clip((1 - d), 0, 1) ** 2.2)
+    save_rgba(os.path.join(OUT, "fx/spark.png"), np.ones((n_, n_, 3)), np.clip(np.exp(-d * d * 26) + 0.35 * np.clip(1 - d, 0, 1) ** 3, 0, 1))
+    h, w = 512, 1024
+    n = noise(h, w, 190, 9, 5)
+    yy, xx = np.mgrid[0:h, 0:w]
+    e = np.sin(np.pi * xx / w) ** 0.8 * np.sin(np.pi * yy / h) ** 1.3
+    save_rgba(os.path.join(OUT, "fx/fog.png"), np.ones((h, w, 3)), np.clip(e * (0.5 + n * 0.55), 0, 1) * 0.85)
+    h = w = 256
+    n = noise(h, w, 60, 12, 5)
+    yy, xx = np.mgrid[0:h, 0:w] / (h / 2) - 1
+    d = np.sqrt(xx * xx + yy * yy)
+    save_rgba(os.path.join(OUT, "fx/puff.png"), np.ones((h, w, 3)), smooth(1.0, 0.15, d + n * 0.38))
+    h, w = 128, 512
+    yy, xx = np.mgrid[0:h, 0:w]
+    v = yy / h
+    prof = smooth(0.0, 0.10, v) * (1 - smooth(0.10, 1.0, v)) ** 0.7
+    n = noise(h, w, 26, 4, 3, stretch=(6, 0.7))
+    save_rgba(os.path.join(OUT, "fx/slash.png"), np.ones((h, w, 3)), np.clip(prof * (0.8 + 0.4 * n), 0, 1))
+
+
+if __name__ == "__main__":
+    want = sys.argv[1:]
+    os.makedirs(os.path.join(OUT, "fx"), exist_ok=True)
+    if not want or "light" in want:
+        light()
+    for n, kind in enumerate(KINDS):
+        if want and kind not in want:
+            continue
+        b = 300 + 60 * n
+        hang(kind, f"{kind}_hang", b + 8)
+        if kind != "drown":
+            crag(kind, f"{kind}_crag", b + 10)
+        if kind == "root":
+            far(kind, b)
+            trunk(kind, f"{kind}_trunk1", b + 3)
+            trunk(kind, f"{kind}_trunk2", b + 4, 460, 1400, 5)
+            arch(kind, f"{kind}_arch", b + 6)
+
+
+# ---- what each kingdom has of its own ----
+
+def pillar(name, seed, w=460, h=1500):
+    """A drowned column, fluted, broken by roots, with a bell or two."""
+    pal = [hexc(c) for c in KINDS["drown"]["rock"]]
+    moss = [hexc(c) for c in KINDS["drown"]["moss"]]
+    r = rng(seed)
+    s = Sheet(w, h)
+    cx = w / 2
+    s.solid(np.array([(cx - 84, h + 10), (cx - 78, 90), (cx + 78, 90), (cx + 84, h + 10)], float), pal, light=(-0.8, -0.3), round_=78, grain=60, rough=0.12, seed=seed, brush=4, up=0.1, tone=-0.04)
+    for k in range(6):
+        x = cx - 62 + k * 25
+        strokes(s, [stroke([(x, h), (x, 100)], 7, (1, 1))], [pal[0]], 2)
+        strokes(s, [stroke([(x + 6, h), (x + 6, 100)], 4, (1, 1))], [mix(pal[2], pal[3], 0.5 - 0.08 * k)], 5)
+    for (y, ww, hh) in [(20, 150, 34), (54, 124, 26), (80, 100, 22), (h * 0.52, 98, 26), (h - 60, 118, 46), (h - 20, 146, 44)]:
+        s.solid(np.array([(cx - ww, y), (cx + ww, y), (cx + ww * 0.94, y + hh), (cx - ww * 0.94, y + hh)], float), pal, light=(-0.7, -0.6), round_=16, grain=30, rough=0.12, seed=int(y), brush=3, up=0.5, tone=0.05)
+    for n in range(16):
+        y = r.uniform(0.02, 0.98) * h
+        x = cx + r.choice([-1, 1]) * r.uniform(40, 96)
+        s.solid(curve([(x - r.uniform(20, 46), y), (x - 8, y - 14), (x + r.uniform(18, 44), y + 2), (x + 12, y + r.uniform(20, 70)), (x - 14, y + r.uniform(18, 50))]), moss, round_=10, seed=seed + 60 + n, ragged=6, brush=2, tone=-0.14, up=0.7)
+    s.save(f"back/{name}")
+
+
+def nave(name, seed, w=1400, h=960):
+    """A pointed arch of the choir, its tracery broken, with a bell hung in it."""
+    pal = [hexc(c) for c in KINDS["drown"]["rock"]]
+    brass = [hexc(c) for c in ("#0f1830", "#1f3a5c", "#3e7290", "#7fc0c0", "#d0f4ea")]
+    r = rng(seed)
+    s = Sheet(w, h)
+    def pointed(inset):
+        a = w * 0.5 - inset
+        out = [(w * 0.5 - a, h + 30), (w * 0.5 - a, h * 0.52)]
+        for t in np.linspace(0, 1, 9)[1:]:
+            q = t * math.pi / 2
+            out.append((w * 0.5 - a * math.cos(q) ** 0.72, h * 0.52 - (h * 0.50 - inset * 0.8) * math.sin(q)))
+        return out
+    for n, (inset, wide, tone) in enumerate([(70, 116, -0.05), (128, 50, 0.04), (166, 24, -0.12)]):
+        left = pointed(inset)
+        right = [(w - x, y) for x, y in left][::-1]
+        s.solid(stroke(left + right[1:], wide, (1, 1), 8), pal, light=(-0.7, -0.5), round_=wide * 0.4, grain=34, rough=0.14, seed=seed + n, brush=4, up=0.15, tone=tone)
+    for y in np.linspace(h * 0.56, h * 0.96, 5):
+        for x in (70, w - 70):
+            s.solid(np.array([(x - 66, y), (x + 66, y), (x + 62, y + 16), (x - 62, y + 16)], float), pal, round_=7, brush=2, rough=0.1, tone=0.04)
+    x, y = w * 0.5, h * 0.30
+    strokes(s, [stroke([(x, h * 0.05), (x, y - 60)], 9, (1, 1))], [pal[1]], 3)
+    s.solid(curve([(x, y - 74), (x + 40, y - 56), (x + 66, y + 20), (x + 112, y + 100), (x + 118, y + 122), (x, y + 138), (x - 118, y + 122), (x - 112, y + 100), (x - 66, y + 20), (x - 40, y - 56)]), brass, round_=66, grain=40, rough=0.1, brush=3, up=0.3, seed=4)
+    strokes(s, [stroke([(x - 114, y + 104), (x, y + 122), (x + 114, y + 104)], 9, (1, 1))], [brass[3]], 6)
+    for n in range(18):
+        t = r.uniform(0, 1)
+        px = 70 + r.normal() * 30 if t < 0.5 else w - 70 + r.normal() * 30
+        py = r.uniform(0.4, 0.98) * h
+        s.solid(curve([(px - r.uniform(24, 50), py), (px, py - 14), (px + r.uniform(24, 50), py), (px + 14, py + r.uniform(24, 90)), (px - 12, py + r.uniform(20, 60))]), [hexc(c) for c in KINDS["drown"]["moss"]], round_=10, ragged=6, seed=seed + 50 + n, brush=2, tone=-0.12, up=0.7)
+    s.save(f"back/{name}")
+
+
+def pipes(name, seed, w=1200, h=1000):
+    """The pipes of a great organ, sunk in the silt."""
+    pal = [hexc(c) for c in ("#0a1226", "#17294a", "#2c4d78", "#5b8cae", "#a8dce0")]
+    s = Sheet(w, h)
+    r = rng(seed)
+    n = 15
+    for k in sorted(range(n), key=lambda k: abs(k - n / 2)):
+        x = 60 + k * (w - 120) / (n - 1)
+        tall = h * (0.42 + 0.5 * abs(math.sin((k + 0.5) / n * math.pi * 1.5))) * r.uniform(0.92, 1.04)
+        wd = 34
+        s.solid(np.array([(x - wd, h + 10), (x - wd, h - tall + 30), (x + wd, h - tall + 30), (x + wd, h + 10)], float), pal, light=(-0.9, -0.2), round_=33, grain=50, rough=0.05, seed=k, brush=3, up=0.2, tone=r.uniform(-0.06, 0.05))
+        s.solid(curve([(x + (wd + 5) * math.cos(a), h - tall + 30 + 13 * math.sin(a)) for a in np.linspace(0, 6.28, 12)[:-1]]), pal, round_=8, brush=1, rough=0, tone=0.12)
+        s.lay(fill(h, w, curve([(x + wd * 0.8 * math.cos(a), h - tall + 30 + 8 * math.sin(a)) for a in np.linspace(0, 6.28, 12)[:-1]])), pal[0])
+        m = curve([(x - 17, h - 170), (x, h - 214), (x + 17, h - 170), (x + 12, h - 150), (x - 12, h - 150)])
+        s.lay(fill(h, w, m), pal[0])
+    for y in (h - 120, h - 380):
+        s.solid(np.array([(10, y), (w - 10, y), (w - 10, y + 34), (10, y + 34)], float), pal, round_=14, brush=3, rough=0.1, tone=-0.02)
+    s.save(f"back/{name}")
+
+
+def chimney(name, seed, w=520, h=1500):
+    """A brick stack, banded with iron, that glows at its seams."""
+    pal = [hexc(c) for c in KINDS["kiln"]["rock"]]
+    iron = [hexc(c) for c in ("#0d090c", "#241a1c", "#46343a", "#7a5f5c", "#c09a80")]
+    r = rng(seed)
+    s = Sheet(w, h)
+    cx = w / 2
+    f = lambda y: 96 + 74 * (y / h) ** 1.4
+    s.solid(np.array([(cx - f(0), 60), (cx + f(0), 60), (cx + f(h), h + 10), (cx - f(h), h + 10)], float), pal, light=(-0.9, -0.2), round_=90, grain=70, rough=0.1, seed=seed, brush=3, up=0.05, tone=-0.02)
+    rows = int(h / 30)
+    outs, cols = [], []
+    for j in range(rows):
+        y = 60 + j * 30
+        outs.append(np.array([(cx - f(y), y), (cx + f(y), y), (cx + f(y), y + 4), (cx - f(y), y + 4)], float)); cols.append(pal[0])
+        for i in range(8):
+            x = cx - f(y) + (i + (0.5 if j % 2 else 0)) * f(y) * 2 / 7.5
+            if x < cx + f(y) - 4:
+                outs.append(np.array([(x, y), (x + 4, y), (x + 4, y + 30), (x, y + 30)], float)); cols.append(pal[0])
+    strokes(s, outs, cols, 2)
+    s.a = s.a * 1.0
+    for y in (60, h * 0.30, h * 0.62, h * 0.90):
+        ww = f(y) + 16
+        s.solid(np.array([(cx - ww, y), (cx + ww, y), (cx + ww, y + 40), (cx - ww, y + 40)], float), iron, light=(-0.8, -0.4), round_=16, brush=2, rough=0.1)
+        for k in range(7):
+            s.solid(curve([(cx - ww + 16 + k * (ww * 2 - 32) / 6 + 7 * math.cos(a), y + 20 + 7 * math.sin(a)) for a in np.linspace(0, 6.28, 8)[:-1]]), iron, round_=5, brush=0, rough=0, tone=0.16)
+    for y in (h * 0.45, h * 0.77):
+        o = curve([(cx - 42, y + 60), (cx - 42, y + 10), (cx, y - 34), (cx + 42, y + 10), (cx + 42, y + 60)], steps=6)
+        s.solid(o, iron, round_=9, brush=1, rough=0)
+        o2 = curve([(cx - 31, y + 52), (cx - 31, y + 12), (cx, y - 22), (cx + 31, y + 12), (cx + 31, y + 52)], steps=6)
+        m = fill(h, w, o2)
+        yy = np.arange(h)[:, None]
+        s.lay(m, ramp(np.clip(1 - np.abs(yy - y - 40) / 80, 0, 1) * np.ones((h, w)), [hexc("#7a1c08"), hexc("#ff6a1c"), hexc("#ffd070")]), 2.0, 0.95)
+        soft = nd.gaussian_filter(m, 26) * s.a
+        s.tint(hexc("#ff6a24"), 0.7, soft * (1 - m))
+        s.glow = np.maximum(s.glow, soft * 0.7)
+        for k in range(3):
+            strokes(s, [stroke([(cx - 16 + k * 16, y - 20), (cx - 16 + k * 16, y + 56)], 6, (1, 1))], [iron[0]], 5)
+    s.save(f"back/{name}", glow=True)
+
+
+def furnace(name, seed, w=1400, h=980):
+    """A furnace arch: its mouth burns."""
+    pal = [hexc(c) for c in KINDS["kiln"]["rock"]]
+    iron = [hexc(c) for c in ("#0d090c", "#241a1c", "#46343a", "#7a5f5c", "#c09a80")]
+    s = Sheet(w, h)
+    cx, r_out, r_in = w / 2, 600, 440
+    cy = h * 0.72
+    s.solid(np.concatenate([[(cx - r_out - 60, h + 20)], [(cx - r_out - 60, cy - 120)], [(cx + math.cos(a) * r_out, cy + math.sin(a) * r_out * 0.98) for a in np.linspace(math.pi, 2 * math.pi, 30)], [(cx + r_out + 60, cy - 120)], [(cx + r_out + 60, h + 20)]]), pal, light=(-0.6, -0.7), round_=60, grain=80, rough=0.2, seed=seed, brush=5, up=0.3, tone=-0.10)
+    n = 25
+    for k in range(n):
+        a0, a1 = math.pi * (1 + k / n) + 0.008, math.pi * (1 + (k + 1) / n) - 0.008
+        o = np.array([(cx + math.cos(a0) * r_in, cy + math.sin(a0) * r_in), (cx + math.cos(a1) * r_in, cy + math.sin(a1) * r_in), (cx + math.cos(a1) * (r_in + 112), cy + math.sin(a1) * (r_in + 112)), (cx + math.cos(a0) * (r_in + 112), cy + math.sin(a0) * (r_in + 112))])
+        s.solid(o, pal, round_=16, grain=22, rough=0.25, seed=k, brush=3, up=0.25, tone=0.04 + (k * 37 % 7 - 3) * 0.016)
+    mouth = np.concatenate([[(cx - r_in, h + 20)], [(cx + math.cos(a) * r_in, cy + math.sin(a) * r_in) for a in np.linspace(math.pi, 2 * math.pi, 40)], [(cx + r_in, h + 20)]])
+    m = fill(h, w, mouth)
+    yy, xx = np.mgrid[0:h, 0:w]
+    hot = np.clip((yy - cy + 330) / 560, 0, 1) + noise(h, w, 120, seed, 4) * 0.12
+    s.rgb = np.where((m > 0.5)[..., None], ramp(hot * 0.9, [hexc("#140607"), hexc("#3c0f0a"), hexc("#a02c0c"), hexc("#ff7a22"), hexc("#ffd880")]), s.rgb)
+    s.a = np.maximum(s.a, m)
+    s.z = s.z * (1 - m)
+    s.glow = np.clip(m * hot * 0.95 + nd.gaussian_filter(m, 30) * (1 - m) * 0.45 * s.a, 0, 1)
+    s.tint(hexc("#ff6a24"), 0.5, nd.gaussian_filter(m, 24) * (1 - m) * smooth(cy - 440, h, yy))
+    for k in range(9):
+        x = cx - r_in + 50 + k * (2 * r_in - 100) / 8
+        top = cy - math.sqrt(max(0, r_in ** 2 - (x - cx) ** 2)) + 6
+        s.solid(np.array([(x - 11, top), (x + 11, top), (x + 11, h + 10), (x - 11, h + 10)], float), iron, light=(-0.9, -0.2), round_=10, brush=1, rough=0)
+    s.save(f"back/{name}", glow=True)
+
+
+def wheel(name, seed, n=900):
+    """A great iron wheel, toothed, that turns."""
+    iron = [hexc(c) for c in ("#0d090c", "#241a1c", "#46343a", "#7a5f5c", "#c09a80")]
+    s = Sheet(n, n)
+    c = n / 2
+    teeth = 22
+    pts = []
+    for k in range(teeth * 4):
+        a = k / (teeth * 4) * 2 * math.pi
+        rr = 440 if k % 4 in (0, 1) else 392
+        pts.append((c + math.cos(a) * rr, c + math.sin(a) * rr))
+    out = fill(n, n, np.array(pts))
+    hole = fill(n, n, curve([(c + math.cos(a) * 318, c + math.sin(a) * 318) for a in np.linspace(0, 6.28, 30)[:-1]]))
+    ring = out * (1 - hole)
+    s.solid(ring, iron, round_=30, grain=40, rough=0.15, seed=seed, brush=3, up=0.3)
+    for k in range(6):
+        a = k / 6 * 2 * math.pi
+        s.solid(stroke([(c + math.cos(a) * 60, c + math.sin(a) * 60), (c + math.cos(a) * 334, c + math.sin(a) * 334)], 58, (1.1, 0.8)), iron, round_=20, brush=2, rough=0.12, seed=k)
+    s.solid(curve([(c + math.cos(a) * 104, c + math.sin(a) * 104) for a in np.linspace(0, 6.28, 20)[:-1]]), iron, round_=40, brush=2, rough=0.1, tone=0.05)
+    s.lay(fill(n, n, curve([(c + math.cos(a) * 34, c + math.sin(a) * 34) for a in np.linspace(0, 6.28, 14)[:-1]])), iron[0])
+    s.save(f"back/{name}")
+
+
+def farther(kind, seed, w=2048, h=1152):
+    """The farthest haze of the choir and of the Kiln, with their own shapes in it."""
+    f = {k: hexc(v) for k, v in FAR[kind].items()}
+    yy, xx = np.mgrid[0:h, 0:w] / np.array([h, w])[:, None, None]
+    n = noise(h, w, 420, seed, 4)
+    low = kind == "kiln"
+    cy_ = 0.82 if low else 0.30
+    base = ramp(np.clip(0.16 + 0.66 * np.exp(-(((xx - 0.5) / 0.40) ** 2 + ((yy - cy_) / 0.40) ** 2)) + n * 0.10, 0, 1), [f["deep"], mix(f["deep"], f["mid"], 0.6), f["mid"], mix(f["mid"], f["glow"], 0.55), f["glow"]])
+    r = rng(seed + 1)
+    for depth in range(4):
+        t = depth / 3
+        col = mix(mix(f["mid"], f["glow"], 0.40 - 0.3 * t), f["deep"], 0.15 + 0.5 * t)
+        m = np.zeros((h, w))
+        if kind == "drown":
+            step = 190 + depth * 70
+            x = -step * r.uniform(0, 1)
+            while x < w + step:
+                ww = 13 + depth * 7
+                m = np.maximum(m, fill(h, w, np.array([(x - ww, h), (x - ww, 0), (x + ww, 0), (x + ww, h)], float)))
+                top = h * (0.30 - 0.05 * depth)
+                arch_ = [(x, top + step * 0.5)] + [(x + step * 0.5 - step * 0.5 * math.cos(q) ** 0.7, top + step * 0.5 - step * 0.75 * math.sin(q)) for q in np.linspace(0.05, math.pi / 2, 8)]
+                arch_ += [(2 * (x + step / 2) - px, py) for px, py in arch_][::-1]
+                m = np.maximum(m, fill(h, w, stroke(arch_, ww * 1.1, (1, 1), 4)))
+                if r.random() < 0.4:
+                    bx, by = x + step / 2, top + step * 0.30
+                    b = 24 + depth * 10
+                    m = np.maximum(m, fill(h, w, curve([(bx, by - b), (bx + b * 0.5, by - b * 0.6), (bx + b, by + b), (bx - b, by + b), (bx - b * 0.5, by - b * 0.6)])))
+                x += step
+        else:
+            for q in range(5 + depth * 2):
+                x = r.uniform(-0.02, 1.02) * w
+                ww = r.uniform(26, 52) * (0.7 + t)
+                top = r.uniform(0.02, 0.5) * h
+                m = np.maximum(m, fill(h, w, np.array([(x - ww * 1.5, h), (x - ww, top), (x + ww, top), (x + ww * 1.5, h)], float)))
+                m = np.maximum(m, fill(h, w, np.array([(x - ww * 1.3, top + 20), (x - ww * 1.3, top), (x + ww * 1.3, top), (x + ww * 1.3, top + 20)], float)))
+                if r.random() < 0.6:
+                    y = r.uniform(0.4, 0.8) * h
+                    m = np.maximum(m, fill(h, w, stroke([(x, y), (x + 160, y + 6), (x + 330, y - 4)], 20 + 8 * depth, (1, 1))))
+            g = fill(h, w, curve([(r.uniform(0.1, 0.9) * w + math.cos(a) * 150, h * 0.62 + math.sin(a) * 150) for a in np.linspace(0, 6.28, 24)[:-1]])) if depth == 1 else 0
+            m = np.maximum(m, g)
+        ground = h * (0.97 - 0.05 * (3 - depth)) + noise(1, w, 260, seed + depth + 5, 4)[0] * 30
+        m = np.maximum(m, (np.arange(h)[:, None] > ground[None]).astype(float))
+        m = nd.gaussian_filter(m, 6.5 - depth * 1.3)
+        haze = np.clip(0.55 + 0.42 * t + (0.35 * (0.6 - yy) if low else 0.35 * (yy - 0.6)), 0.2, 1)
+        base = base * (1 - (m * haze)[..., None]) + col * (m * haze)[..., None]
+    glow = np.exp(-(((xx - 0.5) / 0.3) ** 2 + ((yy - cy_) / 0.24) ** 2))
+    base = np.clip(base + (f["warm"] * 0.20) * glow[..., None], 0, 1)
+    s = Sheet(w, h)
+    s.rgb, s.a = kuwahara(base, 6), np.ones((h, w))
+    s.save(f"back/{kind}_far", normal=False)
+
+
+def own():
+    pillar("drown_trunk1", 501); pillar("drown_trunk2", 502, 460, 1300)
+    nave("drown_arch", 505); pipes("drown_crag", 507); farther("drown", 509)
+    chimney("kiln_trunk1", 521); chimney("kiln_trunk2", 522, 440, 1350)
+    furnace("kiln_arch", 525); wheel("kiln_wheel", 527); farther("kiln", 529)
+
+
+if __name__ == "__main__" and (not sys.argv[1:] or "own" in sys.argv[1:]):
+    own()

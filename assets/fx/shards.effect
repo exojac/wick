@@ -1,0 +1,13 @@
+format = 1
+rate = 0.0
+burst = 13
+life = 0.9
+speed = 5.4
+vary = 0.6
+spread = 70.0
+pull = [0.0, -18.0, 0.0]
+size = 0.1
+sizes = [1.0, 1.0, 0.5]
+spin = 9.0
+color = [1.0, 1.0, 1.0]
+material = "shard"

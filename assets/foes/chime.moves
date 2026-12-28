@@ -1,0 +1,38 @@
+format = 1
+start = "float"
+
+[[act]]
+name = "float"
+clip = "float"
+
+[[act]]
+name = "ring"
+clip = "ring"
+loop = false
+
+[[act]]
+name = "hurt"
+clip = "hurt"
+loop = false
+
+[[turn]]
+to = "hurt"
+when = "hurt"
+fade = 0.0
+
+[[turn]]
+to = "ring"
+when = "ring"
+fade = 0.05
+
+[[turn]]
+from = "ring"
+to = "float"
+when = "done"
+fade = 0.1
+
+[[turn]]
+from = "hurt"
+to = "float"
+when = "done"
+fade = 0.08

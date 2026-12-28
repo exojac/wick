@@ -1,0 +1,44 @@
+format = 1
+tempo = 148
+echo = 0.3
+gain = 0.9
+
+[[voice]]
+wave = "pad"
+volume = 0.2
+bright = 2200
+attack = 0.05
+release = 0.4
+notes = "a2+e3+c4:4 | a2+e3+c4:4 | f2+c3+a3:4 | g2+d3+b3:4 | a2+e3+c4:4 | c3+g3+e4:4 | d3+a3+f4:4 | e3+b3+g#4:4"
+
+[[voice]]
+wave = "saw"
+volume = 0.13
+bright = 900
+notes = "a1:0.5 a1:0.5 a1:0.5 a2:0.5 a1:0.5 a1:0.5 a2:0.5 a1:0.5 | a1:0.5 a1:0.5 a1:0.5 c2:0.5 a1:0.5 a1:0.5 c2:0.5 a1:0.5 | f1:0.5 f1:0.5 f1:0.5 f2:0.5 f1:0.5 f1:0.5 f2:0.5 f1:0.5 | g1:0.5 g1:0.5 g1:0.5 g2:0.5 g1:0.5 g1:0.5 g2:0.5 g1:0.5 | a1:0.5 a1:0.5 a1:0.5 a2:0.5 a1:0.5 a1:0.5 a2:0.5 a1:0.5 | c2:0.5 c2:0.5 c2:0.5 c3:0.5 c2:0.5 c2:0.5 c3:0.5 c2:0.5 | d2:0.5 d2:0.5 d2:0.5 d3:0.5 d2:0.5 d2:0.5 d3:0.5 d2:0.5 | e2:0.5 e2:0.5 e2:0.5 e3:0.5 e2:0.5 e2:0.5 e3:0.5 e2:0.5"
+
+[[voice]]
+wave = "kick"
+volume = 0.42
+notes = "x x:0.5 x:0.5 x x"
+
+[[voice]]
+wave = "snare"
+volume = 0.2
+notes = ".:1 x .:1 x:0.75 x:0.25"
+
+[[voice]]
+wave = "hat"
+volume = 0.08
+notes = "x:0.5"
+
+[[voice]]
+wave = "bell"
+volume = 0.19
+notes = ".:32 | e5:1 a5:1 c6:1 b5:1 | a5:3 .:1 | a5:1 c6:1 f6:1 e6:1 | d6:3 .:1 | e6:1 c6:1 a5:1 e5:1 | g5:2 e6:2 | f6:1 e6:1 d6:1 a5:1 | b5:2 g#5:2"
+
+[[voice]]
+wave = "flute"
+volume = 0.22
+bright = 2600
+notes = ".:64 | e5:1 a5:1 c6:1 b5:1 | a5:4 | a5:1 c6:1 f6:1 e6:1 | d6:4 | e6:2 c6:2 | g6:4 | f6:2 d6:2 | e6:4"

@@ -1,0 +1,128 @@
+format = 1
+dots = 190
+
+[[bone]]
+name = "root"
+at = [0, 0]
+
+[[bone]]
+name = "body"
+parent = "root"
+at = [0, 40]
+
+[[bone]]
+name = "head"
+parent = "body"
+at = [78, 4]
+
+[[bone]]
+name = "leg0"
+parent = "body"
+at = [-56, 0]
+
+[[bone]]
+name = "leg1"
+parent = "body"
+at = [-18, 0]
+
+[[bone]]
+name = "leg2"
+parent = "body"
+at = [22, 0]
+
+[[bone]]
+name = "leg3"
+parent = "body"
+at = [56, 0]
+
+[[part]]
+name = "far1"
+bone = "leg1"
+image = "foes/mite_leg"
+at = [0, 0]
+pivot = [0.5, 0.93]
+tint = [0.55, 0.55, 0.6]
+
+[[part]]
+name = "far3"
+bone = "leg3"
+image = "foes/mite_leg"
+at = [0, 0]
+pivot = [0.5, 0.93]
+tint = [0.55, 0.55, 0.6]
+
+[[part]]
+name = "head"
+bone = "head"
+image = "foes/mite_head"
+at = [0, 0]
+pivot = [0.35, 0.5]
+
+[[part]]
+name = "shell"
+bone = "body"
+image = "foes/mite_shell"
+at = [0, 30]
+pivot = [0.5, 0.5]
+
+[[part]]
+name = "near0"
+bone = "leg0"
+image = "foes/mite_leg"
+at = [0, 0]
+pivot = [0.5, 0.93]
+
+[[part]]
+name = "near2"
+bone = "leg2"
+image = "foes/mite_leg"
+at = [0, 0]
+pivot = [0.5, 0.93]
+
+[[box]]
+name = "body"
+bone = "body"
+at = [-96, -36, 200, 128]
+
+[[clip]]
+name = "walk"
+time = 0.3
+loop = true
+ease = "flow"
+turn.head = [0, 4, 0.15, -4]
+turn.body = [0, 2, 0.15, -2]
+turn.leg0 = [0, -30, 0.15, 30]
+turn.leg1 = [0, 30, 0.15, -30]
+turn.leg2 = [0, -30, 0.15, 30]
+turn.leg3 = [0, 30, 0.15, -30]
+move.body = [0, 0, 0, 0.15, 0, 7]
+
+[[clip]]
+name = "windup"
+time = 0.42
+loop = false
+ease = "smooth"
+turn.body = [0, 0, 0.42, 16]
+turn.head = [0, 0, 0.42, 24]
+move.body = [0, 0, 0, 0.42, -22, 6]
+
+[[clip]]
+name = "rush"
+time = 0.16
+loop = true
+ease = "flow"
+turn.body = [0, -10, 0.08, -6]
+turn.head = [0, -8]
+turn.leg0 = [0, -30, 0.075, 30]
+turn.leg1 = [0, 30, 0.075, -30]
+turn.leg2 = [0, -30, 0.075, 30]
+turn.leg3 = [0, 30, 0.075, -30]
+
+[[clip]]
+name = "hurt"
+time = 0.24
+loop = false
+ease = "smooth"
+turn.body = [0, 22, 0.24, 0]
+turn.head = [0, 34, 0.24, 0]
+size.root = [0, 1.2, 0.78, 0.1, 0.92, 1.1, 0.24, 1, 1]

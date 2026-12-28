@@ -1,0 +1,39 @@
+format = 1
+tempo = 66
+echo = 0.45
+gain = 0.9
+
+[[voice]]
+wave = "pad"
+volume = 0.22
+bright = 1400
+attack = 0.8
+release = 1.6
+notes = "a2+e3+c4:6 | f2+c3+a3:6 | d2+a2+f3:6 | e2+b2+g#3:6 | a2+e3+c4:6 | f2+c3+a3:6 | g2+d3+b3:6 | e2+b2+g#3:6"
+
+[[voice]]
+wave = "pluck"
+volume = 0.2
+bright = 3000
+notes = "a3:1 c4:1 e4:1 a4:1 e4:1 c4:1 | f3:1 a3:1 c4:1 f4:1 c4:1 a3:1 | d3:1 f3:1 a3:1 d4:1 a3:1 f3:1 | e3:1 g#3:1 b3:1 e4:1 b3:1 g#3:1 | a3:1 c4:1 e4:1 a4:1 e4:1 c4:1 | f3:1 a3:1 c4:1 f4:1 c4:1 a3:1 | g3:1 b3:1 d4:1 g4:1 d4:1 b3:1 | e3:1 g#3:1 b3:1 e4:1 b3:1 g#3:1"
+
+[[voice]]
+wave = "flute"
+volume = 0.24
+bright = 2600
+attack = 0.08
+release = 0.5
+notes = "e5:2 a5:2 c6:1 b5:1 | a5:4 .:2 | f5:2 a5:2 d6:1 c6:1 | b5:5 .:1 | e5:2 a5:2 c6:1 b5:1 | c6:3 a5:3 | b5:2 g5:2 d5:2 | e5:5 .:1 | .:48"
+
+[[voice]]
+wave = "bell"
+volume = 0.1
+notes = ".:48 | a5:3 e6:3 | c6:6 | f5:3 a5:3 | g#5:6 | c6:3 b5:3 | a5:6 | d6:3 b5:3 | g#5:6"
+
+[[voice]]
+wave = "noise"
+volume = 0.035
+bright = 420
+sway = 9
+echo = 0
+notes = "x:48"

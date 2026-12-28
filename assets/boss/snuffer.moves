@@ -1,0 +1,102 @@
+format = 1
+start = "idle"
+
+[[act]]
+name = "idle"
+clip = "idle"
+
+[[act]]
+name = "lift"
+clip = "lift"
+loop = false
+
+[[act]]
+name = "slam"
+clip = "slam"
+loop = false
+
+[[act]]
+name = "draw"
+clip = "draw"
+loop = false
+
+[[act]]
+name = "sweep"
+clip = "sweep"
+loop = false
+
+[[act]]
+name = "call"
+clip = "call"
+loop = false
+
+[[act]]
+name = "stagger"
+clip = "stagger"
+loop = false
+
+[[act]]
+name = "fall"
+clip = "fall"
+loop = false
+
+[[turn]]
+to = "fall"
+when = "fall"
+fade = 0.1
+
+[[turn]]
+to = "stagger"
+when = "stagger"
+fade = 0.0
+
+[[turn]]
+to = "lift"
+when = "lift"
+fade = 0.12
+
+[[turn]]
+to = "draw"
+when = "draw"
+fade = 0.12
+
+[[turn]]
+to = "call"
+when = "call"
+fade = 0.15
+
+[[turn]]
+from = "lift"
+to = "slam"
+when = "done"
+fade = 0.0
+
+[[turn]]
+from = "draw"
+to = "sweep"
+when = "done"
+fade = 0.0
+
+[[turn]]
+from = "slam"
+to = "idle"
+when = "done"
+fade = 0.2
+
+[[turn]]
+from = "sweep"
+to = "idle"
+when = "done"
+fade = 0.2
+
+[[turn]]
+from = "call"
+to = "idle"
+when = "done"
+fade = 0.2
+
+[[turn]]
+from = "stagger"
+to = "idle"
+when = "done"
+fade = 0.12

@@ -1,0 +1,48 @@
+format = 1
+start = "fly"
+
+[[act]]
+name = "fly"
+clip = "fly"
+
+[[act]]
+name = "windup"
+clip = "windup"
+loop = false
+
+[[act]]
+name = "dive"
+clip = "dive"
+
+[[act]]
+name = "hurt"
+clip = "hurt"
+loop = false
+
+[[turn]]
+to = "hurt"
+when = "hurt"
+fade = 0.0
+
+[[turn]]
+to = "windup"
+when = "windup"
+fade = 0.06
+
+[[turn]]
+from = "windup"
+to = "dive"
+when = "done"
+fade = 0.04
+
+[[turn]]
+from = "dive"
+to = "fly"
+when = "dive < 0.5"
+fade = 0.12
+
+[[turn]]
+from = "hurt"
+to = "fly"
+when = "done"
+fade = 0.08

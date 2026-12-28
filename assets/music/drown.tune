@@ -1,0 +1,38 @@
+format = 1
+tempo = 54
+echo = 0.65
+gain = 0.9
+
+[[voice]]
+wave = "pad"
+volume = 0.26
+bright = 900
+attack = 1.2
+release = 2.4
+notes = "d2+a2+f3:8 | c2+g2+eb3:8 | bb1+f2+d3:8 | a1+e2+c#3:8"
+
+[[voice]]
+wave = "bell"
+volume = 0.15
+notes = "d5:1.5 a5:1.5 f6:3 e6:2 | eb5:1.5 g5:1.5 d6:5 | d5:1.5 f5:1.5 c6:3 bb5:2 | c#5:3 e5:3 a5:2"
+
+[[voice]]
+wave = "flute"
+volume = 0.17
+bright = 1500
+attack = 0.3
+release = 1.2
+notes = ".:32 | a5:3 d6:3 f6:1 e6:1 | d6:6 .:2 | f5:3 bb5:3 d6:2 | c#6:6 .:2"
+
+[[voice]]
+wave = "sine"
+volume = 0.22
+notes = "d2:8 | c2:8 | bb1:8 | a1:8"
+
+[[voice]]
+wave = "noise"
+volume = 0.05
+bright = 260
+sway = 11
+echo = 0
+notes = "x:32"

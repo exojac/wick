@@ -1,0 +1,10 @@
+format = 1
+cells = [6, 1]
+dots = 150
+pivot = [0.21, 0.5]
+
+[[clip]]
+name = "cut"
+frames = [0, 1, 2, 3, 4, 5]
+time = 0.03
+loop = false

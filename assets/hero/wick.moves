@@ -1,0 +1,273 @@
+format = 1
+start = "stand"
+
+[[act]]
+name = "stand"
+by = "speed"
+clips = [["idle", 0.0], ["run", 5.5]]
+
+[[act]]
+name = "rise"
+clip = "rise"
+loop = false
+
+[[act]]
+name = "fall"
+clip = "fall"
+
+[[act]]
+name = "land"
+clip = "land"
+loop = false
+
+[[act]]
+name = "dash"
+clip = "dash"
+loop = false
+
+[[act]]
+name = "strike_a"
+clip = "strike_a"
+loop = false
+
+[[act]]
+name = "strike_b"
+clip = "strike_b"
+loop = false
+
+[[act]]
+name = "strike_up"
+clip = "strike_up"
+loop = false
+
+[[act]]
+name = "strike_down"
+clip = "strike_down"
+loop = false
+
+[[act]]
+name = "cling"
+clip = "cling"
+
+[[act]]
+name = "hurt"
+clip = "hurt"
+loop = false
+
+[[act]]
+name = "sit"
+clip = "sit"
+
+[[act]]
+name = "heal"
+clip = "heal"
+
+[[act]]
+name = "swim"
+clip = "swim"
+
+[[turn]]
+to = "hurt"
+when = "hurt"
+fade = 0.0
+
+[[turn]]
+to = "dash"
+when = "dash"
+fade = 0.03
+
+[[turn]]
+to = "strike_a"
+when = "strike_a"
+fade = 0.03
+
+[[turn]]
+to = "strike_b"
+when = "strike_b"
+fade = 0.03
+
+[[turn]]
+to = "strike_up"
+when = "strike_up"
+fade = 0.03
+
+[[turn]]
+to = "strike_down"
+when = "strike_down"
+fade = 0.03
+
+[[turn]]
+to = "sit"
+when = "sit"
+fade = 0.12
+
+[[turn]]
+from = "sit"
+to = "stand"
+when = "sit < 0.5"
+fade = 0.12
+
+[[turn]]
+to = "heal"
+when = "heal"
+fade = 0.12
+
+[[turn]]
+from = "heal"
+to = "stand"
+when = "heal < 0.5"
+fade = 0.12
+
+[[turn]]
+to = "cling"
+when = "cling"
+fade = 0.12
+
+[[turn]]
+from = "cling"
+to = "stand"
+when = "cling < 0.5"
+fade = 0.12
+
+[[turn]]
+to = "swim"
+when = "swim"
+fade = 0.12
+
+[[turn]]
+from = "swim"
+to = "stand"
+when = "swim < 0.5"
+fade = 0.12
+
+[[turn]]
+from = "stand"
+to = "rise"
+when = "leap"
+fade = 0.03
+
+[[turn]]
+from = "stand"
+to = "fall"
+when = "air > 0.5"
+fade = 0.12
+
+[[turn]]
+from = "land"
+to = "rise"
+when = "leap"
+fade = 0.03
+
+[[turn]]
+from = "land"
+to = "fall"
+when = "air > 0.5"
+fade = 0.12
+
+[[turn]]
+from = "rise"
+to = "fall"
+when = "done"
+fade = 0.16
+
+[[turn]]
+from = "fall"
+to = "land"
+when = "air < 0.5"
+fade = 0.0
+
+[[turn]]
+from = "fall"
+to = "rise"
+when = "leap"
+fade = 0.03
+
+[[turn]]
+from = "rise"
+to = "land"
+when = "air < 0.5"
+fade = 0.03
+
+[[turn]]
+from = "land"
+to = "stand"
+when = "done"
+fade = 0.1
+
+[[turn]]
+from = "land"
+to = "stand"
+when = "speed > 2"
+fade = 0.1
+
+[[turn]]
+from = "strike_a"
+to = "fall"
+when = "done and air > 0.5"
+fade = 0.12
+
+[[turn]]
+from = "strike_a"
+to = "stand"
+when = "done"
+fade = 0.12
+
+[[turn]]
+from = "strike_b"
+to = "fall"
+when = "done and air > 0.5"
+fade = 0.12
+
+[[turn]]
+from = "strike_b"
+to = "stand"
+when = "done"
+fade = 0.12
+
+[[turn]]
+from = "strike_up"
+to = "fall"
+when = "done and air > 0.5"
+fade = 0.12
+
+[[turn]]
+from = "strike_up"
+to = "stand"
+when = "done"
+fade = 0.12
+
+[[turn]]
+from = "strike_down"
+to = "fall"
+when = "done and air > 0.5"
+fade = 0.12
+
+[[turn]]
+from = "strike_down"
+to = "stand"
+when = "done"
+fade = 0.12
+
+[[turn]]
+from = "dash"
+to = "fall"
+when = "done and air > 0.5"
+fade = 0.12
+
+[[turn]]
+from = "dash"
+to = "stand"
+when = "done"
+fade = 0.12
+
+[[turn]]
+from = "hurt"
+to = "fall"
+when = "done and air > 0.5"
+fade = 0.12
+
+[[turn]]
+from = "hurt"
+to = "stand"
+when = "done"
+fade = 0.12

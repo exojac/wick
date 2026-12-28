@@ -1,0 +1,241 @@
+"""Wick: a small candle in a cloak. Parts, bones and moves."""
+from paint import *
+
+D = 215
+WAX = [hexc(c) for c in ("#8d7f8f", "#cdbcb4", "#f3e6cf", "#fff8e6")]
+CLOAK = [hexc(c) for c in ("#140f22", "#241a3a", "#3b2b5c", "#5f4a86", "#9a83bd")]
+DARK = [hexc(c) for c in ("#0c0a16", "#191427", "#2b2240", "#463a5e")]
+STEEL = [hexc(c) for c in ("#3a4256", "#7f8ea6", "#c9d6e2", "#ffffff")]
+
+
+def head():
+    s = Sheet(170, 190)
+    # the shape of a drop of wax, a little wider below
+    o = curve([(85, 14), (118, 34), (140, 78), (141, 122), (118, 156), (85, 166), (52, 156), (29, 122), (30, 78), (52, 34)])
+    s.solid(o, WAX, light=(-0.35, -0.85), round_=62, rough=0.02, grain=60, seed=3, brush=1, up=0.35)
+    # drips
+    for (x, y, l, w) in [(48, 36, 40, 15), (70, 22, 26, 13), (116, 40, 52, 16), (99, 20, 30, 13)]:
+        s.solid(stroke([(x, y - 14), (x + 1, y + l * 0.5), (x, y + l)], w, lambda v: 0.75 + 0.35 * v), WAX, round_=7, rough=0, seed=5, brush=1, tone=0.10, up=0.2)
+    s.solid(curve([(85 + 27 * math.cos(a), 20 + 11 * math.sin(a)) for a in np.linspace(0, 6.28, 10)[:-1]]), WAX, round_=9, rough=0, brush=1, tone=0.12)
+    # the wick
+    strokes(s, [stroke([(85, 24), (83, 12), (88, 1)], 7, (1, 0.7))], [hexc("#2a1a1c")], 6)
+    # eyes: two tall dark ovals, close together, a little to the front
+    for x, w in ((82, 14.5), (119, 12.5)):
+        e = curve([(x + w * math.cos(a), 108 + 23 * math.sin(a)) for a in np.linspace(0, 6.28, 14)[:-1]])
+        m = fill(s.h, s.w, e)
+        s.lay(m, hexc("#120d1c"), s.z - 2)
+        hl = fill(s.h, s.w, curve([(x - 3 + 4 * math.cos(a), 98 + 6 * math.sin(a)) for a in np.linspace(0, 6.28, 9)[:-1]]))
+        s.lay(hl * 0.9, hexc("#ffe9c0"), None, 0.7)
+    # a little warmth low on the cheeks
+    yy, xx = np.mgrid[0:s.h, 0:s.w]
+    for x in (60, 134):
+        s.tint(hexc("#f0a080"), 0.30, np.exp(-(((xx - x) / 13) ** 2 + ((yy - 134) / 8) ** 2)) * (s.a > 0.5))
+    # wax lets light through near the flame
+    g = np.exp(-(((xx - 85) / 60) ** 2 + ((yy - 10) / 42) ** 2)) * s.a
+    s.tint(hexc("#ffc26a"), 0.55, g)
+    s.glow = np.maximum(s.glow, g * 0.75)
+    s.save("hero/head", glow=True)
+
+
+def blink():
+    s = Sheet(170, 190)
+    for x, w in ((82, 15), (119, 13)):
+        m = fill(s.h, s.w, curve([(x + (w + 2) * math.cos(a), 108 + 26 * math.sin(a)) for a in np.linspace(0, 6.28, 14)[:-1]]))
+        s.lay(m, hexc("#efdfc8"), 4.0)
+        strokes(s, [stroke([(x - w, 110), (x, 116), (x + w, 110)], 5, (0.8, 0.8))], [hexc("#120d1c")], 4)
+    s.save("hero/blink", normal=False)
+
+
+def cloak():
+    """The cloak hangs from the neck; three bones bend it."""
+    w, h = 230, 250
+    s = Sheet(w, h)
+    hem = [(24, 214), (44, 232), (60, 212), (78, 238), (98, 216), (118, 242), (138, 218), (158, 236), (174, 212), (206, 218)]
+    o = np.concatenate([curve([(96, 12), (72, 40), (50, 100), (30, 170), hem[0]], False, 8), np.array(hem[1:-1]), curve([hem[-1], (196, 160), (176, 100), (152, 40), (128, 12)], False, 8)])
+    s.solid(o, CLOAK, light=(-0.6, -0.6), round_=40, rough=0.10, grain=50, seed=9, brush=2, up=0.5)
+    for (x0, x1, t) in [(104, 66, 0.5), (112, 104, 0.4), (120, 150, 0.45), (98, 44, 0.4), (128, 184, 0.35)]:
+        strokes(s, [stroke([(x0, 40), ((x0 + x1) / 2, 120), (x1, 222)], 9, lambda v: math.sin(math.pi * min(1, v + 0.05)))], [mix(CLOAK[1], CLOAK[0], 0.5)], 3)
+        strokes(s, [stroke([(x0 - 7, 46), ((x0 + x1) / 2 - 8, 120), (x1 - 9, 216)], 5, lambda v: math.sin(math.pi * min(1, v + 0.05)))], [mix(CLOAK[2], CLOAK[3], t)], 5)
+    a = s.a.copy()
+    s.a = a
+    s.light_rim(CLOAK[4], 0.55, (-0.7, -0.7), 2.0)
+    s.save("hero/cloak")
+    # the collar, a ruff of wax-spotted cloth
+    c = Sheet(150, 74)
+    for n in range(7):
+        x = 20 + n * 18
+        c.solid(curve([(x - 16, 24), (x, 12), (x + 16, 24), (x + 9, 52 + 7 * (n % 2)), (x - 9, 50 + 7 * (n % 2))]), CLOAK[1:], round_=10, rough=0.05, seed=n, brush=1, up=0.4)
+    c.light_rim(CLOAK[4], 0.5, (-0.6, -0.8), 1.5)
+    c.save("hero/collar")
+
+
+def limbs():
+    s = Sheet(44, 78)
+    s.solid(stroke([(22, 6), (22, 38), (20, 66)], 17, (1.0, 0.72)), DARK, round_=8, rough=0, brush=1)
+    s.solid(curve([(10, 62), (26, 58), (40, 70), (34, 77), (10, 77)]), DARK, round_=7, rough=0, brush=1, tone=0.1)
+    s.light_rim(CLOAK[3], 0.6, (-0.8, -0.4), 1.4)
+    s.save("hero/leg")
+    s = Sheet(40, 84)
+    s.solid(stroke([(20, 8), (21, 44), (19, 74)], 14, (1.0, 0.8)), DARK, round_=7, rough=0, brush=1, tone=0.05)
+    s.solid(curve([(19 + 8.5 * math.cos(a), 74 + 8 * math.sin(a)) for a in np.linspace(0, 6.28, 9)[:-1]]), WAX, round_=7, rough=0, brush=1)
+    s.save("hero/arm")
+    # the needle: a long pin with a ring for a head
+    s = Sheet(260, 40)
+    s.solid(np.array([(56, 15), (180, 13), (256, 20), (180, 26), (56, 25)]), STEEL, light=(-0.2, -1), round_=6, rough=0, brush=0, up=0.8)
+    s.solid(np.array([(8, 16), (58, 15), (58, 25), (8, 24)]), [hexc(c) for c in ("#2a1a22", "#59323a", "#8d5548")], round_=5, rough=0, brush=0)
+    for k in range(5):
+        strokes(s, [stroke([(14 + k * 9, 15), (18 + k * 9, 25)], 2.4, (1, 1))], [hexc("#1c1018")], 4)
+    s.solid(np.array([(54, 8), (62, 8), (62, 32), (54, 32)]), STEEL, round_=4, rough=0, brush=0, tone=-0.1)
+    s.light_rim([1, 1, 1], 0.5, (-0.1, -1), 1.2)
+    s.save("hero/needle")
+
+
+def flame(frames=12, n=160, tall=220):
+    """A flame that burns round and round, for a sheet."""
+    out = Sheet(n * frames, tall)
+    noise_ = noise(tall * 2, n, 46, 21, 3, wrap=True)
+    yy, xx = np.mgrid[0:tall, 0:n]
+    v = 1 - yy / tall
+    for f in range(frames):
+        shift = int(f / frames * tall * 2)
+        nz = np.roll(noise_, -shift, 0)[:tall]
+        nz2 = np.roll(np.roll(noise_, -shift, 0), n // 3, 1)[tall:]
+        sway = np.sin(v * 4.2 - f / frames * 2 * math.pi) * 9 * v
+        x = (xx - n / 2 - sway - nz * 15 * v) / (n * 0.5)
+        prof = 0.40 * np.sqrt(np.clip(v / 0.20, 0, 1)) * np.clip(1 - v, 0, 1) ** 0.62 * (1 + 0.24 * nz2 * v)
+        d = np.abs(x) / np.maximum(prof, 1e-3)
+        body = smooth(1.05, 0.72, d) * (v > 0.02)
+        heat = np.clip(1.15 - d * 0.55 - v * 0.62, 0, 1)
+        col = ramp(heat, [hexc("#ff5a1c"), hexc("#ff8a24"), hexc("#ffc14a"), hexc("#fff0b0"), hexc("#ffffff")])
+        blue = smooth(0.16, 0.02, v) * 0.6
+        col = col * (1 - blue[..., None]) + hexc("#5a8cff") * blue[..., None]
+        a = body * smooth(0.0, 0.05, v) * smooth(1.0, 0.86, v)
+        out.rgb[:, f * n:(f + 1) * n] = col
+        out.a[:, f * n:(f + 1) * n] = np.clip(a, 0, 1)
+    out.save("hero/flame", normal=False)
+    open(os.path.join(OUT, "hero/flame.sheet"), "w").write(f'format = 1\ncells = [{frames}, 1]\ndots = {D}\npivot = [0.5, 0.03]\n\n[[clip]]\nname = "burn"\nframes = {list(range(frames))}\ntime = 0.055\n')
+
+
+def cloak_mesh():
+    """A grid over the cloak, tied to the chest and three bones that hang from it."""
+    w, h = 230, 250
+    cols, rows = 5, 6
+    spots, binds, corners = [], [], []
+    # bones: chest at the neck (112, 12 from the top); hem bones at 70, 140, 205 down, in puppet space
+    neck = (112, 14)
+    downs = [0, 32, 64]
+    for j in range(rows):
+        for i in range(cols):
+            u, v = i / (cols - 1), j / (rows - 1)
+            spots += [round(u, 4), round(v, 4)]
+            x, y = (u * w - neck[0]) * 0.72, -(v * h - neck[1]) * 0.47
+            t = max(0, min(2, v * 2.6 - 0.35))
+            k = int(min(1, t))
+            f = t - k
+            row = []
+            for b, share in ((k, 1 - f), (k + 1, f)):
+                if share > 0.001:
+                    row += [CAPE[b], round(x, 1), round(y + downs[b], 1), round(share, 3)]
+            binds.append(row)
+    for j in range(rows - 1):
+        for i in range(cols - 1):
+            a = j * cols + i
+            corners += [a, a + 1, a + cols, a + cols, a + 1, a + cols + 1]
+    return spots, corners, binds
+
+
+BONES = [
+    ("root", "", 0, 0, 0),
+    ("hips", "root", 0, 66, 0),
+    ("chest", "hips", 0, 50, 0),
+    ("head", "chest", 2, 14, 0),
+    ("fire", "head", 0, 148, 0),
+    ("cape1", "chest", 0, 4, 0),
+    ("cape2", "cape1", 0, -32, 0),
+    ("cape3", "cape2", 0, -32, 0),
+    ("leg_l", "hips", -14, 2, 0),
+    ("leg_r", "hips", 12, 2, 0),
+    ("arm", "chest", 10, -8, 0),
+    ("needle", "arm", 0, -62, 0),
+]
+CAPE = [5, 6, 7]
+
+
+def fmt(rows):
+    return "[" + ", ".join(f"{v:g}" for r in rows for v in r) + "]"
+
+
+CLIPS = {
+    "idle": dict(time=2.4, turn=dict(chest=[(0, 0), (1.2, 1.5)], head=[(0, 0), (1.3, -2.5)], arm=[(0, 14), (1.2, 18)], needle=[(0, 58)], cape1=[(0, 0), (1.2, 2)], cape2=[(0, 0), (1.4, 3)]), move=dict(hips=[(0, 0, 0), (1.2, 0, -3)], head=[(0, 0, 0), (1.3, 0, -2)])),
+    "run": dict(time=0.46, turn=dict(hips=[(0, -9)], chest=[(0, -7), (0.115, -4), (0.23, -7), (0.345, -4)], head=[(0, 9), (0.115, 6), (0.23, 9), (0.345, 6)], leg_l=[(0, 48), (0.115, 8), (0.23, -46), (0.345, -4)], leg_r=[(0, -46), (0.115, -4), (0.23, 48), (0.345, 8)], arm=[(0, -30), (0.23, 10)], needle=[(0, 80), (0.23, 70)], cape1=[(0, -26), (0.115, -20), (0.23, -26), (0.345, -20)], cape2=[(0, -16), (0.115, -26), (0.23, -16), (0.345, -26)], cape3=[(0, -14), (0.115, -26), (0.23, -14), (0.345, -26)]), move=dict(hips=[(0, 0, -6), (0.115, 0, 6), (0.23, 0, -6), (0.345, 0, 6)], leg_l=[(0, 0, 0), (0.115, 0, 0), (0.23, 0, 0), (0.345, 0, 13)], leg_r=[(0, 0, 0), (0.115, 0, 13), (0.23, 0, 0), (0.345, 0, 0)]), marks=dict(step=[0.05, 0.28])),
+    "rise": dict(time=0.4, loop=False, turn=dict(hips=[(0, -3), (0.12, -8)], head=[(0, 4), (0.12, 12)], leg_l=[(0, 10), (0.12, 34)], leg_r=[(0, -10), (0.12, -28)], arm=[(0, 30), (0.12, -30)], needle=[(0, 60)], cape1=[(0, -6), (0.15, 4)], cape2=[(0, 4), (0.15, 6)]), size=dict(root=[(0, 0.82, 1.22), (0.16, 0.95, 1.06), (0.4, 1, 1)])),
+    "fall": dict(time=0.5, turn=dict(hips=[(0, 4)], head=[(0, -8), (0.25, -6)], leg_l=[(0, 22), (0.25, 28)], leg_r=[(0, -18), (0.25, -24)], arm=[(0, 90), (0.25, 104)], needle=[(0, 40)], cape1=[(0, -30), (0.25, -38)], cape2=[(0, -46), (0.25, -36)], cape3=[(0, -36), (0.25, -50)]), size=dict(root=[(0, 0.95, 1.05)])),
+    "land": dict(time=0.2, loop=False, ease="smooth", turn=dict(head=[(0, 6), (0.2, 0)], leg_l=[(0, -22), (0.2, 0)], leg_r=[(0, 22), (0.2, 0)], arm=[(0, 40), (0.2, 14)], needle=[(0, 50), (0.2, 58)]), move=dict(hips=[(0, 0, -22), (0.09, 0, -12), (0.2, 0, 0)]), size=dict(root=[(0, 1.24, 0.76), (0.09, 0.95, 1.07), (0.2, 1, 1)])),
+    "dash": dict(time=0.3, loop=False, turn=dict(hips=[(0, -52), (0.3, -46)], chest=[(0, -10)], head=[(0, 42), (0.3, 40)], leg_l=[(0, -34)], leg_r=[(0, -20)], arm=[(0, -70)], needle=[(0, 96)], cape1=[(0, -20)], cape2=[(0, -8), (0.15, -16)], cape3=[(0, 6), (0.15, -10)]), size=dict(root=[(0, 1.32, 0.80), (0.12, 1.2, 0.88), (0.3, 1.0, 1.0)])),
+    "strike_a": dict(time=0.28, loop=False, ease="smooth", turn=dict(hips=[(0, 6), (0.05, -14), (0.28, -4)], chest=[(0, 10), (0.05, -18), (0.28, -2)], head=[(0, -8), (0.05, 16), (0.28, 2)], arm=[(0, 178), (0.05, 96), (0.09, 60), (0.28, 30)], needle=[(0, 74), (0.05, 2), (0.09, -28), (0.28, 40)], leg_l=[(0, 0), (0.05, 34), (0.28, 6)], leg_r=[(0, 0), (0.05, -32), (0.28, -4)], cape1=[(0, 8), (0.06, -28), (0.28, -6)], cape2=[(0, 6), (0.06, -30), (0.28, -6)])),
+    "strike_b": dict(time=0.28, loop=False, ease="smooth", turn=dict(hips=[(0, -14), (0.05, 2), (0.28, 0)], chest=[(0, -16), (0.05, 8), (0.28, 2)], head=[(0, 12), (0.05, -6), (0.28, 0)], arm=[(0, 20), (0.05, 84), (0.10, 122), (0.28, 40)], needle=[(0, -52), (0.05, -4), (0.10, 34), (0.28, 50)], leg_l=[(0, 24), (0.05, 30), (0.28, 0)], leg_r=[(0, -24), (0.05, -28), (0.28, 0)], cape1=[(0, -20), (0.06, 14), (0.28, 0)], cape2=[(0, -16), (0.06, 20), (0.28, 0)])),
+    "strike_up": dict(time=0.28, loop=False, ease="smooth", turn=dict(hips=[(0, 4), (0.05, -4), (0.28, 0)], head=[(0, 0), (0.05, 20), (0.28, 4)], arm=[(0, 70), (0.05, 158), (0.10, 196), (0.28, 60)], needle=[(0, -40), (0.05, 8), (0.10, 40), (0.28, 50)], cape1=[(0, 0), (0.08, -10), (0.28, 0)]), size=dict(root=[(0, 1.06, 0.92), (0.06, 0.92, 1.1), (0.28, 1, 1)])),
+    "strike_down": dict(time=0.30, loop=False, ease="smooth", turn=dict(hips=[(0, 10), (0.06, 24), (0.30, 6)], head=[(0, -10), (0.06, -28), (0.30, -8)], arm=[(0, 70), (0.05, 4), (0.10, -30), (0.30, 40)], needle=[(0, 40), (0.05, -4), (0.10, -40), (0.30, 40)], leg_l=[(0, 40), (0.30, 26)], leg_r=[(0, 30), (0.30, -10)], cape1=[(0, -40), (0.30, -20)], cape2=[(0, -40), (0.30, -20)])),
+    "cling": dict(time=1.0, turn=dict(hips=[(0, 8)], head=[(0, -16), (0.5, -13)], leg_l=[(0, 40)], leg_r=[(0, 12)], arm=[(0, 150)], needle=[(0, 100)], cape1=[(0, -10), (0.5, -14)], cape2=[(0, -14), (0.5, -20)])),
+    "hurt": dict(time=0.36, loop=False, turn=dict(hips=[(0, 26), (0.36, 8)], chest=[(0, 14), (0.36, 0)], head=[(0, 24), (0.36, 0)], leg_l=[(0, 40), (0.36, 0)], leg_r=[(0, 60), (0.36, 0)], arm=[(0, 130), (0.36, 20)], needle=[(0, 60)], cape1=[(0, 40), (0.36, 0)], cape2=[(0, 40), (0.36, 0)]), size=dict(root=[(0, 0.8, 1.15), (0.1, 1.1, 0.92), (0.36, 1, 1)])),
+    "sit": dict(time=3.0, turn=dict(hips=[(0, 4)], chest=[(0, -6), (1.5, -3)], head=[(0, -10), (1.5, -13)], leg_l=[(0, 84)], leg_r=[(0, 76)], arm=[(0, 40)], needle=[(0, 118)], cape1=[(0, 10)], cape2=[(0, 24)]), move=dict(hips=[(0, 0, -42), (1.5, 0, -44)])),
+    "heal": dict(time=0.8, turn=dict(hips=[(0, 0)], chest=[(0, -8), (0.4, -10)], head=[(0, -14), (0.4, -18)], leg_l=[(0, 60)], leg_r=[(0, -54)], arm=[(0, 30), (0.4, 36)], needle=[(0, 58)], cape1=[(0, 10), (0.4, 18)], cape2=[(0, 24), (0.4, 34)]), move=dict(hips=[(0, 0, -26), (0.4, 0, -30)])),
+    "swim": dict(time=0.8, turn=dict(hips=[(0, -58), (0.4, -64)], head=[(0, 46), (0.4, 52)], leg_l=[(0, 26), (0.4, -26)], leg_r=[(0, -26), (0.4, 26)], arm=[(0, -40), (0.4, 40)], needle=[(0, 80)], cape1=[(0, 6), (0.4, -10)], cape2=[(0, 16), (0.4, -16)], cape3=[(0, 20), (0.4, -20)])),
+}
+
+
+def write():
+    out = ['format = 1', f'dots = {D}', '']
+    for name, up, x, y, t in BONES:
+        out += ["[[bone]]", f'name = "{name}"'] + ([f'parent = "{up}"'] if up else []) + [f"at = [{x}, {y}]"] + ([f"turn = {t}"] if t else []) + [""]
+    spots, corners, binds = cloak_mesh()
+    def part(name, bone, image, at=(0, 0), pivot=(0.5, 0.5), turn=0, **more):
+        out.extend(["[[part]]", f'name = "{name}"', f'bone = "{bone}"', f'image = "{image}"', f"at = [{at[0]}, {at[1]}]", f"pivot = [{pivot[0]}, {pivot[1]}]"] + ([f"turn = {turn}"] if turn else []) + [f"{k} = {v}" for k, v in more.items()] + [""])
+    part("needle", "needle", "hero/needle", (0, 0), (0.13, 0.5), 0)
+    part("leg_far", "leg_r", "hero/leg", (0, 6), (0.5, 0.97), tint="[0.62, 0.62, 0.7]")
+    part("leg_near", "leg_l", "hero/leg", (0, 6), (0.5, 0.97))
+    out.extend(["[[part]]", 'name = "cloak"', 'bone = "chest"', 'image = "hero/cloak"', "spots = " + str(spots), "corners = " + str(corners), "binds = " + str(binds), ""])
+    part("arm", "arm", "hero/arm", (0, 0), (0.5, 0.90))
+    part("collar", "chest", "hero/collar", (2, 6), (0.5, 0.5), size="[0.72, 0.7]")
+    part("head", "head", "hero/head", (0, -10), (0.47, 0.0))
+    part("lids", "head", "", (0, -10), (0.47, 0.0))
+    out += ['[[box]]', 'name = "body"', 'bone = "hips"', "at = [-34, -60, 68, 210]", ""]
+    for name, c in CLIPS.items():
+        out += ["[[clip]]", f'name = "{name}"', f"time = {c['time']}"] + (["loop = false"] if c.get("loop") is False else []) + ([f'ease = "{c["ease"]}"'] if "ease" in c else [])
+        for what in ("turn", "move", "size"):
+            for bone, rows in c.get(what, {}).items():
+                out.append(f"{what}.{bone} = {fmt(rows)}")
+        for m, at in c.get("marks", {}).items():
+            out.append(f"marks.{m} = {at}")
+        if name in ("idle", "sit"):
+            out.append('show.lids = [0.0, "", 1.9, "hero/blink", 2.02, ""]')
+        out.append("")
+    open(os.path.join(OUT, "hero/wick.puppet"), "w").write("\n".join(out))
+    m = ['format = 1', 'start = "stand"', '', '[[act]]', 'name = "stand"', 'by = "speed"', 'clips = [["idle", 0.0], ["run", 5.5]]', '']
+    acts = dict(rise="rise", fall="fall", land="land", dash="dash", strike_a="strike_a", strike_b="strike_b", strike_up="strike_up", strike_down="strike_down", cling="cling", hurt="hurt", sit="sit", heal="heal", swim="swim")
+    for a, c in acts.items():
+        m += ["[[act]]", f'name = "{a}"', f'clip = "{c}"'] + ([] if CLIPS[c].get("loop", True) else ["loop = false"]) + [""]
+    def turn(to, when, fade, frm=None):
+        m.extend(["[[turn]]"] + ([f'from = "{frm}"'] if frm else []) + [f'to = "{to}"', f'when = "{when}"', f"fade = {fade}", ""])
+    for a in ("hurt", "dash", "strike_a", "strike_b", "strike_up", "strike_down"):
+        turn(a, a, 0.03 if a != "hurt" else 0.0)
+    for a in ("sit", "heal", "cling", "swim"):
+        turn(a, a, 0.12)
+        turn("stand", f"{a} < 0.5", 0.12, a)
+    for a in ("stand", "land"):
+        turn("rise", "leap", 0.03, a)
+        turn("fall", "air > 0.5", 0.12, a)
+    turn("fall", "done", 0.16, "rise")
+    turn("land", "air < 0.5", 0.0, "fall")
+    turn("rise", "leap", 0.03, "fall")
+    turn("land", "air < 0.5", 0.03, "rise")
+    turn("stand", "done", 0.10, "land")
+    turn("stand", "speed > 2", 0.10, "land")
+    for a in ("strike_a", "strike_b", "strike_up", "strike_down", "dash", "hurt"):
+        turn("fall", "done and air > 0.5", 0.12, a)
+        turn("stand", "done", 0.12, a)
+    open(os.path.join(OUT, "hero/wick.moves"), "w").write("\n".join(m))
+
+
+if __name__ == "__main__":
+    head(); blink(); cloak(); limbs(); flame(); write()

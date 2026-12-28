@@ -1,0 +1,11625 @@
+format = 1
+
+[[entity]]
+id = "air"
+name = "air"
+at = [0.0, 0.0, 0.0]
+
+[entity.Ambience]
+light = [0.5, 0.62, 0.72]
+
+[[entity]]
+id = "hero"
+name = "hero"
+at = [-15.0, 0.6, 0.0]
+
+[entity.Puppet]
+puppet = "hero/wick"
+lit = 0.85
+shine = 0.5
+order = 3
+
+[entity.Animator]
+moves = "hero/wick"
+
+[[entity]]
+id = "hero-flame"
+name = "hero-flame"
+at = [-15.0, 2.0, 0.0]
+
+[entity.Sprite]
+sheet = "hero/flame"
+clip = "burn"
+lit = 0.0
+haze = 0.0
+add = 0.45
+shine = 0.5
+order = 4
+
+[entity.Animator]
+
+[[entity]]
+id = "hero-lamp"
+name = "hero-lamp"
+at = [-15.0, 2.0, -0.9]
+
+[entity.Light]
+color = [1.0, 0.62, 0.27]
+power = 17.0
+reach = 7.5
+
+[[entity]]
+id = "hero-halo"
+name = "hero-halo"
+at = [-15.0, 2.0, 0.3]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 3.0
+tall = 3.0
+color = [1.0, 0.55, 0.2]
+alpha = 0.34
+add = 1.0
+lit = 0.0
+haze = 0.0
+order = -1
+
+[[entity]]
+id = "root-far"
+name = "root-far"
+at = [-74.7778, 4.0, 60.0]
+
+[entity.Sprite]
+order = -20
+image = "back/root_far"
+wide = 114.0053
+lit = 0.0
+haze = 0.0
+mirror = false
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-far-2"
+name = "root-far-2"
+at = [39.0, 4.0, 60.0]
+
+[entity.Sprite]
+order = -20
+image = "back/root_far"
+wide = 114.0053
+lit = 0.0
+haze = 0.0
+mirror = true
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-far-3"
+name = "root-far-3"
+at = [152.7778, 4.0, 60.0]
+
+[entity.Sprite]
+order = -20
+image = "back/root_far"
+wide = 114.0053
+lit = 0.0
+haze = 0.0
+mirror = false
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk"
+name = "root-trunk"
+at = [-67.9703, -7.4, 32.1148]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 33.4067
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-2"
+name = "root-trunk-2"
+at = [-59.2127, -7.4, 32.5191]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 40.5061
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-3"
+name = "root-trunk-3"
+at = [-44.7321, -7.4, 34.0456]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 36.1831
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-4"
+name = "root-trunk-4"
+at = [-32.2928, -7.4, 35.1522]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 39.4401
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-5"
+name = "root-trunk-5"
+at = [-19.7997, -7.4, 34.1963]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 31.191
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-6"
+name = "root-trunk-6"
+at = [-5.0862, -7.4, 33.9345]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 33.9417
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-7"
+name = "root-trunk-7"
+at = [5.1397, -7.4, 35.2088]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 37.999
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-8"
+name = "root-trunk-8"
+at = [19.0412, -7.4, 33.1086]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 34.9575
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-9"
+name = "root-trunk-9"
+at = [27.3355, -7.4, 32.5908]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 35.4115
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-10"
+name = "root-trunk-10"
+at = [39.85, -7.4, 32.8686]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 30.3977
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-11"
+name = "root-trunk-11"
+at = [47.7865, -7.4, 33.8756]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 36.4862
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-12"
+name = "root-trunk-12"
+at = [61.9653, -7.4, 32.0675]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 36.571
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-13"
+name = "root-trunk-13"
+at = [70.8081, -7.4, 34.7642]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 35.0465
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-14"
+name = "root-trunk-14"
+at = [78.899, -7.4, 34.3515]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 30.9133
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-15"
+name = "root-trunk-15"
+at = [88.8062, -7.4, 32.6907]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 40.2034
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-16"
+name = "root-trunk-16"
+at = [96.682, -7.4, 32.5088]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 34.9668
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-17"
+name = "root-trunk-17"
+at = [109.6676, -7.4, 34.3936]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 40.6444
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-18"
+name = "root-trunk-18"
+at = [123.7723, -7.4, 32.7607]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 31.3029
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-19"
+name = "root-trunk-19"
+at = [132.1365, -7.4, 34.9084]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 37.1937
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-20"
+name = "root-trunk-20"
+at = [143.3628, -7.4, 33.2607]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 38.2588
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog"
+name = "root-fog"
+at = [-40.0356, 1.3525, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 32.1324
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-2"
+name = "root-fog-2"
+at = [-18.8036, -0.2142, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 39.4372
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-3"
+name = "root-fog-3"
+at = [-2.3234, -0.8314, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 33.2727
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-4"
+name = "root-fog-4"
+at = [16.6177, 1.1131, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 39.3525
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-5"
+name = "root-fog-5"
+at = [39.1673, 0.6537, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 38.461
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-6"
+name = "root-fog-6"
+at = [64.5399, 1.3188, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 28.6952
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-7"
+name = "root-fog-7"
+at = [88.0535, -0.6409, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 33.9764
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-8"
+name = "root-fog-8"
+at = [113.4889, 1.2367, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 39.6661
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-9"
+name = "root-fog-9"
+at = [129.9138, -0.1015, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 28.935
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-21"
+name = "root-trunk-21"
+at = [-57.3586, -6.3, 21.2435]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 47.1022
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-22"
+name = "root-trunk-22"
+at = [-40.9038, -6.3, 22.9931]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 50.6958
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-23"
+name = "root-trunk-23"
+at = [-31.1391, -6.3, 21.1546]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 49.3253
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-24"
+name = "root-trunk-24"
+at = [-21.0653, -6.3, 22.2992]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 42.8037
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-25"
+name = "root-trunk-25"
+at = [-6.5281, -6.3, 22.2608]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 51.272
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-26"
+name = "root-trunk-26"
+at = [5.9119, -6.3, 21.3447]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 51.5743
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-27"
+name = "root-trunk-27"
+at = [19.7566, -6.3, 23.801]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 39.3357
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-28"
+name = "root-trunk-28"
+at = [29.4206, -6.3, 21.5757]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 42.1656
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-29"
+name = "root-trunk-29"
+at = [42.4494, -6.3, 23.8745]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 40.6188
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-30"
+name = "root-trunk-30"
+at = [58.3485, -6.3, 24.159]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 48.6741
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-31"
+name = "root-trunk-31"
+at = [69.554, -6.3, 22.9914]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 46.548
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-32"
+name = "root-trunk-32"
+at = [81.0692, -6.3, 21.9593]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 43.2906
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-33"
+name = "root-trunk-33"
+at = [95.4299, -6.3, 22.1617]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 41.4815
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-34"
+name = "root-trunk-34"
+at = [111.2797, -6.3, 23.6934]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 44.0058
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-35"
+name = "root-trunk-35"
+at = [124.76, -6.3, 21.3842]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 38.5032
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-36"
+name = "root-trunk-36"
+at = [136.6056, -6.3, 21.6197]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 53.3994
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-10"
+name = "root-fog-10"
+at = [-35.7163, 0.5924, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 42.2324
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-11"
+name = "root-fog-11"
+at = [-10.6501, -0.253, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 37.6076
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-12"
+name = "root-fog-12"
+at = [9.4309, 0.8746, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 32.9263
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-13"
+name = "root-fog-13"
+at = [27.2699, 1.1911, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 38.4273
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-14"
+name = "root-fog-14"
+at = [52.206, 0.399, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 40.0929
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-15"
+name = "root-fog-15"
+at = [73.5805, 0.4145, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 27.1261
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-16"
+name = "root-fog-16"
+at = [96.2413, 1.0365, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 38.6998
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-17"
+name = "root-fog-17"
+at = [121.8791, 0.2402, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 41.864
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-37"
+name = "root-trunk-37"
+at = [-36.9592, -5.5, 15.4773]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 70.3078
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-38"
+name = "root-trunk-38"
+at = [-20.0327, -5.5, 13.5512]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 53.9971
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-39"
+name = "root-trunk-39"
+at = [-1.3156, -5.5, 14.9976]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 59.9097
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-40"
+name = "root-trunk-40"
+at = [12.0666, -5.5, 13.6849]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 53.8317
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-41"
+name = "root-trunk-41"
+at = [24.0933, -5.5, 16.8978]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 61.3298
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-42"
+name = "root-trunk-42"
+at = [36.4821, -5.5, 13.4806]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 59.7522
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-43"
+name = "root-trunk-43"
+at = [53.007, -5.5, 15.1661]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 56.366
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-44"
+name = "root-trunk-44"
+at = [68.0889, -5.5, 16.065]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 53.7522
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-45"
+name = "root-trunk-45"
+at = [84.8088, -5.5, 16.8829]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 55.9508
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-46"
+name = "root-trunk-46"
+at = [97.5883, -5.5, 15.0309]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 63.4716
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-trunk-47"
+name = "root-trunk-47"
+at = [110.2774, -5.5, 14.5438]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 66.896
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-18"
+name = "root-fog-18"
+at = [-33.5487, -0.927, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 26.8102
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-19"
+name = "root-fog-19"
+at = [-12.1244, 1.1871, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 42.4699
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-20"
+name = "root-fog-20"
+at = [8.2569, 1.2184, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 42.7242
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-21"
+name = "root-fog-21"
+at = [29.1363, 0.8652, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 32.5762
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-22"
+name = "root-fog-22"
+at = [46.9792, 0.438, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 27.5556
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-23"
+name = "root-fog-23"
+at = [70.9394, 1.023, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 42.4773
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-24"
+name = "root-fog-24"
+at = [92.3157, -0.7065, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 42.2448
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-fog-25"
+name = "root-fog-25"
+at = [118.7602, 1.419, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 36.6916
+color = [0.24, 0.47, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-arch"
+name = "root-arch"
+at = [-23.7603, -2.0, 8.3663]
+
+[entity.Sprite]
+order = -20
+image = "back/root_arch"
+dots = 87.4653
+pivot_y = 0.0
+mirror = false
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-arch-2"
+name = "root-arch-2"
+at = [6.6993, -2.0, 9.0043]
+
+[entity.Sprite]
+order = -20
+image = "back/root_arch"
+dots = 83.2742
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-arch-3"
+name = "root-arch-3"
+at = [41.0931, -2.0, 8.9743]
+
+[entity.Sprite]
+order = -20
+image = "back/root_arch"
+dots = 91.3227
+pivot_y = 0.0
+mirror = false
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-arch-4"
+name = "root-arch-4"
+at = [72.929, -2.0, 8.3366]
+
+[entity.Sprite]
+order = -20
+image = "back/root_arch"
+dots = 79.7487
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-arch-5"
+name = "root-arch-5"
+at = [101.2857, -2.0, 8.0647]
+
+[entity.Sprite]
+order = -20
+image = "back/root_arch"
+dots = 84.7641
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-crag"
+name = "root-crag"
+at = [-24.5998, -3.4, 6.8586]
+
+[entity.Sprite]
+order = -20
+image = "back/root_crag"
+dots = 96.7259
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-crag-2"
+name = "root-crag-2"
+at = [-3.3377, -3.4, 6.2381]
+
+[entity.Sprite]
+order = -20
+image = "back/root_crag"
+dots = 85.9463
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-crag-3"
+name = "root-crag-3"
+at = [14.0469, -3.4, 5.7936]
+
+[entity.Sprite]
+order = -20
+image = "back/root_crag"
+dots = 78.5868
+pivot_y = 0.0
+mirror = false
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-crag-4"
+name = "root-crag-4"
+at = [33.6924, -3.4, 6.0977]
+
+[entity.Sprite]
+order = -20
+image = "back/root_crag"
+dots = 85.2827
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-crag-5"
+name = "root-crag-5"
+at = [46.2447, -3.4, 6.3479]
+
+[entity.Sprite]
+order = -20
+image = "back/root_crag"
+dots = 88.609
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-crag-6"
+name = "root-crag-6"
+at = [73.1959, -3.4, 6.6578]
+
+[entity.Sprite]
+order = -20
+image = "back/root_crag"
+dots = 78.3585
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-crag-7"
+name = "root-crag-7"
+at = [93.6424, -3.4, 5.5076]
+
+[entity.Sprite]
+order = -20
+image = "back/root_crag"
+dots = 80.555
+pivot_y = 0.0
+mirror = false
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-ray"
+name = "root-ray"
+at = [-28.3143, 14.0, 8.6379]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 7.5504
+tall = 15.4627
+pivot_y = 1.0
+color = [0.62, 1.0, 0.85]
+alpha = 0.2079
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-ray-2"
+name = "root-ray-2"
+at = [-21.521, 14.0, 6.8482]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 5.2689
+tall = 15.5496
+pivot_y = 1.0
+color = [0.62, 1.0, 0.85]
+alpha = 0.1732
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-ray-3"
+name = "root-ray-3"
+at = [-10.0857, 14.0, 10.4947]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 7.8298
+tall = 15.419
+pivot_y = 1.0
+color = [0.62, 1.0, 0.85]
+alpha = 0.3306
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-ray-4"
+name = "root-ray-4"
+at = [-4.479, 14.0, 11.893]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 6.9836
+tall = 17.7712
+pivot_y = 1.0
+color = [0.62, 1.0, 0.85]
+alpha = 0.3736
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-ray-5"
+name = "root-ray-5"
+at = [5.5908, 14.0, 3.1571]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 4.7943
+tall = 15.6485
+pivot_y = 1.0
+color = [0.62, 1.0, 0.85]
+alpha = 0.3388
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-ray-6"
+name = "root-ray-6"
+at = [15.148, 14.0, 10.6099]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 4.2824
+tall = 16.7132
+pivot_y = 1.0
+color = [0.62, 1.0, 0.85]
+alpha = 0.1727
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-ray-7"
+name = "root-ray-7"
+at = [22.6846, 14.0, 9.8307]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 5.6211
+tall = 15.1782
+pivot_y = 1.0
+color = [0.62, 1.0, 0.85]
+alpha = 0.3753
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-ray-8"
+name = "root-ray-8"
+at = [25.8778, 14.0, 5.4727]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 4.0848
+tall = 17.2428
+pivot_y = 1.0
+color = [0.62, 1.0, 0.85]
+alpha = 0.1918
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-ray-9"
+name = "root-ray-9"
+at = [37.6305, 14.0, 6.0607]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 6.3408
+tall = 15.2328
+pivot_y = 1.0
+color = [0.62, 1.0, 0.85]
+alpha = 0.2586
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-ray-10"
+name = "root-ray-10"
+at = [44.1362, 14.0, 3.2523]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 4.8959
+tall = 17.6379
+pivot_y = 1.0
+color = [0.62, 1.0, 0.85]
+alpha = 0.233
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-ray-11"
+name = "root-ray-11"
+at = [52.2125, 14.0, 11.829]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 5.1834
+tall = 15.5053
+pivot_y = 1.0
+color = [0.62, 1.0, 0.85]
+alpha = 0.3458
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-ray-12"
+name = "root-ray-12"
+at = [61.638, 14.0, 4.79]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 4.7229
+tall = 17.0318
+pivot_y = 1.0
+color = [0.62, 1.0, 0.85]
+alpha = 0.3438
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-ray-13"
+name = "root-ray-13"
+at = [72.8457, 14.0, 7.2122]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 4.5331
+tall = 17.5619
+pivot_y = 1.0
+color = [0.62, 1.0, 0.85]
+alpha = 0.3408
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-ray-14"
+name = "root-ray-14"
+at = [80.8143, 14.0, 6.8514]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 5.3731
+tall = 16.3018
+pivot_y = 1.0
+color = [0.62, 1.0, 0.85]
+alpha = 0.2855
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-ray-15"
+name = "root-ray-15"
+at = [91.3393, 14.0, 11.4729]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 5.5499
+tall = 15.4899
+pivot_y = 1.0
+color = [0.62, 1.0, 0.85]
+alpha = 0.401
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-ray-16"
+name = "root-ray-16"
+at = [98.0277, 14.0, 3.9274]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 5.8044
+tall = 16.065
+pivot_y = 1.0
+color = [0.62, 1.0, 0.85]
+alpha = 0.3703
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "land-root"
+name = "land-root"
+at = [38.75, 13.0, 0.0]
+
+[entity.Lens]
+
+[entity.Land]
+name = "root"
+wide = 137.5
+tall = 54.0
+
+[[entity]]
+id = "frame"
+name = "frame"
+at = [42.5, 5.0, 0.0]
+
+[entity.Lens]
+
+[entity.Frame]
+wide = 129.0
+tall = 16.0
+away = 0.0
+
+[[entity]]
+id = "floor"
+name = "floor"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [-34.0, 7.0, -23.0, 6.5, -20.5, 1.2, -14.0, 0.3, -7.0, 0.0, 0.0, 0.0, 5.0, -0.1, 7.4, 0.5, 9.4, 1.5, 13.0, 1.7, 18.0, 1.6, 21.0, 1.0, 23.2, 0.9, 23.2, -12.1, -34.0, -12.1]
+fill = "ground/root_in"
+top = "ground/root_top"
+side = "ground/root_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+grows = ["flora/root_grass1", "flora/root_grass2", "flora/root_grass3", "flora/root_grass4", "flora/root_grass1", "flora/root_grass2", "flora/root_fern2"]
+every = 0.42
+vary = 0.45
+sway = 0.09
+spread = 0.35
+
+[entity.Body]
+
+[[entity]]
+id = "roof"
+name = "roof"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [-34.0, 21.6, 118.0, 21.6, 118.0, 10.8, 104.0, 11.2, 97.0, 10.6, 84.0, 11.0, 70.0, 10.4, 58.0, 11.4, 46.0, 10.9, 34.0, 11.6, 24.0, 10.6, 14.0, 11.3, 6.0, 10.7, -4.0, 11.4, -14.0, 10.8, -22.0, 9.6, -34.0, 9.0]
+fill = "ground/root_in"
+top = "ground/root_top"
+side = "ground/root_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+
+[entity.Body]
+
+[[entity]]
+id = "shelf"
+name = "shelf"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [-10.8, 2.9, -9.5, 3.06, -6.9, 3.06, -5.6, 2.9, -5.964, 1.9891, -7.68, 1.603, -9.24, 1.8289, -10.54, 2.1418]
+fill = "ground/root_in"
+top = "ground/root_top"
+side = "ground/root_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+grows = ["flora/root_grass1", "flora/root_grass2", "flora/root_grass3", "flora/root_grass4", "flora/root_grass1", "flora/root_grass2", "flora/root_fern2"]
+every = 0.42
+vary = 0.45
+sway = 0.09
+spread = 0.35
+
+[entity.Body]
+
+[[entity]]
+id = "ledge"
+name = "ledge"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [1.3, 3.6, 2.25, 3.76, 4.15, 3.76, 5.1, 3.6, 4.834, 2.9144, 3.58, 2.4313, 2.44, 2.6782, 1.49, 2.8315]
+fill = "ground/root_in"
+top = "ground/root_top"
+side = "ground/root_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+grows = ["flora/root_grass1", "flora/root_grass2", "flora/root_grass3", "flora/root_grass4", "flora/root_grass1", "flora/root_grass2", "flora/root_fern2"]
+every = 0.42
+vary = 0.45
+sway = 0.09
+spread = 0.35
+
+[entity.Body]
+
+[[entity]]
+id = "sign"
+name = "sign"
+at = [-1.0, 1.0, 0.0]
+
+[entity.Lens]
+
+[entity.Sign]
+words = "Walk    A  D        Leap    Space"
+reach = 4.5
+
+[[entity]]
+id = "jar"
+name = "jar"
+at = [-8.8, 3.0, 0.1]
+
+[entity.Sprite]
+image = "props/jar2"
+dots = 165.0
+pivot_y = 0.0
+order = 1
+
+[entity.Jar]
+embers = 4
+
+[[entity]]
+id = "jar-2"
+name = "jar-2"
+at = [-7.6, 3.0, 0.1]
+
+[entity.Sprite]
+image = "props/jar1"
+dots = 165.0
+pivot_y = 0.0
+order = 1
+
+[entity.Jar]
+embers = 3
+
+[[entity]]
+id = "jar-3"
+name = "jar-3"
+at = [11.6, 1.62, 0.1]
+
+[entity.Sprite]
+image = "props/jar1"
+dots = 165.0
+pivot_y = 0.0
+order = 1
+
+[entity.Jar]
+embers = 3
+
+[[entity]]
+id = "jar-4"
+name = "jar-4"
+at = [12.5, 1.66, 0.1]
+
+[entity.Sprite]
+image = "props/jar2"
+dots = 165.0
+pivot_y = 0.0
+order = 1
+
+[entity.Jar]
+embers = 3
+
+[[entity]]
+id = "sign-2"
+name = "sign-2"
+at = [12.0, 2.5, 0.0]
+
+[entity.Lens]
+
+[entity.Sign]
+words = "Strike    J        Hold  W  or  S  to strike up or down"
+reach = 3.4
+
+[[entity]]
+id = "mite"
+name = "mite"
+at = [18.0, 1.7, 0.0]
+
+[entity.Puppet]
+puppet = "foes/mite"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/mite"
+
+[entity.Foe]
+kind = "mite"
+roam = 3.0
+
+[[entity]]
+id = "floor2"
+name = "floor2"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [27.6, 0.6, 30.0, 0.8, 35.0, 0.6, 40.0, 1.1, 43.5, 1.0, 43.5, -12.4, 27.6, -12.4]
+fill = "ground/root_in"
+top = "ground/root_top"
+side = "ground/root_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+grows = ["flora/root_grass1", "flora/root_grass2", "flora/root_grass3", "flora/root_grass4", "flora/root_grass1", "flora/root_grass2", "flora/root_fern2"]
+every = 0.42
+vary = 0.45
+sway = 0.09
+spread = 0.35
+
+[entity.Body]
+
+[[entity]]
+id = "thorns"
+name = "thorns"
+at = [25.4, -4.32, 0.12]
+
+[entity.Sprite]
+image = "props/root_thorns"
+wide = 5.4
+tall = 1.08
+tiled = true
+dots = 120.0
+pivot_y = 0.0
+order = 1
+
+[entity.Thorn]
+wide = 5.1
+tall = 0.95
+
+[[entity]]
+id = "pit"
+name = "pit"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [22.0, -4.6, 25.0, -4.2, 29.0, -4.5, 29.0, -10.6, 22.0, -10.6]
+fill = "ground/root_in"
+top = "ground/root_top"
+side = "ground/root_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+
+[entity.Body]
+
+[[entity]]
+id = "mite-2"
+name = "mite-2"
+at = [32.5, 0.8, 0.0]
+
+[entity.Puppet]
+puppet = "foes/mite"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/mite"
+
+[entity.Foe]
+kind = "mite"
+roam = 3.4
+
+[[entity]]
+id = "moth"
+name = "moth"
+at = [38.0, 4.6, 0.0]
+
+[entity.Puppet]
+puppet = "foes/moth"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/moth"
+
+[entity.Foe]
+kind = "moth"
+roam = 5.0
+
+[[entity]]
+id = "ledge2"
+name = "ledge2"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [34.8, 3.5, 35.65, 3.66, 37.35, 3.66, 38.2, 3.5, 37.962, 2.7721, 36.84, 2.4529, 35.82, 2.4007, 34.97, 2.9331]
+fill = "ground/root_in"
+top = "ground/root_top"
+side = "ground/root_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+grows = ["flora/root_grass1", "flora/root_grass2", "flora/root_grass3", "flora/root_grass4", "flora/root_grass1", "flora/root_grass2", "flora/root_fern2"]
+every = 0.42
+vary = 0.45
+sway = 0.09
+spread = 0.35
+
+[entity.Body]
+
+[[entity]]
+id = "jar-5"
+name = "jar-5"
+at = [36.4, 3.6, 0.1]
+
+[entity.Sprite]
+image = "props/jar2"
+dots = 165.0
+pivot_y = 0.0
+order = 1
+
+[entity.Jar]
+embers = 5
+
+[[entity]]
+id = "pit2"
+name = "pit2"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [42.0, -4.4, 48.0, -4.1, 57.0, -4.5, 57.0, -10.5, 42.0, -10.5]
+fill = "ground/root_in"
+top = "ground/root_top"
+side = "ground/root_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+
+[entity.Body]
+
+[[entity]]
+id = "thorns-2"
+name = "thorns-2"
+at = [49.4, -4.32, 0.12]
+
+[entity.Sprite]
+image = "props/root_thorns"
+wide = 13.0
+tall = 1.08
+tiled = true
+dots = 120.0
+pivot_y = 0.0
+order = 1
+
+[entity.Thorn]
+wide = 12.7
+tall = 0.95
+
+[[entity]]
+id = "stone1"
+name = "stone1"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [45.1, 1.6, 45.65, 1.76, 46.75, 1.76, 47.3, 1.6, 47.146, 0.8259, 46.42, 0.5577, 45.76, 0.4683, 45.21, 1.0897]
+fill = "ground/root_in"
+top = "ground/root_top"
+side = "ground/root_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+grows = ["flora/root_grass1", "flora/root_grass2", "flora/root_grass3", "flora/root_grass4", "flora/root_grass1", "flora/root_grass2", "flora/root_fern2"]
+every = 0.42
+vary = 0.45
+sway = 0.09
+spread = 0.35
+
+[entity.Body]
+
+[[entity]]
+id = "stone2"
+name = "stone2"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [48.7, 2.9, 49.25, 3.06, 50.35, 3.06, 50.9, 2.9, 50.746, 2.2228, 50.02, 1.8672, 49.36, 1.92, 48.81, 2.1738]
+fill = "ground/root_in"
+top = "ground/root_top"
+side = "ground/root_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+grows = ["flora/root_grass1", "flora/root_grass2", "flora/root_grass3", "flora/root_grass4", "flora/root_grass1", "flora/root_grass2", "flora/root_fern2"]
+every = 0.42
+vary = 0.45
+sway = 0.09
+spread = 0.35
+
+[entity.Body]
+
+[[entity]]
+id = "stone3"
+name = "stone3"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [52.2, 1.8, 52.75, 1.96, 53.85, 1.96, 54.4, 1.8, 54.246, 1.0985, 53.52, 0.6045, 52.86, 0.7855, 52.31, 1.25]
+fill = "ground/root_in"
+top = "ground/root_top"
+side = "ground/root_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+grows = ["flora/root_grass1", "flora/root_grass2", "flora/root_grass3", "flora/root_grass4", "flora/root_grass1", "flora/root_grass2", "flora/root_fern2"]
+every = 0.42
+vary = 0.45
+sway = 0.09
+spread = 0.35
+
+[entity.Body]
+
+[[entity]]
+id = "moth-2"
+name = "moth-2"
+at = [50.0, 6.2, 0.0]
+
+[entity.Puppet]
+puppet = "foes/moth"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/moth"
+
+[entity.Foe]
+kind = "moth"
+roam = 5.0
+
+[[entity]]
+id = "floor3"
+name = "floor3"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [55.6, 1.2, 58.0, 1.3, 63.0, 1.1, 69.0, 1.2, 73.0, 0.7, 80.0, 0.6, 88.0, 0.7, 92.6, 0.9, 92.6, -12.4, 55.6, -12.4]
+fill = "ground/root_in"
+top = "ground/root_top"
+side = "ground/root_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+grows = ["flora/root_grass1", "flora/root_grass2", "flora/root_grass3", "flora/root_grass4", "flora/root_grass1", "flora/root_grass2", "flora/root_fern2"]
+every = 0.42
+vary = 0.45
+sway = 0.09
+spread = 0.35
+
+[entity.Body]
+
+[[entity]]
+id = "rest-root"
+name = "rest-root"
+at = [61.5, 1.15, 0.25]
+
+[entity.Sprite]
+image = "props/perch"
+dots = 170.0
+pivot_y = 0.0
+order = -1
+
+[entity.Perch]
+land = "root"
+
+[[entity]]
+id = "wick"
+name = "wick"
+at = [60.565, 2.9, 0.2]
+size = [0.42, 0.42, 1.0]
+
+[entity.Sprite]
+sheet = "hero/flame"
+clip = "burn"
+lit = 0.0
+haze = 0.0
+add = 0.5
+order = 0
+
+[entity.Animator]
+
+[[entity]]
+id = "wick-2"
+name = "wick-2"
+at = [62.435, 2.9, 0.2]
+size = [0.42, 0.42, 1.0]
+
+[entity.Sprite]
+sheet = "hero/flame"
+clip = "burn"
+lit = 0.0
+haze = 0.0
+add = 0.5
+order = 0
+
+[entity.Animator]
+
+[[entity]]
+id = "perchlight"
+name = "perchlight"
+at = [61.5, 3.08, -0.8]
+
+[entity.Light]
+color = [1.0, 0.68, 0.34]
+power = 22.0
+reach = 8.0
+
+[[entity]]
+id = "halo"
+name = "halo"
+at = [61.5, 2.68, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 6.0
+tall = 5.0
+color = [1.0, 0.55, 0.2]
+alpha = 0.25
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "sign-3"
+name = "sign-3"
+at = [61.5, 2.0, 0.0]
+
+[entity.Lens]
+
+[entity.Sign]
+words = ""
+reach = 0.1
+
+[[entity]]
+id = "bulb"
+name = "bulb"
+at = [71.0, 0.95, 0.0]
+
+[entity.Puppet]
+puppet = "foes/bulb"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/bulb"
+
+[entity.Foe]
+kind = "bulb"
+roam = 4.0
+
+[[entity]]
+id = "jar-6"
+name = "jar-6"
+at = [66.2, 1.15, 0.1]
+
+[entity.Sprite]
+image = "props/jar1"
+dots = 165.0
+pivot_y = 0.0
+order = 1
+
+[entity.Jar]
+embers = 3
+
+[[entity]]
+id = "jar-7"
+name = "jar-7"
+at = [67.0, 1.18, 0.1]
+
+[entity.Sprite]
+image = "props/jar2"
+dots = 165.0
+pivot_y = 0.0
+order = 1
+
+[entity.Jar]
+embers = 3
+
+[[entity]]
+id = "guard1"
+name = "guard1"
+at = [80.0, 0.7, 0.0]
+
+[entity.Puppet]
+puppet = "foes/mite"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/mite"
+
+[entity.Foe]
+kind = "mite"
+roam = 4.0
+
+[[entity]]
+id = "guard2"
+name = "guard2"
+at = [84.5, 0.7, 0.0]
+
+[entity.Puppet]
+puppet = "foes/acolyte"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/acolyte"
+
+[entity.Foe]
+kind = "acolyte"
+roam = 4.0
+
+[[entity]]
+id = "guard3"
+name = "guard3"
+at = [82.0, 5.0, 0.0]
+
+[entity.Puppet]
+puppet = "foes/moth"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/moth"
+
+[entity.Foe]
+kind = "moth"
+roam = 5.0
+
+[[entity]]
+id = "gate-draft"
+name = "gate-draft"
+at = [88.6, 0.6, 0.05]
+
+[entity.Sprite]
+image = "props/gate"
+tall = 3.4
+pivot_y = 0.0
+shine = 1.6
+order = -1
+
+[entity.Body]
+
+[entity.Gate]
+opens = "guard1,guard2,guard3"
+tall = 3.4
+
+[[entity]]
+id = "lintel"
+name = "lintel"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [86.6, 12.8, 90.8, 12.8, 90.8, 7.6, 89.9, 4.2, 88.6, 3.95, 87.4, 4.2, 86.6, 7.8]
+fill = "ground/root_in"
+top = "ground/root_top"
+side = "ground/root_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+
+[entity.Body]
+
+[[entity]]
+id = "gift-draft"
+name = "gift-draft"
+at = [91.4, 2.1, 0.0]
+
+[entity.Sprite]
+image = "props/gift"
+dots = 230.0
+lit = 0.2
+shine = 1.6
+haze = 0.0
+order = 3
+
+[entity.Gift]
+skill = "draft"
+title = "Draft"
+words = "Dash    K  or  Shift"
+
+[[entity]]
+id = "gift-draft-light"
+name = "gift-draft-light"
+at = [91.4, 2.1, -1.0]
+
+[entity.Light]
+color = [1.0, 0.72, 0.35]
+power = 34.0
+reach = 9.0
+
+[[entity]]
+id = "gift-draft-halo"
+name = "gift-draft-halo"
+at = [91.4, 2.1, 0.4]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 6.4
+tall = 6.4
+color = [1.0, 0.6, 0.25]
+alpha = 0.5
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "sign-4"
+name = "sign-4"
+at = [93.0, 1.6, 0.0]
+
+[entity.Lens]
+
+[entity.Sign]
+words = ""
+reach = 0.1
+
+[[entity]]
+id = "pit3"
+name = "pit3"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [91.0, -5.0, 96.0, -4.6, 103.0, -5.0, 103.0, -11.0, 91.0, -11.0]
+fill = "ground/root_in"
+top = "ground/root_top"
+side = "ground/root_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+
+[entity.Body]
+
+[[entity]]
+id = "thorns-3"
+name = "thorns-3"
+at = [97.0, -4.82, 0.12]
+
+[entity.Sprite]
+image = "props/root_thorns"
+wide = 7.6
+tall = 1.08
+tiled = true
+dots = 120.0
+pivot_y = 0.0
+order = 1
+
+[entity.Thorn]
+wide = 7.3
+tall = 0.95
+
+[[entity]]
+id = "floor4"
+name = "floor4"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [100.6, 1.0, 103.0, 1.0, 105.6, 0.9, 106.6, 0.2, 106.6, -25.8, 100.6, -25.8]
+fill = "ground/root_in"
+top = "ground/root_top"
+side = "ground/root_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+grows = ["flora/root_grass1", "flora/root_grass2", "flora/root_grass3", "flora/root_grass4", "flora/root_grass1", "flora/root_grass2", "flora/root_fern2"]
+every = 0.42
+vary = 0.45
+sway = 0.09
+spread = 0.35
+
+[entity.Body]
+
+[[entity]]
+id = "sign-5"
+name = "sign-5"
+at = [95.0, 2.0, 0.0]
+
+[entity.Lens]
+
+[entity.Sign]
+words = "Leap, then dash"
+reach = 3.6
+
+[[entity]]
+id = "shroom1"
+name = "shroom1"
+at = [-3.4, 0.0, 0.3]
+
+[entity.Sprite]
+image = "flora/root_shroom1"
+dots = 110.0
+pivot_y = 0.03
+sway = 0.0
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow"
+name = "glow"
+at = [-3.4, 1.2, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 9.0
+reach = 5.0
+
+[[entity]]
+id = "bloom1"
+name = "bloom1"
+at = [2.6, -0.02, 0.3]
+
+[entity.Sprite]
+image = "flora/root_bloom1"
+dots = 110.0
+pivot_y = 0.03
+sway = 0.05
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-2"
+name = "glow-2"
+at = [2.6, 1.18, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 9.0
+reach = 5.0
+
+[[entity]]
+id = "fern1"
+name = "fern1"
+at = [-11.5, 0.15, 0.3]
+
+[entity.Sprite]
+image = "flora/root_fern1"
+dots = 91.6667
+pivot_y = 0.03
+sway = 0.05
+shine = 0.0
+order = -1
+mirror = true
+
+[[entity]]
+id = "fern1-2"
+name = "fern1-2"
+at = [6.6, 0.25, 0.3]
+
+[entity.Sprite]
+image = "flora/root_fern1"
+dots = 91.6667
+pivot_y = 0.03
+sway = 0.05
+shine = 0.0
+order = -1
+mirror = false
+
+[[entity]]
+id = "shroom1-2"
+name = "shroom1-2"
+at = [-17.0, 0.6, 0.3]
+
+[entity.Sprite]
+image = "flora/root_shroom1"
+dots = 73.3333
+pivot_y = 0.03
+sway = 0.0
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-3"
+name = "glow-3"
+at = [-17.0, 2.4, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 13.5
+reach = 5.0
+
+[[entity]]
+id = "bloom1-2"
+name = "bloom1-2"
+at = [15.4, 1.68, 0.3]
+
+[entity.Sprite]
+image = "flora/root_bloom1"
+dots = 110.0
+pivot_y = 0.03
+sway = 0.05
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-4"
+name = "glow-4"
+at = [15.4, 2.88, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 9.0
+reach = 5.0
+
+[[entity]]
+id = "shroom2"
+name = "shroom2"
+at = [20.6, 1.1, 0.3]
+
+[entity.Sprite]
+image = "flora/root_shroom2"
+dots = 91.6667
+pivot_y = 0.03
+sway = 0.0
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-5"
+name = "glow-5"
+at = [20.6, 2.54, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 10.8
+reach = 5.0
+
+[[entity]]
+id = "bloom2"
+name = "bloom2"
+at = [29.2, 0.75, 0.3]
+
+[entity.Sprite]
+image = "flora/root_bloom2"
+dots = 100.0
+pivot_y = 0.03
+sway = 0.05
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-6"
+name = "glow-6"
+at = [29.2, 2.07, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 9.9
+reach = 5.0
+
+[[entity]]
+id = "shroom1-3"
+name = "shroom1-3"
+at = [34.4, 0.65, 0.3]
+
+[entity.Sprite]
+image = "flora/root_shroom1"
+dots = 100.0
+pivot_y = 0.03
+sway = 0.0
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-7"
+name = "glow-7"
+at = [34.4, 1.97, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 9.9
+reach = 5.0
+
+[[entity]]
+id = "fern1-3"
+name = "fern1-3"
+at = [41.4, 1.08, 0.3]
+
+[entity.Sprite]
+image = "flora/root_fern1"
+dots = 91.6667
+pivot_y = 0.03
+sway = 0.05
+shine = 0.0
+order = -1
+mirror = false
+
+[[entity]]
+id = "bloom1-3"
+name = "bloom1-3"
+at = [57.4, 1.28, 0.3]
+
+[entity.Sprite]
+image = "flora/root_bloom1"
+dots = 100.0
+pivot_y = 0.03
+sway = 0.05
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-8"
+name = "glow-8"
+at = [57.4, 2.6, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 9.9
+reach = 5.0
+
+[[entity]]
+id = "shroom1-4"
+name = "shroom1-4"
+at = [64.4, 1.12, 0.3]
+
+[entity.Sprite]
+image = "flora/root_shroom1"
+dots = 84.6154
+pivot_y = 0.03
+sway = 0.0
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-9"
+name = "glow-9"
+at = [64.4, 2.68, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 11.7
+reach = 5.0
+
+[[entity]]
+id = "fern1-4"
+name = "fern1-4"
+at = [69.6, 1.12, 0.3]
+
+[entity.Sprite]
+image = "flora/root_fern1"
+dots = 84.6154
+pivot_y = 0.03
+sway = 0.05
+shine = 0.0
+order = -1
+mirror = false
+
+[[entity]]
+id = "bloom1-4"
+name = "bloom1-4"
+at = [75.6, 0.65, 0.3]
+
+[entity.Sprite]
+image = "flora/root_bloom1"
+dots = 91.6667
+pivot_y = 0.03
+sway = 0.05
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-10"
+name = "glow-10"
+at = [75.6, 2.09, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 10.8
+reach = 5.0
+
+[[entity]]
+id = "shroom2-2"
+name = "shroom2-2"
+at = [77.8, 0.62, 0.3]
+
+[entity.Sprite]
+image = "flora/root_shroom2"
+dots = 78.5714
+pivot_y = 0.03
+sway = 0.0
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-11"
+name = "glow-11"
+at = [77.8, 2.3, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 12.6
+reach = 5.0
+
+[[entity]]
+id = "bloom2-2"
+name = "bloom2-2"
+at = [86.0, 0.68, 0.3]
+
+[entity.Sprite]
+image = "flora/root_bloom2"
+dots = 100.0
+pivot_y = 0.03
+sway = 0.05
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-12"
+name = "glow-12"
+at = [86.0, 2.0, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 9.9
+reach = 5.0
+
+[[entity]]
+id = "shroom1-5"
+name = "shroom1-5"
+at = [102.0, 1.0, 0.3]
+
+[entity.Sprite]
+image = "flora/root_shroom1"
+dots = 91.6667
+pivot_y = 0.03
+sway = 0.0
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-13"
+name = "glow-13"
+at = [102.0, 2.44, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 10.8
+reach = 5.0
+
+[[entity]]
+id = "vines"
+name = "vines"
+at = [-18.3873, 11.4, 0.7]
+
+[entity.Sprite]
+image = "flora/root_vines1"
+dots = 107.3687
+pivot_y = 1.0
+
+[[entity]]
+id = "hang"
+name = "hang"
+at = [-15.8873, 12.2, 5.4182]
+
+[entity.Sprite]
+image = "back/root_hang"
+dots = 96.2862
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "near"
+name = "near"
+at = [-15.3873, 8.3, -2.7]
+
+[entity.Sprite]
+image = "flora/root_near1"
+dots = 88.0
+blur = 7.0
+lit = 0.0
+haze = 0.0
+sway = 0.06
+mirror = false
+color = [0.55, 0.6, 0.7]
+
+[[entity]]
+id = "motes"
+name = "motes"
+at = [-18.3873, 4.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.75, 1.0, 0.8]
+glow = 1.7
+
+[[entity]]
+id = "vines-2"
+name = "vines-2"
+at = [-11.8903, 11.4, 0.7]
+
+[entity.Sprite]
+image = "flora/root_vines2"
+dots = 106.388
+pivot_y = 1.0
+
+[[entity]]
+id = "nearfern"
+name = "nearfern"
+at = [-11.8903, -3.0, -2.6]
+
+[entity.Sprite]
+image = "flora/root_fern1"
+dots = 66.0
+pivot_y = 0.0
+blur = 5.0
+color = [0.05, 0.08, 0.1]
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "motes-2"
+name = "motes-2"
+at = [-11.8903, 4.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.75, 1.0, 0.8]
+glow = 1.7
+
+[[entity]]
+id = "vines-3"
+name = "vines-3"
+at = [-6.9952, 11.4, 0.7]
+
+[entity.Sprite]
+image = "flora/root_vines1"
+dots = 111.1786
+pivot_y = 1.0
+
+[[entity]]
+id = "hang-2"
+name = "hang-2"
+at = [-4.4952, 12.2, 6.336]
+
+[entity.Sprite]
+image = "back/root_hang"
+dots = 91.8561
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "motes-3"
+name = "motes-3"
+at = [-6.9952, 4.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.75, 1.0, 0.8]
+glow = 1.7
+
+[[entity]]
+id = "vines-4"
+name = "vines-4"
+at = [2.5611, 11.4, 0.7]
+
+[entity.Sprite]
+image = "flora/root_vines2"
+dots = 139.4341
+pivot_y = 1.0
+
+[[entity]]
+id = "near-2"
+name = "near-2"
+at = [5.5611, 8.3, -2.7]
+
+[entity.Sprite]
+image = "flora/root_near1"
+dots = 88.0
+blur = 7.0
+lit = 0.0
+haze = 0.0
+sway = 0.06
+mirror = true
+color = [0.55, 0.6, 0.7]
+
+[[entity]]
+id = "motes-4"
+name = "motes-4"
+at = [2.5611, 4.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.75, 1.0, 0.8]
+glow = 1.7
+
+[[entity]]
+id = "vines-5"
+name = "vines-5"
+at = [10.4203, 11.4, 0.7]
+
+[entity.Sprite]
+image = "flora/root_vines1"
+dots = 112.3512
+pivot_y = 1.0
+
+[[entity]]
+id = "hang-3"
+name = "hang-3"
+at = [12.9203, 12.2, 4.6732]
+
+[entity.Sprite]
+image = "back/root_hang"
+dots = 86.6973
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "nearfern-2"
+name = "nearfern-2"
+at = [10.4203, -3.0, -2.6]
+
+[entity.Sprite]
+image = "flora/root_fern1"
+dots = 66.0
+pivot_y = 0.0
+blur = 5.0
+color = [0.05, 0.08, 0.1]
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "motes-5"
+name = "motes-5"
+at = [10.4203, 4.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.75, 1.0, 0.8]
+glow = 1.7
+
+[[entity]]
+id = "vines-6"
+name = "vines-6"
+at = [16.1394, 11.4, 0.7]
+
+[entity.Sprite]
+image = "flora/root_vines2"
+dots = 115.5779
+pivot_y = 1.0
+
+[[entity]]
+id = "motes-6"
+name = "motes-6"
+at = [16.1394, 4.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.75, 1.0, 0.8]
+glow = 1.7
+
+[[entity]]
+id = "vines-7"
+name = "vines-7"
+at = [22.4773, 11.4, 0.7]
+
+[entity.Sprite]
+image = "flora/root_vines1"
+dots = 134.4864
+pivot_y = 1.0
+
+[[entity]]
+id = "hang-4"
+name = "hang-4"
+at = [24.9773, 12.2, 6.0907]
+
+[entity.Sprite]
+image = "back/root_hang"
+dots = 97.4577
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "near-3"
+name = "near-3"
+at = [25.4773, 8.3, -2.7]
+
+[entity.Sprite]
+image = "flora/root_near1"
+dots = 88.0
+blur = 7.0
+lit = 0.0
+haze = 0.0
+sway = 0.06
+mirror = false
+color = [0.55, 0.6, 0.7]
+
+[[entity]]
+id = "motes-7"
+name = "motes-7"
+at = [22.4773, 4.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.75, 1.0, 0.8]
+glow = 1.7
+
+[[entity]]
+id = "vines-8"
+name = "vines-8"
+at = [32.3416, 11.4, 0.7]
+
+[entity.Sprite]
+image = "flora/root_vines2"
+dots = 125.8363
+pivot_y = 1.0
+
+[[entity]]
+id = "nearfern-3"
+name = "nearfern-3"
+at = [32.3416, -3.0, -2.6]
+
+[entity.Sprite]
+image = "flora/root_fern1"
+dots = 66.0
+pivot_y = 0.0
+blur = 5.0
+color = [0.05, 0.08, 0.1]
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "motes-8"
+name = "motes-8"
+at = [32.3416, 4.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.75, 1.0, 0.8]
+glow = 1.7
+
+[[entity]]
+id = "vines-9"
+name = "vines-9"
+at = [39.8448, 11.4, 0.7]
+
+[entity.Sprite]
+image = "flora/root_vines1"
+dots = 139.8043
+pivot_y = 1.0
+
+[[entity]]
+id = "hang-5"
+name = "hang-5"
+at = [42.3448, 12.2, 5.1331]
+
+[entity.Sprite]
+image = "back/root_hang"
+dots = 87.6889
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "motes-9"
+name = "motes-9"
+at = [39.8448, 4.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.75, 1.0, 0.8]
+glow = 1.7
+
+[[entity]]
+id = "vines-10"
+name = "vines-10"
+at = [47.3713, 11.4, 0.7]
+
+[entity.Sprite]
+image = "flora/root_vines2"
+dots = 129.167
+pivot_y = 1.0
+
+[[entity]]
+id = "near-4"
+name = "near-4"
+at = [50.3713, 8.3, -2.7]
+
+[entity.Sprite]
+image = "flora/root_near1"
+dots = 88.0
+blur = 7.0
+lit = 0.0
+haze = 0.0
+sway = 0.06
+mirror = true
+color = [0.55, 0.6, 0.7]
+
+[[entity]]
+id = "motes-10"
+name = "motes-10"
+at = [47.3713, 4.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.75, 1.0, 0.8]
+glow = 1.7
+
+[[entity]]
+id = "vines-11"
+name = "vines-11"
+at = [55.4167, 11.4, 0.7]
+
+[entity.Sprite]
+image = "flora/root_vines1"
+dots = 128.7964
+pivot_y = 1.0
+
+[[entity]]
+id = "hang-6"
+name = "hang-6"
+at = [57.9167, 12.2, 4.3704]
+
+[entity.Sprite]
+image = "back/root_hang"
+dots = 85.0603
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "nearfern-4"
+name = "nearfern-4"
+at = [55.4167, -3.0, -2.6]
+
+[entity.Sprite]
+image = "flora/root_fern1"
+dots = 66.0
+pivot_y = 0.0
+blur = 5.0
+color = [0.05, 0.08, 0.1]
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "motes-11"
+name = "motes-11"
+at = [55.4167, 4.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.75, 1.0, 0.8]
+glow = 1.7
+
+[[entity]]
+id = "vines-12"
+name = "vines-12"
+at = [61.192, 11.4, 0.7]
+
+[entity.Sprite]
+image = "flora/root_vines2"
+dots = 126.9877
+pivot_y = 1.0
+
+[[entity]]
+id = "motes-12"
+name = "motes-12"
+at = [61.192, 4.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.75, 1.0, 0.8]
+glow = 1.7
+
+[[entity]]
+id = "vines-13"
+name = "vines-13"
+at = [69.7366, 11.4, 0.7]
+
+[entity.Sprite]
+image = "flora/root_vines1"
+dots = 128.4905
+pivot_y = 1.0
+
+[[entity]]
+id = "hang-7"
+name = "hang-7"
+at = [72.2366, 12.2, 5.1939]
+
+[entity.Sprite]
+image = "back/root_hang"
+dots = 99.7222
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "near-5"
+name = "near-5"
+at = [72.7366, 8.3, -2.7]
+
+[entity.Sprite]
+image = "flora/root_near1"
+dots = 88.0
+blur = 7.0
+lit = 0.0
+haze = 0.0
+sway = 0.06
+mirror = false
+color = [0.55, 0.6, 0.7]
+
+[[entity]]
+id = "motes-13"
+name = "motes-13"
+at = [69.7366, 4.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.75, 1.0, 0.8]
+glow = 1.7
+
+[[entity]]
+id = "vines-14"
+name = "vines-14"
+at = [75.1333, 11.4, 0.7]
+
+[entity.Sprite]
+image = "flora/root_vines2"
+dots = 118.7417
+pivot_y = 1.0
+
+[[entity]]
+id = "nearfern-5"
+name = "nearfern-5"
+at = [75.1333, -3.0, -2.6]
+
+[entity.Sprite]
+image = "flora/root_fern1"
+dots = 66.0
+pivot_y = 0.0
+blur = 5.0
+color = [0.05, 0.08, 0.1]
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "motes-14"
+name = "motes-14"
+at = [75.1333, 4.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.75, 1.0, 0.8]
+glow = 1.7
+
+[[entity]]
+id = "vines-15"
+name = "vines-15"
+at = [83.2709, 11.4, 0.7]
+
+[entity.Sprite]
+image = "flora/root_vines1"
+dots = 106.4579
+pivot_y = 1.0
+
+[[entity]]
+id = "hang-8"
+name = "hang-8"
+at = [85.7709, 12.2, 6.2572]
+
+[entity.Sprite]
+image = "back/root_hang"
+dots = 86.1745
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "motes-15"
+name = "motes-15"
+at = [83.2709, 4.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.75, 1.0, 0.8]
+glow = 1.7
+
+[[entity]]
+id = "vines-16"
+name = "vines-16"
+at = [92.881, 11.4, 0.7]
+
+[entity.Sprite]
+image = "flora/root_vines2"
+dots = 132.7404
+pivot_y = 1.0
+
+[[entity]]
+id = "near-6"
+name = "near-6"
+at = [95.881, 8.3, -2.7]
+
+[entity.Sprite]
+image = "flora/root_near1"
+dots = 88.0
+blur = 7.0
+lit = 0.0
+haze = 0.0
+sway = 0.06
+mirror = true
+color = [0.55, 0.6, 0.7]
+
+[[entity]]
+id = "motes-16"
+name = "motes-16"
+at = [92.881, 4.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.75, 1.0, 0.8]
+glow = 1.7
+
+[[entity]]
+id = "vines-17"
+name = "vines-17"
+at = [97.2891, 11.4, 0.7]
+
+[entity.Sprite]
+image = "flora/root_vines1"
+dots = 117.6981
+pivot_y = 1.0
+
+[[entity]]
+id = "hang-9"
+name = "hang-9"
+at = [99.7891, 12.2, 4.1437]
+
+[entity.Sprite]
+image = "back/root_hang"
+dots = 100.0923
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "nearfern-6"
+name = "nearfern-6"
+at = [97.2891, -3.0, -2.6]
+
+[entity.Sprite]
+image = "flora/root_fern1"
+dots = 66.0
+pivot_y = 0.0
+blur = 5.0
+color = [0.05, 0.08, 0.1]
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "motes-17"
+name = "motes-17"
+at = [97.2891, 4.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.75, 1.0, 0.8]
+glow = 1.7
+
+[[entity]]
+id = "chain"
+name = "chain"
+at = [-14.0, 11.0, 0.4]
+
+[entity.Sprite]
+wide = 0.05
+tall = 4.8
+pivot_y = 1.0
+color = [0.06, 0.08, 0.1]
+lit = 0.3
+order = -3
+
+[[entity]]
+id = "lantern"
+name = "lantern"
+at = [-14.0, 6.4, 0.35]
+
+[entity.Sprite]
+image = "props/lantern"
+dots = 150.0
+pivot_y = 1.0
+shine = 1.5
+sway = 0.0
+order = -2
+
+[[entity]]
+id = "lanternlight"
+name = "lanternlight"
+at = [-14.0, 5.2, -0.7]
+
+[entity.Light]
+color = [1.0, 0.66, 0.3]
+power = 16.0
+reach = 7.0
+
+[[entity]]
+id = "halo-2"
+name = "halo-2"
+at = [-14.0, 5.2, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 4.2
+tall = 4.2
+color = [1.0, 0.55, 0.2]
+alpha = 0.22
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "chain-2"
+name = "chain-2"
+at = [10.0, 11.2, 0.4]
+
+[entity.Sprite]
+wide = 0.05
+tall = 5.0
+pivot_y = 1.0
+color = [0.06, 0.08, 0.1]
+lit = 0.3
+order = -3
+
+[[entity]]
+id = "lantern-2"
+name = "lantern-2"
+at = [10.0, 6.4, 0.35]
+
+[entity.Sprite]
+image = "props/lantern"
+dots = 150.0
+pivot_y = 1.0
+shine = 1.5
+sway = 0.0
+order = -2
+
+[[entity]]
+id = "lanternlight-2"
+name = "lanternlight-2"
+at = [10.0, 5.2, -0.7]
+
+[entity.Light]
+color = [1.0, 0.66, 0.3]
+power = 16.0
+reach = 7.0
+
+[[entity]]
+id = "halo-3"
+name = "halo-3"
+at = [10.0, 5.2, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 4.2
+tall = 4.2
+color = [1.0, 0.55, 0.2]
+alpha = 0.22
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "chain-3"
+name = "chain-3"
+at = [44.0, 11.0, 0.4]
+
+[entity.Sprite]
+wide = 0.05
+tall = 4.8
+pivot_y = 1.0
+color = [0.06, 0.08, 0.1]
+lit = 0.3
+order = -3
+
+[[entity]]
+id = "lantern-3"
+name = "lantern-3"
+at = [44.0, 6.4, 0.35]
+
+[entity.Sprite]
+image = "props/lantern"
+dots = 150.0
+pivot_y = 1.0
+shine = 1.5
+sway = 0.0
+order = -2
+
+[[entity]]
+id = "lanternlight-3"
+name = "lanternlight-3"
+at = [44.0, 5.2, -0.7]
+
+[entity.Light]
+color = [1.0, 0.66, 0.3]
+power = 16.0
+reach = 7.0
+
+[[entity]]
+id = "halo-4"
+name = "halo-4"
+at = [44.0, 5.2, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 4.2
+tall = 4.2
+color = [1.0, 0.55, 0.2]
+alpha = 0.22
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "chain-4"
+name = "chain-4"
+at = [63.5, 11.2, 0.4]
+
+[entity.Sprite]
+wide = 0.05
+tall = 5.0
+pivot_y = 1.0
+color = [0.06, 0.08, 0.1]
+lit = 0.3
+order = -3
+
+[[entity]]
+id = "lantern-4"
+name = "lantern-4"
+at = [63.5, 6.4, 0.35]
+
+[entity.Sprite]
+image = "props/lantern"
+dots = 150.0
+pivot_y = 1.0
+shine = 1.5
+sway = 0.0
+order = -2
+
+[[entity]]
+id = "lanternlight-4"
+name = "lanternlight-4"
+at = [63.5, 5.2, -0.7]
+
+[entity.Light]
+color = [1.0, 0.66, 0.3]
+power = 16.0
+reach = 7.0
+
+[[entity]]
+id = "halo-5"
+name = "halo-5"
+at = [63.5, 5.2, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 4.2
+tall = 4.2
+color = [1.0, 0.55, 0.2]
+alpha = 0.22
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "chain-5"
+name = "chain-5"
+at = [81.0, 10.9, 0.4]
+
+[entity.Sprite]
+wide = 0.05
+tall = 4.7
+pivot_y = 1.0
+color = [0.06, 0.08, 0.1]
+lit = 0.3
+order = -3
+
+[[entity]]
+id = "lantern-5"
+name = "lantern-5"
+at = [81.0, 6.4, 0.35]
+
+[entity.Sprite]
+image = "props/lantern"
+dots = 150.0
+pivot_y = 1.0
+shine = 1.5
+sway = 0.0
+order = -2
+
+[[entity]]
+id = "lanternlight-5"
+name = "lanternlight-5"
+at = [81.0, 5.2, -0.7]
+
+[entity.Light]
+color = [1.0, 0.66, 0.3]
+power = 16.0
+reach = 7.0
+
+[[entity]]
+id = "halo-6"
+name = "halo-6"
+at = [81.0, 5.2, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 4.2
+tall = 4.2
+color = [1.0, 0.55, 0.2]
+alpha = 0.22
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "drown-far"
+name = "drown-far"
+at = [34.2222, -19.0, 60.0]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_far"
+wide = 114.0053
+lit = 0.0
+haze = 0.0
+mirror = false
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-far-2"
+name = "drown-far-2"
+at = [148.0, -19.0, 60.0]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_far"
+wide = 114.0053
+lit = 0.0
+haze = 0.0
+mirror = true
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-far-3"
+name = "drown-far-3"
+at = [261.7778, -19.0, 60.0]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_far"
+wide = 114.0053
+lit = 0.0
+haze = 0.0
+mirror = false
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk"
+name = "drown-trunk"
+at = [68.2486, -31.4, 32.4548]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 39.5839
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-2"
+name = "drown-trunk-2"
+at = [80.6201, -31.4, 32.8721]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 38.4833
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-3"
+name = "drown-trunk-3"
+at = [93.4436, -31.4, 33.3966]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 35.5949
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-4"
+name = "drown-trunk-4"
+at = [101.6002, -31.4, 33.5563]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 37.0782
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-5"
+name = "drown-trunk-5"
+at = [113.1633, -31.4, 34.9708]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 33.1522
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-6"
+name = "drown-trunk-6"
+at = [120.9936, -31.4, 35.4054]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 34.075
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-7"
+name = "drown-trunk-7"
+at = [135.4076, -31.4, 33.0133]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 31.08
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-8"
+name = "drown-trunk-8"
+at = [147.5743, -31.4, 35.7624]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 30.9029
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-9"
+name = "drown-trunk-9"
+at = [159.8125, -31.4, 32.9334]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 34.5916
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-10"
+name = "drown-trunk-10"
+at = [168.6569, -31.4, 33.7974]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 31.8925
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-11"
+name = "drown-trunk-11"
+at = [181.228, -31.4, 33.8956]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 29.7694
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-12"
+name = "drown-trunk-12"
+at = [194.8399, -31.4, 33.5331]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 31.5414
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-13"
+name = "drown-trunk-13"
+at = [203.3307, -31.4, 33.5945]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 36.6773
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-14"
+name = "drown-trunk-14"
+at = [218.1267, -31.4, 32.6654]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 31.5235
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-15"
+name = "drown-trunk-15"
+at = [230.0715, -31.4, 33.5705]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 37.8983
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog"
+name = "drown-fog"
+at = [77.9662, -23.7046, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 40.4647
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog-2"
+name = "drown-fog-2"
+at = [100.0106, -24.7184, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 28.3605
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog-3"
+name = "drown-fog-3"
+at = [124.632, -23.833, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 29.759
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog-4"
+name = "drown-fog-4"
+at = [152.2346, -24.3241, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 40.0899
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog-5"
+name = "drown-fog-5"
+at = [172.0368, -23.1346, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 35.4936
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog-6"
+name = "drown-fog-6"
+at = [188.4746, -23.2179, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 31.2565
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog-7"
+name = "drown-fog-7"
+at = [209.688, -23.2156, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 43.9152
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog-8"
+name = "drown-fog-8"
+at = [231.052, -23.3192, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 34.7415
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-16"
+name = "drown-trunk-16"
+at = [72.8357, -30.3, 23.6701]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 51.008
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-17"
+name = "drown-trunk-17"
+at = [82.4926, -30.3, 23.9986]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 39.7354
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-18"
+name = "drown-trunk-18"
+at = [92.4069, -30.3, 24.7422]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 52.5132
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-19"
+name = "drown-trunk-19"
+at = [108.6607, -30.3, 23.6897]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 41.9624
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-20"
+name = "drown-trunk-20"
+at = [118.038, -30.3, 23.3079]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 48.0741
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-21"
+name = "drown-trunk-21"
+at = [134.1446, -30.3, 23.5377]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 49.0025
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-22"
+name = "drown-trunk-22"
+at = [151.288, -30.3, 22.1596]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 43.8751
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-23"
+name = "drown-trunk-23"
+at = [166.7549, -30.3, 21.8743]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 42.3535
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-24"
+name = "drown-trunk-24"
+at = [181.5621, -30.3, 23.2657]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 40.3312
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-25"
+name = "drown-trunk-25"
+at = [198.3275, -30.3, 24.901]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 53.6969
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-26"
+name = "drown-trunk-26"
+at = [213.9227, -30.3, 21.5051]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 40.2946
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog-9"
+name = "drown-fog-9"
+at = [73.2924, -24.2276, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 28.8815
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog-10"
+name = "drown-fog-10"
+at = [95.0874, -24.5258, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 29.8012
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog-11"
+name = "drown-fog-11"
+at = [118.0385, -24.5965, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 34.6748
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog-12"
+name = "drown-fog-12"
+at = [142.3652, -24.9609, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 41.9182
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog-13"
+name = "drown-fog-13"
+at = [167.4188, -23.1204, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 39.0324
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog-14"
+name = "drown-fog-14"
+at = [194.9528, -24.6395, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 27.489
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog-15"
+name = "drown-fog-15"
+at = [219.8294, -24.9545, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 37.3405
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-27"
+name = "drown-trunk-27"
+at = [93.8646, -29.5, 16.0387]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 63.7049
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-28"
+name = "drown-trunk-28"
+at = [109.6163, -29.5, 13.0807]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 67.9229
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-29"
+name = "drown-trunk-29"
+at = [127.3619, -29.5, 15.9344]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 61.131
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-30"
+name = "drown-trunk-30"
+at = [143.889, -29.5, 13.7184]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 52.3851
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-31"
+name = "drown-trunk-31"
+at = [162.8997, -29.5, 14.3648]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 60.3086
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-32"
+name = "drown-trunk-32"
+at = [176.5981, -29.5, 16.8902]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 59.3968
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-33"
+name = "drown-trunk-33"
+at = [191.5193, -29.5, 14.4687]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 55.1138
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-trunk-34"
+name = "drown-trunk-34"
+at = [209.7816, -29.5, 14.9702]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 51.9521
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog-16"
+name = "drown-fog-16"
+at = [101.9557, -22.8215, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 39.2571
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog-17"
+name = "drown-fog-17"
+at = [129.752, -24.3068, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 35.9662
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog-18"
+name = "drown-fog-18"
+at = [151.0346, -23.404, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 31.0489
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog-19"
+name = "drown-fog-19"
+at = [175.2171, -23.8308, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 32.907
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-fog-20"
+name = "drown-fog-20"
+at = [199.6036, -24.3196, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 31.9542
+color = [0.14, 0.22, 0.5]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-arch"
+name = "drown-arch"
+at = [106.3357, -26.0, 8.6763]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_arch"
+dots = 71.9682
+pivot_y = 0.0
+mirror = false
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-arch-2"
+name = "drown-arch-2"
+at = [141.4698, -26.0, 9.6088]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_arch"
+dots = 89.8051
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-arch-3"
+name = "drown-arch-3"
+at = [179.101, -26.0, 9.4934]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_arch"
+dots = 94.4989
+pivot_y = 0.0
+mirror = false
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-crag"
+name = "drown-crag"
+at = [104.9684, -27.4, 5.7626]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_crag"
+dots = 82.1178
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-crag-2"
+name = "drown-crag-2"
+at = [122.2146, -27.4, 6.845]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_crag"
+dots = 81.5722
+pivot_y = 0.0
+mirror = false
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-crag-3"
+name = "drown-crag-3"
+at = [144.5021, -27.4, 6.4178]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_crag"
+dots = 82.4229
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-crag-4"
+name = "drown-crag-4"
+at = [163.5808, -27.4, 6.7299]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_crag"
+dots = 87.3426
+pivot_y = 0.0
+mirror = false
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-crag-5"
+name = "drown-crag-5"
+at = [182.8366, -27.4, 6.5292]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_crag"
+dots = 85.9175
+pivot_y = 0.0
+mirror = false
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-ray"
+name = "drown-ray"
+at = [100.4371, -10.0, 5.5238]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 5.1531
+tall = 15.2172
+pivot_y = 1.0
+color = [0.55, 0.72, 1.0]
+alpha = 0.4115
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-ray-2"
+name = "drown-ray-2"
+at = [110.5575, -10.0, 8.7717]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 7.8034
+tall = 17.2424
+pivot_y = 1.0
+color = [0.55, 0.72, 1.0]
+alpha = 0.1729
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-ray-3"
+name = "drown-ray-3"
+at = [123.468, -10.0, 12.0219]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 6.3261
+tall = 15.7487
+pivot_y = 1.0
+color = [0.55, 0.72, 1.0]
+alpha = 0.2077
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-ray-4"
+name = "drown-ray-4"
+at = [129.5323, -10.0, 5.8809]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 6.1214
+tall = 14.2938
+pivot_y = 1.0
+color = [0.55, 0.72, 1.0]
+alpha = 0.2866
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-ray-5"
+name = "drown-ray-5"
+at = [136.9535, -10.0, 4.879]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 6.9834
+tall = 17.455
+pivot_y = 1.0
+color = [0.55, 0.72, 1.0]
+alpha = 0.34
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-ray-6"
+name = "drown-ray-6"
+at = [149.4309, -10.0, 8.8923]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 7.0059
+tall = 14.5713
+pivot_y = 1.0
+color = [0.55, 0.72, 1.0]
+alpha = 0.3045
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-ray-7"
+name = "drown-ray-7"
+at = [159.5337, -10.0, 12.6948]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 5.2519
+tall = 14.5907
+pivot_y = 1.0
+color = [0.55, 0.72, 1.0]
+alpha = 0.1765
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-ray-8"
+name = "drown-ray-8"
+at = [163.8931, -10.0, 10.0513]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 4.6886
+tall = 17.8082
+pivot_y = 1.0
+color = [0.55, 0.72, 1.0]
+alpha = 0.2329
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-ray-9"
+name = "drown-ray-9"
+at = [170.8788, -10.0, 3.2611]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 5.8605
+tall = 16.6755
+pivot_y = 1.0
+color = [0.55, 0.72, 1.0]
+alpha = 0.3057
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-ray-10"
+name = "drown-ray-10"
+at = [177.7835, -10.0, 8.5476]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 6.2912
+tall = 15.546
+pivot_y = 1.0
+color = [0.55, 0.72, 1.0]
+alpha = 0.4142
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-ray-11"
+name = "drown-ray-11"
+at = [180.3599, -10.0, 10.1542]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 5.2202
+tall = 17.0177
+pivot_y = 1.0
+color = [0.55, 0.72, 1.0]
+alpha = 0.3542
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-ray-12"
+name = "drown-ray-12"
+at = [190.7821, -10.0, 9.9413]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 6.6927
+tall = 16.1798
+pivot_y = 1.0
+color = [0.55, 0.72, 1.0]
+alpha = 0.3079
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "land-drown"
+name = "land-drown"
+at = [153.75, -27.75, 0.0]
+
+[entity.Lens]
+
+[entity.Land]
+name = "drown"
+wide = 92.5
+tall = 40.5
+
+[[entity]]
+id = "frame-2"
+name = "frame-2"
+at = [148.95, -21.75, 0.0]
+
+[entity.Lens]
+
+[entity.Frame]
+wide = 85.1
+tall = 19.5
+away = 0.0
+
+[[entity]]
+id = "frame-3"
+name = "frame-3"
+at = [110.0, -9.0, 0.0]
+
+[entity.Lens]
+
+[entity.Frame]
+wide = 7.2
+tall = 46.0
+away = 0.0
+
+[[entity]]
+id = "shaft-l"
+name = "shaft-l"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [98.0, -9.8, 103.0, -10.0, 106.4, -11.5, 106.9, -16.0, 106.5, -21.0, 107.4, -22.6, 111.0, -23.0, 118.0, -23.1, 125.0, -22.9, 131.0, -23.0, 134.4, -23.2, 135.2, -26.6, 139.0, -28.6, 146.0, -28.8, 150.0, -27.6, 151.4, -23.8, 153.4, -22.9, 159.0, -22.8, 162.4, -23.0, 163.4, -27.0, 166.5, -30.4, 173.0, -30.8, 179.0, -30.5, 181.6, -26.2, 183.0, -23.2, 186.6, -22.8, 187.0, -18.0, 186.4, -11.0, 187.2, -4.0, 186.8, 2.2, 188.2, 3.9, 192.0, 4.0, 192.0, -44.8, 98.0, -44.8]
+fill = "ground/drown_in"
+top = "ground/drown_top"
+side = "ground/drown_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+grows = ["flora/drown_grass1", "flora/drown_grass2", "flora/drown_grass3", "flora/drown_grass4", "flora/drown_grass1", "flora/drown_grass2", "flora/drown_fern2"]
+every = 0.42
+vary = 0.45
+sway = 0.09
+spread = 0.35
+
+[entity.Body]
+
+[[entity]]
+id = "shaft-r"
+name = "shaft-r"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [113.6, 18.0, 182.2, 18.0, 182.2, 12.0, 182.4, 6.0, 182.0, -2.0, 182.4, -9.0, 181.2, -13.4, 178.0, -14.2, 170.0, -15.0, 160.0, -14.0, 150.0, -14.5, 142.0, -13.6, 133.0, -14.6, 124.0, -13.8, 116.0, -14.4, 113.8, -11.6, 113.2, -5.0, 113.8, 2.0, 113.6, 12.0]
+fill = "ground/drown_in"
+top = "ground/drown_top"
+side = "ground/drown_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+
+[entity.Body]
+
+[[entity]]
+id = "pool"
+name = "pool"
+at = [142.9, -23.35, 0.0]
+
+[entity.Pool]
+wide = 16.4
+deep = 6.2
+color = [0.08, 0.26, 0.5]
+low = [0.02, 0.05, 0.16]
+gleam = [0.6, 0.85, 1.0]
+
+[[entity]]
+id = "pool-2"
+name = "pool-2"
+at = [172.6, -23.3, 0.0]
+
+[entity.Pool]
+wide = 19.4
+deep = 8.4
+color = [0.1, 0.24, 0.55]
+low = [0.02, 0.04, 0.15]
+gleam = [0.7, 0.8, 1.0]
+
+[[entity]]
+id = "rest-drown"
+name = "rest-drown"
+at = [116.5, -23.11, 0.25]
+
+[entity.Sprite]
+image = "props/perch"
+dots = 170.0
+pivot_y = 0.0
+order = -1
+
+[entity.Perch]
+land = "drown"
+
+[[entity]]
+id = "wick-3"
+name = "wick-3"
+at = [115.565, -21.36, 0.2]
+size = [0.42, 0.42, 1.0]
+
+[entity.Sprite]
+sheet = "hero/flame"
+clip = "burn"
+lit = 0.0
+haze = 0.0
+add = 0.5
+order = 0
+
+[entity.Animator]
+
+[[entity]]
+id = "wick-4"
+name = "wick-4"
+at = [117.435, -21.36, 0.2]
+size = [0.42, 0.42, 1.0]
+
+[entity.Sprite]
+sheet = "hero/flame"
+clip = "burn"
+lit = 0.0
+haze = 0.0
+add = 0.5
+order = 0
+
+[entity.Animator]
+
+[[entity]]
+id = "perchlight-2"
+name = "perchlight-2"
+at = [116.5, -21.18, -0.8]
+
+[entity.Light]
+color = [1.0, 0.68, 0.34]
+power = 22.0
+reach = 8.0
+
+[[entity]]
+id = "halo-7"
+name = "halo-7"
+at = [116.5, -21.58, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 6.0
+tall = 5.0
+color = [1.0, 0.55, 0.2]
+alpha = 0.25
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "sign-6"
+name = "sign-6"
+at = [136.0, -22.0, 0.0]
+
+[entity.Lens]
+
+[entity.Sign]
+words = "The water holds you. Swim with  A  D  W  S"
+reach = 4.2
+
+[[entity]]
+id = "chime"
+name = "chime"
+at = [128.0, -19.6, 0.0]
+
+[entity.Puppet]
+puppet = "foes/chime"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/chime"
+
+[entity.Foe]
+kind = "chime"
+roam = 4.0
+
+[[entity]]
+id = "acolyte"
+name = "acolyte"
+at = [130.0, -22.9, 0.0]
+
+[entity.Puppet]
+puppet = "foes/acolyte"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/acolyte"
+
+[entity.Foe]
+kind = "acolyte"
+roam = 3.0
+
+[[entity]]
+id = "reef1"
+name = "reef1"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [139.6, -21.3, 140.3, -21.14, 141.7, -21.14, 142.4, -21.3, 142.204, -21.9557, 141.28, -22.2072, 140.44, -22.3734, 139.74, -21.936]
+fill = "ground/drown_in"
+top = "ground/drown_top"
+side = "ground/drown_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+grows = ["flora/drown_grass1", "flora/drown_grass2", "flora/drown_grass3", "flora/drown_grass4", "flora/drown_grass1", "flora/drown_grass2", "flora/drown_fern2"]
+every = 0.42
+vary = 0.45
+sway = 0.09
+spread = 0.35
+
+[entity.Body]
+
+[[entity]]
+id = "reef2"
+name = "reef2"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [145.7, -20.5, 146.35, -20.34, 147.65, -20.34, 148.3, -20.5, 148.118, -21.2861, 147.26, -21.4495, 146.48, -21.3166, 145.83, -21.0514]
+fill = "ground/drown_in"
+top = "ground/drown_top"
+side = "ground/drown_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+grows = ["flora/drown_grass1", "flora/drown_grass2", "flora/drown_grass3", "flora/drown_grass4", "flora/drown_grass1", "flora/drown_grass2", "flora/drown_fern2"]
+every = 0.42
+vary = 0.45
+sway = 0.09
+spread = 0.35
+
+[entity.Body]
+
+[[entity]]
+id = "chime-2"
+name = "chime-2"
+at = [143.5, -26.4, 0.0]
+
+[entity.Puppet]
+puppet = "foes/chime"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/chime"
+
+[entity.Foe]
+kind = "chime"
+roam = 4.0
+
+[[entity]]
+id = "moth-3"
+name = "moth-3"
+at = [146.5, -17.2, 0.0]
+
+[entity.Puppet]
+puppet = "foes/moth"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/moth"
+
+[entity.Foe]
+kind = "moth"
+roam = 4.0
+
+[[entity]]
+id = "jar-8"
+name = "jar-8"
+at = [141.0, -21.2, 0.1]
+
+[entity.Sprite]
+image = "props/jar2"
+dots = 165.0
+pivot_y = 0.0
+order = 1
+
+[entity.Jar]
+embers = 5
+
+[[entity]]
+id = "jar-9"
+name = "jar-9"
+at = [146.6, -28.75, 0.1]
+
+[entity.Sprite]
+image = "props/jar1"
+dots = 165.0
+pivot_y = 0.0
+order = 1
+
+[entity.Jar]
+embers = 6
+
+[[entity]]
+id = "acolyte-2"
+name = "acolyte-2"
+at = [157.5, -22.8, 0.0]
+
+[entity.Puppet]
+puppet = "foes/acolyte"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/acolyte"
+
+[entity.Foe]
+kind = "acolyte"
+roam = 3.0
+
+[[entity]]
+id = "mite-3"
+name = "mite-3"
+at = [160.5, -22.9, 0.0]
+
+[entity.Puppet]
+puppet = "foes/mite"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/mite"
+
+[entity.Foe]
+kind = "mite"
+roam = 2.0
+
+[[entity]]
+id = "jar-10"
+name = "jar-10"
+at = [154.6, -22.85, 0.1]
+
+[entity.Sprite]
+image = "props/jar1"
+dots = 165.0
+pivot_y = 0.0
+order = 1
+
+[entity.Jar]
+embers = 3
+
+[[entity]]
+id = "jar-11"
+name = "jar-11"
+at = [155.5, -22.85, 0.1]
+
+[entity.Sprite]
+image = "props/jar2"
+dots = 165.0
+pivot_y = 0.0
+order = 1
+
+[entity.Jar]
+embers = 3
+
+[[entity]]
+id = "tongue"
+name = "tongue"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [166.2, -13.6, 174.6, -13.6, 174.6, -14.6, 173.2, -20.0, 172.4, -26.6, 170.4, -27.6, 168.4, -26.6, 167.4, -20.0, 166.2, -14.8]
+fill = "ground/drown_in"
+top = "ground/drown_top"
+side = "ground/drown_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+
+[entity.Body]
+
+[[entity]]
+id = "chime-3"
+name = "chime-3"
+at = [176.5, -27.6, 0.0]
+
+[entity.Puppet]
+puppet = "foes/chime"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/chime"
+
+[entity.Foe]
+kind = "chime"
+roam = 3.0
+
+[[entity]]
+id = "gift-drip"
+name = "gift-drip"
+at = [178.4, -20.6, 0.0]
+
+[entity.Sprite]
+image = "props/gift"
+dots = 230.0
+lit = 0.2
+shine = 1.6
+haze = 0.0
+order = 3
+
+[entity.Gift]
+skill = "drip"
+title = "Drip"
+words = "Hold against a wall, and leap from it"
+
+[[entity]]
+id = "gift-drip-light"
+name = "gift-drip-light"
+at = [178.4, -20.6, -1.0]
+
+[entity.Light]
+color = [1.0, 0.72, 0.35]
+power = 34.0
+reach = 9.0
+
+[[entity]]
+id = "gift-drip-halo"
+name = "gift-drip-halo"
+at = [178.4, -20.6, 0.4]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 6.4
+tall = 6.4
+color = [1.0, 0.6, 0.25]
+alpha = 0.5
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "altar"
+name = "altar"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [176.9, -22.1, 177.65, -21.94, 179.15, -21.94, 179.9, -22.1, 179.69, -22.7579, 178.7, -23.1117, 177.8, -22.9767, 177.05, -22.6752]
+fill = "ground/drown_in"
+top = "ground/drown_top"
+side = "ground/drown_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+grows = ["flora/drown_grass1", "flora/drown_grass2", "flora/drown_grass3", "flora/drown_grass4", "flora/drown_grass1", "flora/drown_grass2", "flora/drown_fern2"]
+every = 0.42
+vary = 0.45
+sway = 0.09
+spread = 0.35
+
+[entity.Body]
+
+[[entity]]
+id = "sign-7"
+name = "sign-7"
+at = [184.4, -20.0, 0.0]
+
+[entity.Lens]
+
+[entity.Sign]
+words = "Leap from wall to wall"
+reach = 3.6
+
+[[entity]]
+id = "jar-12"
+name = "jar-12"
+at = [191.0, 4.0, 0.1]
+
+[entity.Sprite]
+image = "props/jar2"
+dots = 165.0
+pivot_y = 0.0
+order = 1
+
+[entity.Jar]
+embers = 5
+
+[[entity]]
+id = "shroom1-6"
+name = "shroom1-6"
+at = [109.6, -22.9, 0.3]
+
+[entity.Sprite]
+image = "flora/drown_shroom1"
+dots = 91.6667
+pivot_y = 0.03
+sway = 0.0
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-14"
+name = "glow-14"
+at = [109.6, -21.46, -0.5]
+
+[entity.Light]
+color = [0.72, 0.5, 1.0]
+power = 10.8
+reach = 5.0
+
+[[entity]]
+id = "bloom1-5"
+name = "bloom1-5"
+at = [113.4, -23.05, 0.3]
+
+[entity.Sprite]
+image = "flora/drown_bloom1"
+dots = 100.0
+pivot_y = 0.03
+sway = 0.05
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-15"
+name = "glow-15"
+at = [113.4, -21.73, -0.5]
+
+[entity.Light]
+color = [0.72, 0.5, 1.0]
+power = 9.9
+reach = 5.0
+
+[[entity]]
+id = "bloom2-3"
+name = "bloom2-3"
+at = [121.5, -23.0, 0.3]
+
+[entity.Sprite]
+image = "flora/drown_bloom2"
+dots = 91.6667
+pivot_y = 0.03
+sway = 0.05
+shine = 2.2
+order = -1
+mirror = true
+
+[[entity]]
+id = "glow-16"
+name = "glow-16"
+at = [121.5, -21.56, -0.5]
+
+[entity.Light]
+color = [0.72, 0.5, 1.0]
+power = 10.8
+reach = 5.0
+
+[[entity]]
+id = "shroom2-3"
+name = "shroom2-3"
+at = [124.4, -22.9, 0.3]
+
+[entity.Sprite]
+image = "flora/drown_shroom2"
+dots = 78.5714
+pivot_y = 0.03
+sway = 0.0
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-17"
+name = "glow-17"
+at = [124.4, -21.22, -0.5]
+
+[entity.Light]
+color = [0.72, 0.5, 1.0]
+power = 12.6
+reach = 5.0
+
+[[entity]]
+id = "fern1-5"
+name = "fern1-5"
+at = [132.8, -23.1, 0.3]
+
+[entity.Sprite]
+image = "flora/drown_fern1"
+dots = 100.0
+pivot_y = 0.03
+sway = 0.05
+shine = 0.0
+order = -1
+mirror = false
+
+[[entity]]
+id = "shroom1-7"
+name = "shroom1-7"
+at = [140.0, -28.65, 0.3]
+
+[entity.Sprite]
+image = "flora/drown_shroom1"
+dots = 100.0
+pivot_y = 0.03
+sway = 0.0
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-18"
+name = "glow-18"
+at = [140.0, -27.33, -0.5]
+
+[entity.Light]
+color = [0.72, 0.5, 1.0]
+power = 9.9
+reach = 5.0
+
+[[entity]]
+id = "bloom1-6"
+name = "bloom1-6"
+at = [144.6, -28.8, 0.3]
+
+[entity.Sprite]
+image = "flora/drown_bloom1"
+dots = 84.6154
+pivot_y = 0.03
+sway = 0.05
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-19"
+name = "glow-19"
+at = [144.6, -27.24, -0.5]
+
+[entity.Light]
+color = [0.72, 0.5, 1.0]
+power = 11.7
+reach = 5.0
+
+[[entity]]
+id = "bloom1-7"
+name = "bloom1-7"
+at = [153.0, -22.9, 0.3]
+
+[entity.Sprite]
+image = "flora/drown_bloom1"
+dots = 110.0
+pivot_y = 0.03
+sway = 0.05
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-20"
+name = "glow-20"
+at = [153.0, -21.7, -0.5]
+
+[entity.Light]
+color = [0.72, 0.5, 1.0]
+power = 9.0
+reach = 5.0
+
+[[entity]]
+id = "shroom1-8"
+name = "shroom1-8"
+at = [158.6, -22.8, 0.3]
+
+[entity.Sprite]
+image = "flora/drown_shroom1"
+dots = 91.6667
+pivot_y = 0.03
+sway = 0.0
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-21"
+name = "glow-21"
+at = [158.6, -21.36, -0.5]
+
+[entity.Light]
+color = [0.72, 0.5, 1.0]
+power = 10.8
+reach = 5.0
+
+[[entity]]
+id = "bloom1-8"
+name = "bloom1-8"
+at = [168.6, -30.55, 0.3]
+
+[entity.Sprite]
+image = "flora/drown_bloom1"
+dots = 78.5714
+pivot_y = 0.03
+sway = 0.05
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-22"
+name = "glow-22"
+at = [168.6, -28.87, -0.5]
+
+[entity.Light]
+color = [0.72, 0.5, 1.0]
+power = 12.6
+reach = 5.0
+
+[[entity]]
+id = "shroom1-9"
+name = "shroom1-9"
+at = [175.4, -30.7, 0.3]
+
+[entity.Sprite]
+image = "flora/drown_shroom1"
+dots = 78.5714
+pivot_y = 0.03
+sway = 0.0
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-23"
+name = "glow-23"
+at = [175.4, -29.02, -0.5]
+
+[entity.Light]
+color = [0.72, 0.5, 1.0]
+power = 12.6
+reach = 5.0
+
+[[entity]]
+id = "bloom2-4"
+name = "bloom2-4"
+at = [184.9, -22.95, 0.3]
+
+[entity.Sprite]
+image = "flora/drown_bloom2"
+dots = 100.0
+pivot_y = 0.03
+sway = 0.05
+shine = 2.2
+order = -1
+mirror = true
+
+[[entity]]
+id = "glow-24"
+name = "glow-24"
+at = [184.9, -21.63, -0.5]
+
+[entity.Light]
+color = [0.72, 0.5, 1.0]
+power = 9.9
+reach = 5.0
+
+[[entity]]
+id = "vines-18"
+name = "vines-18"
+at = [112.8166, -13.6, 0.7]
+
+[entity.Sprite]
+image = "flora/drown_vines1"
+dots = 136.4667
+pivot_y = 1.0
+
+[[entity]]
+id = "hang-10"
+name = "hang-10"
+at = [115.3166, -13.0, 3.607]
+
+[entity.Sprite]
+image = "back/drown_hang"
+dots = 104.8672
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "near-7"
+name = "near-7"
+at = [114.8166, -16.4, -2.7]
+
+[entity.Sprite]
+image = "flora/drown_near1"
+dots = 88.0
+blur = 7.0
+lit = 0.0
+haze = 0.0
+sway = 0.06
+mirror = false
+color = [0.55, 0.6, 0.7]
+
+[[entity]]
+id = "motes-18"
+name = "motes-18"
+at = [112.8166, -20.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.6, 0.8, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "vines-19"
+name = "vines-19"
+at = [118.4758, -13.6, 0.7]
+
+[entity.Sprite]
+image = "flora/drown_vines2"
+dots = 128.0038
+pivot_y = 1.0
+
+[[entity]]
+id = "motes-19"
+name = "motes-19"
+at = [118.4758, -20.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.6, 0.8, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "vines-20"
+name = "vines-20"
+at = [128.3225, -13.6, 0.7]
+
+[entity.Sprite]
+image = "flora/drown_vines1"
+dots = 112.5773
+pivot_y = 1.0
+
+[[entity]]
+id = "hang-11"
+name = "hang-11"
+at = [130.8225, -13.0, 3.951]
+
+[entity.Sprite]
+image = "back/drown_hang"
+dots = 90.5997
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "motes-20"
+name = "motes-20"
+at = [128.3225, -20.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.6, 0.8, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "vines-21"
+name = "vines-21"
+at = [134.9944, -13.6, 0.7]
+
+[entity.Sprite]
+image = "flora/drown_vines2"
+dots = 137.9735
+pivot_y = 1.0
+
+[[entity]]
+id = "near-8"
+name = "near-8"
+at = [136.9944, -16.4, -2.7]
+
+[entity.Sprite]
+image = "flora/drown_near1"
+dots = 88.0
+blur = 7.0
+lit = 0.0
+haze = 0.0
+sway = 0.06
+mirror = true
+color = [0.55, 0.6, 0.7]
+
+[[entity]]
+id = "motes-21"
+name = "motes-21"
+at = [134.9944, -20.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.6, 0.8, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "vines-22"
+name = "vines-22"
+at = [139.7787, -13.6, 0.7]
+
+[entity.Sprite]
+image = "flora/drown_vines1"
+dots = 115.1709
+pivot_y = 1.0
+
+[[entity]]
+id = "hang-12"
+name = "hang-12"
+at = [142.2787, -13.0, 5.524]
+
+[entity.Sprite]
+image = "back/drown_hang"
+dots = 92.6237
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "motes-22"
+name = "motes-22"
+at = [139.7787, -20.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.6, 0.8, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "vines-23"
+name = "vines-23"
+at = [147.1304, -13.6, 0.7]
+
+[entity.Sprite]
+image = "flora/drown_vines2"
+dots = 138.2408
+pivot_y = 1.0
+
+[[entity]]
+id = "motes-23"
+name = "motes-23"
+at = [147.1304, -20.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.6, 0.8, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "vines-24"
+name = "vines-24"
+at = [153.4608, -13.6, 0.7]
+
+[entity.Sprite]
+image = "flora/drown_vines1"
+dots = 122.3796
+pivot_y = 1.0
+
+[[entity]]
+id = "hang-13"
+name = "hang-13"
+at = [155.9608, -13.0, 4.9193]
+
+[entity.Sprite]
+image = "back/drown_hang"
+dots = 103.1358
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "near-9"
+name = "near-9"
+at = [155.4608, -16.4, -2.7]
+
+[entity.Sprite]
+image = "flora/drown_near1"
+dots = 88.0
+blur = 7.0
+lit = 0.0
+haze = 0.0
+sway = 0.06
+mirror = false
+color = [0.55, 0.6, 0.7]
+
+[[entity]]
+id = "motes-24"
+name = "motes-24"
+at = [153.4608, -20.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.6, 0.8, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "vines-25"
+name = "vines-25"
+at = [161.9961, -13.6, 0.7]
+
+[entity.Sprite]
+image = "flora/drown_vines2"
+dots = 149.7143
+pivot_y = 1.0
+
+[[entity]]
+id = "motes-25"
+name = "motes-25"
+at = [161.9961, -20.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.6, 0.8, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "vines-26"
+name = "vines-26"
+at = [170.672, -13.6, 0.7]
+
+[entity.Sprite]
+image = "flora/drown_vines1"
+dots = 110.2082
+pivot_y = 1.0
+
+[[entity]]
+id = "hang-14"
+name = "hang-14"
+at = [173.172, -13.0, 4.3908]
+
+[entity.Sprite]
+image = "back/drown_hang"
+dots = 88.4818
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "motes-26"
+name = "motes-26"
+at = [170.672, -20.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.6, 0.8, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "vines-27"
+name = "vines-27"
+at = [178.1687, -13.6, 0.7]
+
+[entity.Sprite]
+image = "flora/drown_vines2"
+dots = 114.417
+pivot_y = 1.0
+
+[[entity]]
+id = "near-10"
+name = "near-10"
+at = [180.1687, -16.4, -2.7]
+
+[entity.Sprite]
+image = "flora/drown_near1"
+dots = 88.0
+blur = 7.0
+lit = 0.0
+haze = 0.0
+sway = 0.06
+mirror = true
+color = [0.55, 0.6, 0.7]
+
+[[entity]]
+id = "motes-27"
+name = "motes-27"
+at = [178.1687, -20.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.6, 0.8, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "vines-28"
+name = "vines-28"
+at = [183.4564, -13.6, 0.7]
+
+[entity.Sprite]
+image = "flora/drown_vines1"
+dots = 141.7816
+pivot_y = 1.0
+
+[[entity]]
+id = "hang-15"
+name = "hang-15"
+at = [185.9564, -13.0, 4.5512]
+
+[entity.Sprite]
+image = "back/drown_hang"
+dots = 88.6386
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "motes-28"
+name = "motes-28"
+at = [183.4564, -20.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.6, 0.8, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "chain-6"
+name = "chain-6"
+at = [119.6, -13.4, 0.4]
+
+[entity.Sprite]
+wide = 0.05
+tall = 4.4
+pivot_y = 1.0
+color = [0.05, 0.06, 0.12]
+lit = 0.3
+order = -3
+
+[[entity]]
+id = "lantern-6"
+name = "lantern-6"
+at = [119.6, -17.6, 0.35]
+
+[entity.Sprite]
+image = "props/lantern"
+dots = 150.0
+pivot_y = 1.0
+shine = 1.5
+sway = 0.0
+order = -2
+
+[[entity]]
+id = "lanternlight-6"
+name = "lanternlight-6"
+at = [119.6, -18.8, -0.7]
+
+[entity.Light]
+color = [1.0, 0.66, 0.3]
+power = 13.0
+reach = 7.0
+
+[[entity]]
+id = "halo-8"
+name = "halo-8"
+at = [119.6, -18.8, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 4.2
+tall = 4.2
+color = [1.0, 0.55, 0.2]
+alpha = 0.22
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "chain-7"
+name = "chain-7"
+at = [137.4, -13.4, 0.4]
+
+[entity.Sprite]
+wide = 0.05
+tall = 4.4
+pivot_y = 1.0
+color = [0.05, 0.06, 0.12]
+lit = 0.3
+order = -3
+
+[[entity]]
+id = "lantern-7"
+name = "lantern-7"
+at = [137.4, -17.6, 0.35]
+
+[entity.Sprite]
+image = "props/lantern"
+dots = 150.0
+pivot_y = 1.0
+shine = 1.5
+sway = 0.0
+order = -2
+
+[[entity]]
+id = "lanternlight-7"
+name = "lanternlight-7"
+at = [137.4, -18.8, -0.7]
+
+[entity.Light]
+color = [1.0, 0.66, 0.3]
+power = 13.0
+reach = 7.0
+
+[[entity]]
+id = "halo-9"
+name = "halo-9"
+at = [137.4, -18.8, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 4.2
+tall = 4.2
+color = [1.0, 0.55, 0.2]
+alpha = 0.22
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "chain-8"
+name = "chain-8"
+at = [156.6, -13.4, 0.4]
+
+[entity.Sprite]
+wide = 0.05
+tall = 4.4
+pivot_y = 1.0
+color = [0.05, 0.06, 0.12]
+lit = 0.3
+order = -3
+
+[[entity]]
+id = "lantern-8"
+name = "lantern-8"
+at = [156.6, -17.6, 0.35]
+
+[entity.Sprite]
+image = "props/lantern"
+dots = 150.0
+pivot_y = 1.0
+shine = 1.5
+sway = 0.0
+order = -2
+
+[[entity]]
+id = "lanternlight-8"
+name = "lanternlight-8"
+at = [156.6, -18.8, -0.7]
+
+[entity.Light]
+color = [1.0, 0.66, 0.3]
+power = 13.0
+reach = 7.0
+
+[[entity]]
+id = "halo-10"
+name = "halo-10"
+at = [156.6, -18.8, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 4.2
+tall = 4.2
+color = [1.0, 0.55, 0.2]
+alpha = 0.22
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "chain-9"
+name = "chain-9"
+at = [180.4, -13.4, 0.4]
+
+[entity.Sprite]
+wide = 0.05
+tall = 4.4
+pivot_y = 1.0
+color = [0.05, 0.06, 0.12]
+lit = 0.3
+order = -3
+
+[[entity]]
+id = "lantern-9"
+name = "lantern-9"
+at = [180.4, -17.6, 0.35]
+
+[entity.Sprite]
+image = "props/lantern"
+dots = 150.0
+pivot_y = 1.0
+shine = 1.5
+sway = 0.0
+order = -2
+
+[[entity]]
+id = "lanternlight-9"
+name = "lanternlight-9"
+at = [180.4, -18.8, -0.7]
+
+[entity.Light]
+color = [1.0, 0.66, 0.3]
+power = 13.0
+reach = 7.0
+
+[[entity]]
+id = "halo-11"
+name = "halo-11"
+at = [180.4, -18.8, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 4.2
+tall = 4.2
+color = [1.0, 0.55, 0.2]
+alpha = 0.22
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "kiln-far"
+name = "kiln-far"
+at = [120.2222, 9.0, 60.0]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_far"
+wide = 114.0053
+lit = 0.0
+haze = 0.0
+mirror = false
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-far-2"
+name = "kiln-far-2"
+at = [234.0, 9.0, 60.0]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_far"
+wide = 114.0053
+lit = 0.0
+haze = 0.0
+mirror = true
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-far-3"
+name = "kiln-far-3"
+at = [347.7778, 9.0, 60.0]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_far"
+wide = 114.0053
+lit = 0.0
+haze = 0.0
+mirror = false
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk"
+name = "kiln-trunk"
+at = [151.111, -3.4, 35.308]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk2"
+dots = 39.6253
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-2"
+name = "kiln-trunk-2"
+at = [164.8819, -3.4, 34.41]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk1"
+dots = 34.4303
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-3"
+name = "kiln-trunk-3"
+at = [175.0046, -3.4, 35.4444]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk2"
+dots = 32.0224
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-4"
+name = "kiln-trunk-4"
+at = [185.12, -3.4, 35.9027]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk1"
+dots = 33.4875
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-5"
+name = "kiln-trunk-5"
+at = [199.4543, -3.4, 32.6302]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk2"
+dots = 31.6961
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-6"
+name = "kiln-trunk-6"
+at = [209.1387, -3.4, 32.6936]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk2"
+dots = 31.5541
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-7"
+name = "kiln-trunk-7"
+at = [223.4645, -3.4, 35.588]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk2"
+dots = 30.9931
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-8"
+name = "kiln-trunk-8"
+at = [232.7941, -3.4, 32.5858]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk1"
+dots = 30.6099
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-9"
+name = "kiln-trunk-9"
+at = [246.1397, -3.4, 34.2666]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk2"
+dots = 40.3268
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-10"
+name = "kiln-trunk-10"
+at = [256.3559, -3.4, 33.2884]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk2"
+dots = 30.5955
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-11"
+name = "kiln-trunk-11"
+at = [266.4001, -3.4, 35.0595]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk2"
+dots = 30.8649
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-12"
+name = "kiln-trunk-12"
+at = [280.2611, -3.4, 32.5197]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk1"
+dots = 30.5173
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-13"
+name = "kiln-trunk-13"
+at = [294.2698, -3.4, 35.3289]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk1"
+dots = 35.6061
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-14"
+name = "kiln-trunk-14"
+at = [307.1693, -3.4, 35.6884]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk2"
+dots = 37.7521
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-15"
+name = "kiln-trunk-15"
+at = [315.6204, -3.4, 33.5731]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk2"
+dots = 37.2333
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog"
+name = "kiln-fog"
+at = [164.8645, 3.1141, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 42.0204
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-2"
+name = "kiln-fog-2"
+at = [181.271, 4.5571, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 35.9259
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-3"
+name = "kiln-fog-3"
+at = [198.43, 5.44, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 37.6237
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-4"
+name = "kiln-fog-4"
+at = [225.8587, 4.7406, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 37.8548
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-5"
+name = "kiln-fog-5"
+at = [243.4673, 4.0101, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 36.4464
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-6"
+name = "kiln-fog-6"
+at = [260.3111, 3.319, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 37.7566
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-7"
+name = "kiln-fog-7"
+at = [283.3918, 4.1702, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 41.6038
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-8"
+name = "kiln-fog-8"
+at = [305.5663, 4.7804, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 29.0539
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-16"
+name = "kiln-trunk-16"
+at = [163.3302, -2.3, 23.8559]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk1"
+dots = 45.5549
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-17"
+name = "kiln-trunk-17"
+at = [173.0102, -2.3, 22.4489]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk2"
+dots = 44.846
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-18"
+name = "kiln-trunk-18"
+at = [186.4828, -2.3, 24.1489]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk1"
+dots = 49.3536
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-19"
+name = "kiln-trunk-19"
+at = [199.1462, -2.3, 23.9843]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk1"
+dots = 38.4867
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-20"
+name = "kiln-trunk-20"
+at = [209.8221, -2.3, 24.021]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk2"
+dots = 45.4538
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-21"
+name = "kiln-trunk-21"
+at = [220.0942, -2.3, 23.5745]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk2"
+dots = 42.6379
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-22"
+name = "kiln-trunk-22"
+at = [229.9647, -2.3, 22.7412]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk2"
+dots = 38.775
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-23"
+name = "kiln-trunk-23"
+at = [242.9234, -2.3, 22.6536]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk1"
+dots = 48.4049
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-24"
+name = "kiln-trunk-24"
+at = [258.2947, -2.3, 24.8244]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk1"
+dots = 47.1534
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-25"
+name = "kiln-trunk-25"
+at = [275.7175, -2.3, 21.4404]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk2"
+dots = 38.9182
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-26"
+name = "kiln-trunk-26"
+at = [288.6738, -2.3, 23.2529]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk1"
+dots = 50.458
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-27"
+name = "kiln-trunk-27"
+at = [300.256, -2.3, 23.9115]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk2"
+dots = 49.9836
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-28"
+name = "kiln-trunk-28"
+at = [316.64, -2.3, 24.1234]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk1"
+dots = 42.915
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-9"
+name = "kiln-fog-9"
+at = [159.2674, 4.9512, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 33.4513
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-10"
+name = "kiln-fog-10"
+at = [182.3466, 5.1273, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 39.8594
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-11"
+name = "kiln-fog-11"
+at = [201.4031, 3.8302, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 27.6495
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-12"
+name = "kiln-fog-12"
+at = [220.6362, 5.1857, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 40.2921
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-13"
+name = "kiln-fog-13"
+at = [244.5633, 5.1938, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 40.786
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-14"
+name = "kiln-fog-14"
+at = [264.0999, 3.361, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 40.8251
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-15"
+name = "kiln-fog-15"
+at = [280.5382, 3.7766, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 31.6917
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-16"
+name = "kiln-fog-16"
+at = [299.5269, 3.4742, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 40.4571
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-29"
+name = "kiln-trunk-29"
+at = [172.5726, -1.5, 14.5084]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk1"
+dots = 58.5184
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-30"
+name = "kiln-trunk-30"
+at = [189.2383, -1.5, 13.8635]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk1"
+dots = 58.1171
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-31"
+name = "kiln-trunk-31"
+at = [208.526, -1.5, 16.8687]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk1"
+dots = 60.725
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-32"
+name = "kiln-trunk-32"
+at = [229.755, -1.5, 15.6188]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk2"
+dots = 55.6537
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-33"
+name = "kiln-trunk-33"
+at = [249.03, -1.5, 13.7294]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk1"
+dots = 70.4547
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-34"
+name = "kiln-trunk-34"
+at = [271.0316, -1.5, 16.9147]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk1"
+dots = 59.3136
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-35"
+name = "kiln-trunk-35"
+at = [288.51, -1.5, 13.063]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk2"
+dots = 66.5966
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-trunk-36"
+name = "kiln-trunk-36"
+at = [306.4238, -1.5, 13.2415]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_trunk1"
+dots = 65.4967
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-17"
+name = "kiln-fog-17"
+at = [165.5884, 4.0908, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 39.298
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-18"
+name = "kiln-fog-18"
+at = [182.0773, 4.6034, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 30.6143
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-19"
+name = "kiln-fog-19"
+at = [206.0175, 4.0601, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 26.0513
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-20"
+name = "kiln-fog-20"
+at = [224.8661, 4.2862, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 31.9551
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-21"
+name = "kiln-fog-21"
+at = [245.48, 4.3781, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 33.6502
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-22"
+name = "kiln-fog-22"
+at = [266.6412, 3.8588, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 37.2457
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-fog-23"
+name = "kiln-fog-23"
+at = [291.4799, 3.6985, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 39.3684
+color = [0.4, 0.14, 0.08]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-arch"
+name = "kiln-arch"
+at = [188.4783, 2.0, 9.4011]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_arch"
+dots = 88.6144
+pivot_y = 0.0
+mirror = false
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-arch-2"
+name = "kiln-arch-2"
+at = [211.3811, 2.0, 9.4588]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_arch"
+dots = 73.8483
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-arch-3"
+name = "kiln-arch-3"
+at = [248.0718, 2.0, 9.5159]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_arch"
+dots = 82.3574
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-arch-4"
+name = "kiln-arch-4"
+at = [279.8084, 2.0, 8.881]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_arch"
+dots = 93.2972
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-crag"
+name = "kiln-crag"
+at = [185.5386, 0.6, 6.3784]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_crag"
+dots = 80.4597
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-crag-2"
+name = "kiln-crag-2"
+at = [203.9411, 0.6, 6.2167]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_crag"
+dots = 81.4682
+pivot_y = 0.0
+mirror = false
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-crag-3"
+name = "kiln-crag-3"
+at = [219.6516, 0.6, 6.8585]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_crag"
+dots = 82.4229
+pivot_y = 0.0
+mirror = false
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-crag-4"
+name = "kiln-crag-4"
+at = [238.3481, 0.6, 6.078]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_crag"
+dots = 85.0882
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-crag-5"
+name = "kiln-crag-5"
+at = [257.0346, 0.6, 6.1153]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_crag"
+dots = 87.7915
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-crag-6"
+name = "kiln-crag-6"
+at = [276.1416, 0.6, 6.9268]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_crag"
+dots = 82.3579
+pivot_y = 0.0
+mirror = false
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-ray"
+name = "kiln-ray"
+at = [182.762, 18.0, 9.6214]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 5.9297
+tall = 16.6993
+pivot_y = 1.0
+color = [1.0, 0.5, 0.25]
+alpha = 0.2111
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-ray-2"
+name = "kiln-ray-2"
+at = [187.1451, 18.0, 11.3327]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 6.4186
+tall = 16.4834
+pivot_y = 1.0
+color = [1.0, 0.5, 0.25]
+alpha = 0.2147
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-ray-3"
+name = "kiln-ray-3"
+at = [197.0528, 18.0, 10.1966]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 4.1586
+tall = 17.6844
+pivot_y = 1.0
+color = [1.0, 0.5, 0.25]
+alpha = 0.3856
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-ray-4"
+name = "kiln-ray-4"
+at = [209.7545, 18.0, 8.9829]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 6.9988
+tall = 14.5414
+pivot_y = 1.0
+color = [1.0, 0.5, 0.25]
+alpha = 0.186
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-ray-5"
+name = "kiln-ray-5"
+at = [215.2011, 18.0, 9.3856]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 6.7808
+tall = 17.7784
+pivot_y = 1.0
+color = [1.0, 0.5, 0.25]
+alpha = 0.3992
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-ray-6"
+name = "kiln-ray-6"
+at = [224.4279, 18.0, 12.336]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 7.7454
+tall = 15.1853
+pivot_y = 1.0
+color = [1.0, 0.5, 0.25]
+alpha = 0.3087
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-ray-7"
+name = "kiln-ray-7"
+at = [227.3404, 18.0, 12.7764]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 5.2206
+tall = 16.7052
+pivot_y = 1.0
+color = [1.0, 0.5, 0.25]
+alpha = 0.3265
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-ray-8"
+name = "kiln-ray-8"
+at = [238.1092, 18.0, 5.5522]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 6.94
+tall = 16.8278
+pivot_y = 1.0
+color = [1.0, 0.5, 0.25]
+alpha = 0.3031
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-ray-9"
+name = "kiln-ray-9"
+at = [245.7703, 18.0, 7.1318]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 4.9975
+tall = 16.6116
+pivot_y = 1.0
+color = [1.0, 0.5, 0.25]
+alpha = 0.2613
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-ray-10"
+name = "kiln-ray-10"
+at = [251.9818, 18.0, 3.3042]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 6.8684
+tall = 15.5884
+pivot_y = 1.0
+color = [1.0, 0.5, 0.25]
+alpha = 0.2492
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-ray-11"
+name = "kiln-ray-11"
+at = [257.6389, 18.0, 11.8732]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 6.8861
+tall = 17.2901
+pivot_y = 1.0
+color = [1.0, 0.5, 0.25]
+alpha = 0.1644
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-ray-12"
+name = "kiln-ray-12"
+at = [268.8754, 18.0, 12.3611]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 5.6083
+tall = 16.7825
+pivot_y = 1.0
+color = [1.0, 0.5, 0.25]
+alpha = 0.3089
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-ray-13"
+name = "kiln-ray-13"
+at = [272.9753, 18.0, 3.8842]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 4.8071
+tall = 15.0087
+pivot_y = 1.0
+color = [1.0, 0.5, 0.25]
+alpha = 0.2915
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-ray-14"
+name = "kiln-ray-14"
+at = [283.2404, 18.0, 3.5366]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 7.8919
+tall = 17.3152
+pivot_y = 1.0
+color = [1.0, 0.5, 0.25]
+alpha = 0.2671
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "wheel"
+name = "wheel"
+at = [197.0, 9.0, 12.0]
+
+[entity.Sprite]
+image = "back/kiln_wheel"
+wide = 9.0
+order = -20
+
+[entity.Back]
+land = "kiln"
+
+[entity.Sequence]
+keys = [0.0, 197, 9, 12, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 26.0, 197, 9, 12, 0.0, 0.0, 360.0, 1.0, 1.0, 1.0]
+eases = ["linear", "linear"]
+loop = true
+
+[[entity]]
+id = "wheel-2"
+name = "wheel-2"
+at = [210.0, 13.0, 18.0]
+
+[entity.Sprite]
+image = "back/kiln_wheel"
+wide = 14.0
+order = -20
+
+[entity.Back]
+land = "kiln"
+
+[entity.Sequence]
+keys = [0.0, 210, 13, 18, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 40.0, 210, 13, 18, 0.0, 0.0, -360.0, 1.0, 1.0, 1.0]
+eases = ["linear", "linear"]
+loop = true
+
+[[entity]]
+id = "wheel-3"
+name = "wheel-3"
+at = [226.0, 10.0, 11.0]
+
+[entity.Sprite]
+image = "back/kiln_wheel"
+wide = 8.0
+order = -20
+
+[entity.Back]
+land = "kiln"
+
+[entity.Sequence]
+keys = [0.0, 226, 10, 11, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 20.0, 226, 10, 11, 0.0, 0.0, 360.0, 1.0, 1.0, 1.0]
+eases = ["linear", "linear"]
+loop = true
+
+[[entity]]
+id = "wheel-4"
+name = "wheel-4"
+at = [238.0, 15.0, 20.0]
+
+[entity.Sprite]
+image = "back/kiln_wheel"
+wide = 15.0
+order = -20
+
+[entity.Back]
+land = "kiln"
+
+[entity.Sequence]
+keys = [0.0, 238, 15, 20, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 44.0, 238, 15, 20, 0.0, 0.0, 360.0, 1.0, 1.0, 1.0]
+eases = ["linear", "linear"]
+loop = true
+
+[[entity]]
+id = "wheel-5"
+name = "wheel-5"
+at = [251.0, 9.0, 12.0]
+
+[entity.Sprite]
+image = "back/kiln_wheel"
+wide = 9.0
+order = -20
+
+[entity.Back]
+land = "kiln"
+
+[entity.Sequence]
+keys = [0.0, 251, 9, 12, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 24.0, 251, 9, 12, 0.0, 0.0, -360.0, 1.0, 1.0, 1.0]
+eases = ["linear", "linear"]
+loop = true
+
+[[entity]]
+id = "wheel-6"
+name = "wheel-6"
+at = [263.0, 14.0, 17.0]
+
+[entity.Sprite]
+image = "back/kiln_wheel"
+wide = 13.0
+order = -20
+
+[entity.Back]
+land = "kiln"
+
+[entity.Sequence]
+keys = [0.0, 263, 14, 17, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 38.0, 263, 14, 17, 0.0, 0.0, 360.0, 1.0, 1.0, 1.0]
+eases = ["linear", "linear"]
+loop = true
+
+[[entity]]
+id = "wheel-7"
+name = "wheel-7"
+at = [276.0, 11.0, 11.0]
+
+[entity.Sprite]
+image = "back/kiln_wheel"
+wide = 8.0
+order = -20
+
+[entity.Back]
+land = "kiln"
+
+[entity.Sequence]
+keys = [0.0, 276, 11, 11, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 20.0, 276, 11, 11, 0.0, 0.0, -360.0, 1.0, 1.0, 1.0]
+eases = ["linear", "linear"]
+loop = true
+
+[[entity]]
+id = "land-kiln"
+name = "land-kiln"
+at = [235.25, 15.0, 0.0]
+
+[entity.Lens]
+
+[entity.Land]
+name = "kiln"
+wide = 94.5
+tall = 50.0
+
+[[entity]]
+id = "frame-4"
+name = "frame-4"
+at = [186.55, -7.75, 0.0]
+
+[entity.Lens]
+
+[entity.Frame]
+wide = 7.9
+tall = 44.5
+away = 0.0
+
+[[entity]]
+id = "frame-5"
+name = "frame-5"
+at = [235.75, 9.75, 0.0]
+
+[entity.Lens]
+
+[entity.Frame]
+wide = 96.5
+tall = 19.5
+away = 0.0
+
+[[entity]]
+id = "lip"
+name = "lip"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [188.6, 3.7, 190.0, 4.0, 196.0, 4.0, 199.0, 4.05, 199.0, -1.3, 188.6, -1.3]
+fill = "ground/kiln_in"
+top = "ground/kiln_top"
+side = "ground/kiln_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+grows = ["flora/kiln_grass1", "flora/kiln_grass2", "flora/kiln_grass3", "flora/kiln_grass4", "flora/kiln_grass1", "flora/kiln_grass2", "flora/kiln_fern2"]
+every = 0.42
+vary = 0.45
+sway = 0.09
+spread = 0.35
+
+[entity.Body]
+
+[[entity]]
+id = "bricks1"
+name = "bricks1"
+at = [199.0, 4.0, 0.0]
+
+[entity.Tiles]
+image = "ground/bricks"
+cell = 96
+dots = 96.0
+across = 10
+cells = [0.0, 5.0, 2.0, 7.0, 4.0, 1.0, 6.0, 3.0, 0.0, 5.0, 11.0, 8.0, 13.0, 10.0, 15.0, 12.0, 9.0, 14.0, 11.0, 8.0, 22.0, 19.0, 16.0, 21.0, 18.0, 23.0, 20.0, 17.0, 22.0, 19.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0]
+shine = 1.3
+deep = 2.0
+
+[entity.Body]
+
+[[entity]]
+id = "rest-kiln"
+name = "rest-kiln"
+at = [202.0, 3.97, 0.25]
+
+[entity.Sprite]
+image = "props/perch"
+dots = 170.0
+pivot_y = 0.0
+order = -1
+
+[entity.Perch]
+land = "kiln"
+
+[[entity]]
+id = "wick-5"
+name = "wick-5"
+at = [201.065, 5.72, 0.2]
+size = [0.42, 0.42, 1.0]
+
+[entity.Sprite]
+sheet = "hero/flame"
+clip = "burn"
+lit = 0.0
+haze = 0.0
+add = 0.5
+order = 0
+
+[entity.Animator]
+
+[[entity]]
+id = "wick-6"
+name = "wick-6"
+at = [202.935, 5.72, 0.2]
+size = [0.42, 0.42, 1.0]
+
+[entity.Sprite]
+sheet = "hero/flame"
+clip = "burn"
+lit = 0.0
+haze = 0.0
+add = 0.5
+order = 0
+
+[entity.Animator]
+
+[[entity]]
+id = "perchlight-3"
+name = "perchlight-3"
+at = [202.0, 5.9, -0.8]
+
+[entity.Light]
+color = [1.0, 0.68, 0.34]
+power = 22.0
+reach = 8.0
+
+[[entity]]
+id = "halo-12"
+name = "halo-12"
+at = [202.0, 5.5, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 6.0
+tall = 5.0
+color = [1.0, 0.55, 0.2]
+alpha = 0.25
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "cinder"
+name = "cinder"
+at = [206.6, 4.0, 0.0]
+
+[entity.Puppet]
+puppet = "foes/cinder"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/cinder"
+
+[entity.Foe]
+kind = "cinder"
+roam = 2.0
+
+[[entity]]
+id = "fire1"
+name = "fire1"
+at = [216.0, -0.2, 0.4]
+
+[entity.Sprite]
+wide = 15.0
+tall = 2.6
+pivot_y = 1.0
+color = [1.0, 0.34, 0.08]
+lit = 0.0
+shine = 1.4
+haze = 0.0
+order = 2
+
+[[entity]]
+id = "thorns-4"
+name = "thorns-4"
+at = [216.0, -0.12, 0.12]
+
+[entity.Sprite]
+image = "props/kiln_thorns"
+wide = 14.0
+tall = 1.08
+tiled = true
+dots = 120.0
+pivot_y = 0.0
+order = 1
+
+[entity.Thorn]
+wide = 13.7
+tall = 0.95
+
+[[entity]]
+id = "firelight"
+name = "firelight"
+at = [212.6, 1.0, -0.6]
+
+[entity.Light]
+color = [1.0, 0.42, 0.12]
+power = 40.0
+reach = 9.0
+
+[[entity]]
+id = "firelight-2"
+name = "firelight-2"
+at = [219.4, 1.0, -0.6]
+
+[entity.Light]
+color = [1.0, 0.42, 0.12]
+power = 40.0
+reach = 9.0
+
+[[entity]]
+id = "shimmer"
+name = "shimmer"
+at = [216.0, 3.4, -0.3]
+
+[entity.Sprite]
+wide = 14.0
+tall = 7.0
+warp = 0.05
+order = 40
+
+[[entity]]
+id = "sparks"
+name = "sparks"
+at = [216.0, 0.4, 0.1]
+
+[entity.Particles]
+rate = 26.0
+life = 2.6
+speed = 2.6
+vary = 0.7
+spread = 24.0
+radius = 6.0
+pull = [0.2, 0.7, 0.0]
+size = 0.045
+color = [1.0, 0.5, 0.16]
+glow = 4.0
+
+[[entity]]
+id = "plank"
+name = "plank"
+at = [211.4, 5.2, 0.0]
+
+[entity.Sprite]
+image = "props/plank"
+wide = 2.6
+pivot_y = 0.84
+order = 1
+
+[entity.Body]
+oneway = true
+
+[[entity]]
+id = "plank-2"
+name = "plank-2"
+at = [214.6, 6.6, 0.0]
+
+[entity.Sprite]
+image = "props/plank"
+wide = 2.6
+pivot_y = 0.84
+order = 1
+
+[entity.Body]
+oneway = true
+
+[[entity]]
+id = "lift1"
+name = "lift1"
+at = [218.0, 5.6, 0.0]
+
+[entity.Sprite]
+image = "props/lift"
+wide = 2.8
+pivot_y = 0.86
+shine = 1.4
+order = 1
+
+[entity.Body]
+
+[entity.Sequence]
+keys = [0.0, 218.0, 5.6, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.6, 218.0, 5.6, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 3.2, 221.2, 7.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 3.8, 221.2, 7.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 6.4, 218.0, 5.6, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0]
+loop = true
+
+[[entity]]
+id = "moth-4"
+name = "moth-4"
+at = [214.0, 9.6, 0.0]
+
+[entity.Puppet]
+puppet = "foes/moth"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/moth"
+
+[entity.Foe]
+kind = "moth"
+roam = 4.0
+
+[[entity]]
+id = "bricks2"
+name = "bricks2"
+at = [223.0, 6.0, 0.0]
+
+[entity.Tiles]
+image = "ground/bricks"
+cell = 96
+dots = 96.0
+across = 13
+cells = [0.0, 5.0, 2.0, 7.0, 4.0, 1.0, 6.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 11.0, 8.0, 13.0, 10.0, 15.0, 12.0, 9.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 22.0, 19.0, 16.0, 21.0, 18.0, 23.0, 20.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 4.0, 1.0, 6.0, 3.0, 0.0, 5.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 15.0, 12.0, 9.0, 14.0, 11.0, 8.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 18.0, 23.0, 20.0, 17.0, 22.0, 19.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0]
+shine = 1.3
+deep = 2.0
+
+[entity.Body]
+
+[[entity]]
+id = "jar-13"
+name = "jar-13"
+at = [224.0, 6.0, 0.1]
+
+[entity.Sprite]
+image = "props/jar2"
+dots = 165.0
+pivot_y = 0.0
+order = 1
+
+[entity.Jar]
+embers = 5
+
+[[entity]]
+id = "bulb-2"
+name = "bulb-2"
+at = [227.6, 6.0, 0.0]
+
+[entity.Puppet]
+puppet = "foes/bulb"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/bulb"
+
+[entity.Foe]
+kind = "bulb"
+roam = 4.0
+
+[[entity]]
+id = "cinder-2"
+name = "cinder-2"
+at = [232.6, 3.0, 0.0]
+
+[entity.Puppet]
+puppet = "foes/cinder"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/cinder"
+
+[entity.Foe]
+kind = "cinder"
+roam = 2.0
+
+[[entity]]
+id = "jar-14"
+name = "jar-14"
+at = [234.6, 3.0, 0.1]
+
+[entity.Sprite]
+image = "props/jar1"
+dots = 165.0
+pivot_y = 0.0
+order = 1
+
+[entity.Jar]
+embers = 4
+
+[[entity]]
+id = "bricks3"
+name = "bricks3"
+at = [236.0, 3.0, 0.0]
+
+[entity.Tiles]
+image = "ground/bricks"
+cell = 96
+dots = 96.0
+across = 7
+cells = [0.0, 5.0, 2.0, 7.0, 4.0, 1.0, 6.0, 11.0, 8.0, 13.0, 10.0, 15.0, 12.0, 9.0, 22.0, 19.0, 16.0, 21.0, 18.0, 23.0, 20.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0]
+shine = 1.3
+deep = 2.0
+
+[entity.Body]
+
+[[entity]]
+id = "plank-3"
+name = "plank-3"
+at = [238.2, 5.2, 0.0]
+
+[entity.Sprite]
+image = "props/plank"
+wide = 2.6
+pivot_y = 0.84
+order = 1
+
+[entity.Body]
+oneway = true
+
+[[entity]]
+id = "plank-4"
+name = "plank-4"
+at = [240.8, 7.6, 0.0]
+
+[entity.Sprite]
+image = "props/plank"
+wide = 2.6
+pivot_y = 0.84
+order = 1
+
+[entity.Body]
+oneway = true
+
+[[entity]]
+id = "plank-5"
+name = "plank-5"
+at = [238.2, 10.0, 0.0]
+
+[entity.Sprite]
+image = "props/plank"
+wide = 2.6
+pivot_y = 0.84
+order = 1
+
+[entity.Body]
+oneway = true
+
+[[entity]]
+id = "tower"
+name = "tower"
+at = [243.0, 9.6, 0.0]
+
+[entity.Tiles]
+image = "ground/bricks"
+cell = 96
+dots = 96.0
+across = 4
+cells = [0.0, 5.0, 2.0, 7.0, 11.0, 8.0, 13.0, 10.0, 22.0, 19.0, 16.0, 21.0, 25.0, 30.0, 27.0, 24.0, 28.0, 25.0, 30.0, 27.0, 31.0, 28.0, 25.0, 30.0, 26.0, 31.0, 28.0, 25.0, 29.0, 26.0, 31.0, 28.0, 24.0, 29.0, 26.0, 31.0, 27.0, 24.0, 29.0, 26.0, 30.0, 27.0, 24.0, 29.0, 25.0, 30.0, 27.0, 24.0]
+shine = 1.3
+deep = 2.0
+
+[entity.Body]
+
+[[entity]]
+id = "gift-updraft"
+name = "gift-updraft"
+at = [245.0, 11.4, 0.0]
+
+[entity.Sprite]
+image = "props/gift"
+dots = 230.0
+lit = 0.2
+shine = 1.6
+haze = 0.0
+order = 3
+
+[entity.Gift]
+skill = "updraft"
+title = "Updraft"
+words = "Leap again in the air"
+
+[[entity]]
+id = "gift-updraft-light"
+name = "gift-updraft-light"
+at = [245.0, 11.4, -1.0]
+
+[entity.Light]
+color = [1.0, 0.72, 0.35]
+power = 34.0
+reach = 9.0
+
+[[entity]]
+id = "gift-updraft-halo"
+name = "gift-updraft-halo"
+at = [245.0, 11.4, 0.4]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 6.4
+tall = 6.4
+color = [1.0, 0.6, 0.25]
+alpha = 0.5
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "acolyte-3"
+name = "acolyte-3"
+at = [240.0, 3.0, 0.0]
+
+[entity.Puppet]
+puppet = "foes/acolyte"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/acolyte"
+
+[entity.Foe]
+kind = "acolyte"
+roam = 2.0
+
+[[entity]]
+id = "fallsoot"
+name = "fallsoot"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [246.5, 3.0, 249.0, 2.4, 254.0, 2.2, 257.0, 2.4, 257.0, -5.8, 246.5, -5.8]
+fill = "ground/kiln_in"
+top = "ground/kiln_top"
+side = "ground/kiln_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+grows = ["flora/kiln_grass1", "flora/kiln_grass2", "flora/kiln_grass3", "flora/kiln_grass4", "flora/kiln_grass1", "flora/kiln_grass2", "flora/kiln_fern2"]
+every = 0.42
+vary = 0.45
+sway = 0.09
+spread = 0.35
+
+[entity.Body]
+
+[[entity]]
+id = "cinder-3"
+name = "cinder-3"
+at = [252.0, 2.3, 0.0]
+
+[entity.Puppet]
+puppet = "foes/cinder"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/cinder"
+
+[entity.Foe]
+kind = "cinder"
+roam = 2.0
+
+[[entity]]
+id = "acolyte-4"
+name = "acolyte-4"
+at = [255.0, 2.4, 0.0]
+
+[entity.Puppet]
+puppet = "foes/acolyte"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/acolyte"
+
+[entity.Foe]
+kind = "acolyte"
+roam = 2.0
+
+[[entity]]
+id = "sign-8"
+name = "sign-8"
+at = [256.6, 4.0, 0.0]
+
+[entity.Lens]
+
+[entity.Sign]
+words = "Leap, and leap again"
+reach = 4.0
+
+[[entity]]
+id = "bricks4"
+name = "bricks4"
+at = [257.0, 7.4, 0.0]
+
+[entity.Tiles]
+image = "ground/bricks"
+cell = 96
+dots = 96.0
+across = 5
+cells = [0.0, 5.0, 2.0, 7.0, 4.0, 11.0, 8.0, 13.0, 10.0, 15.0, 22.0, 19.0, 16.0, 21.0, 18.0, 25.0, 30.0, 27.0, 24.0, 29.0, 28.0, 25.0, 30.0, 27.0, 24.0, 31.0, 28.0, 25.0, 30.0, 27.0, 26.0, 31.0, 28.0, 25.0, 30.0, 29.0, 26.0, 31.0, 28.0, 25.0, 24.0, 29.0, 26.0, 31.0, 28.0]
+shine = 1.3
+deep = 2.0
+
+[entity.Body]
+
+[[entity]]
+id = "jar-15"
+name = "jar-15"
+at = [258.0, 7.4, 0.1]
+
+[entity.Sprite]
+image = "props/jar2"
+dots = 165.0
+pivot_y = 0.0
+order = 1
+
+[entity.Jar]
+embers = 6
+
+[[entity]]
+id = "thorns-5"
+name = "thorns-5"
+at = [266.4, 0.28, 0.12]
+
+[entity.Sprite]
+image = "props/kiln_thorns"
+wide = 9.0
+tall = 1.08
+tiled = true
+dots = 120.0
+pivot_y = 0.0
+order = 1
+
+[entity.Thorn]
+wide = 8.7
+tall = 0.95
+
+[[entity]]
+id = "fire2"
+name = "fire2"
+at = [266.4, 0.2, 0.4]
+
+[entity.Sprite]
+wide = 10.0
+tall = 2.6
+pivot_y = 1.0
+color = [1.0, 0.34, 0.08]
+lit = 0.0
+shine = 1.4
+haze = 0.0
+order = 2
+
+[[entity]]
+id = "firelight-3"
+name = "firelight-3"
+at = [266.4, 1.4, -0.6]
+
+[entity.Light]
+color = [1.0, 0.42, 0.12]
+power = 46.0
+reach = 9.0
+
+[[entity]]
+id = "shimmer-2"
+name = "shimmer-2"
+at = [266.4, 3.8, -0.3]
+
+[entity.Sprite]
+wide = 9.4
+tall = 7.0
+warp = 0.05
+order = 40
+
+[[entity]]
+id = "sparks-2"
+name = "sparks-2"
+at = [266.4, 0.8, 0.1]
+
+[entity.Particles]
+rate = 20.0
+life = 2.6
+speed = 2.6
+vary = 0.7
+spread = 24.0
+radius = 4.0
+pull = [0.2, 0.7, 0.0]
+size = 0.045
+color = [1.0, 0.5, 0.16]
+glow = 4.0
+
+[[entity]]
+id = "plank-6"
+name = "plank-6"
+at = [266.0, 9.2, 0.0]
+
+[entity.Sprite]
+image = "props/plank"
+wide = 2.2
+pivot_y = 0.84
+order = 1
+
+[entity.Body]
+oneway = true
+
+[[entity]]
+id = "moth-5"
+name = "moth-5"
+at = [266.0, 12.0, 0.0]
+
+[entity.Puppet]
+puppet = "foes/moth"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/moth"
+
+[entity.Foe]
+kind = "moth"
+roam = 4.0
+
+[[entity]]
+id = "bricks5"
+name = "bricks5"
+at = [271.0, 7.4, 0.0]
+
+[entity.Tiles]
+image = "ground/bricks"
+cell = 96
+dots = 96.0
+across = 14
+cells = [0.0, 5.0, 2.0, 7.0, 4.0, 1.0, 6.0, 3.0, 0.0, 5.0, 2.0, 7.0, 4.0, 1.0, 11.0, 8.0, 13.0, 10.0, 15.0, 12.0, 9.0, 14.0, 11.0, 8.0, 13.0, 10.0, 15.0, 12.0, 22.0, 19.0, 16.0, 21.0, 18.0, 23.0, 20.0, 17.0, 22.0, 19.0, 16.0, 21.0, 18.0, 23.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0]
+shine = 1.3
+deep = 2.0
+
+[entity.Body]
+
+[[entity]]
+id = "guard4"
+name = "guard4"
+at = [276.0, 7.4, 0.0]
+
+[entity.Puppet]
+puppet = "foes/acolyte"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/acolyte"
+
+[entity.Foe]
+kind = "acolyte"
+roam = 3.0
+
+[[entity]]
+id = "guard5"
+name = "guard5"
+at = [279.0, 7.4, 0.0]
+
+[entity.Puppet]
+puppet = "foes/cinder"
+lit = 0.92
+shine = 1.3
+order = 2
+
+[entity.Animator]
+moves = "foes/cinder"
+
+[entity.Foe]
+kind = "cinder"
+roam = 2.0
+
+[[entity]]
+id = "gate-hall"
+name = "gate-hall"
+at = [282.0, 7.4, 0.05]
+
+[entity.Sprite]
+image = "props/gate"
+tall = 3.4
+pivot_y = 0.0
+shine = 1.6
+order = -1
+
+[entity.Body]
+
+[entity.Gate]
+opens = "guard4,guard5"
+tall = 3.4
+
+[[entity]]
+id = "lintel2"
+name = "lintel2"
+at = [280.6, 20.0, 0.0]
+
+[entity.Tiles]
+image = "ground/bricks"
+cell = 96
+dots = 96.0
+across = 3
+cells = [0.0, 5.0, 2.0, 11.0, 8.0, 13.0, 22.0, 19.0, 16.0, 25.0, 30.0, 27.0, 28.0, 25.0, 30.0, 31.0, 28.0, 25.0, 26.0, 31.0, 28.0, 29.0, 26.0, 31.0, 24.0, 29.0, 26.0]
+shine = 1.3
+deep = 2.0
+
+[entity.Body]
+
+[[entity]]
+id = "kilnroof"
+name = "kilnroof"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [181.0, 25.6, 290.0, 25.6, 290.0, 17.2, 278.0, 16.8, 264.0, 17.6, 252.0, 17.0, 240.0, 17.4, 228.0, 16.4, 214.0, 17.2, 200.0, 16.6, 190.0, 15.2, 181.0, 15.5]
+fill = "ground/kiln_in"
+top = "ground/kiln_top"
+side = "ground/kiln_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+
+[entity.Body]
+
+[[entity]]
+id = "bloom1-9"
+name = "bloom1-9"
+at = [194.4, 4.0, 0.3]
+
+[entity.Sprite]
+image = "flora/kiln_bloom1"
+dots = 110.0
+pivot_y = 0.03
+sway = 0.05
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-25"
+name = "glow-25"
+at = [194.4, 5.2, -0.5]
+
+[entity.Light]
+color = [1.0, 0.55, 0.2]
+power = 9.0
+reach = 5.0
+
+[[entity]]
+id = "fern1-6"
+name = "fern1-6"
+at = [192.4, 4.0, 0.3]
+
+[entity.Sprite]
+image = "flora/kiln_fern1"
+dots = 110.0
+pivot_y = 0.03
+sway = 0.05
+shine = 0.0
+order = -1
+mirror = false
+
+[[entity]]
+id = "shroom1-10"
+name = "shroom1-10"
+at = [248.6, 2.5, 0.3]
+
+[entity.Sprite]
+image = "flora/kiln_shroom1"
+dots = 91.6667
+pivot_y = 0.03
+sway = 0.0
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-26"
+name = "glow-26"
+at = [248.6, 3.94, -0.5]
+
+[entity.Light]
+color = [1.0, 0.55, 0.2]
+power = 10.8
+reach = 5.0
+
+[[entity]]
+id = "bloom1-10"
+name = "bloom1-10"
+at = [253.4, 2.2, 0.3]
+
+[entity.Sprite]
+image = "flora/kiln_bloom1"
+dots = 100.0
+pivot_y = 0.03
+sway = 0.05
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-27"
+name = "glow-27"
+at = [253.4, 3.52, -0.5]
+
+[entity.Light]
+color = [1.0, 0.55, 0.2]
+power = 9.9
+reach = 5.0
+
+[[entity]]
+id = "hang-16"
+name = "hang-16"
+at = [191.6092, 17.6, 3.5313]
+
+[entity.Sprite]
+image = "back/kiln_hang"
+dots = 86.5208
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "near-11"
+name = "near-11"
+at = [193.6092, 14.2, -2.7]
+
+[entity.Sprite]
+image = "flora/kiln_near1"
+dots = 88.0
+blur = 7.0
+lit = 0.0
+haze = 0.0
+sway = 0.06
+mirror = false
+color = [0.55, 0.6, 0.7]
+
+[[entity]]
+id = "motes-29"
+name = "motes-29"
+at = [191.6092, 8.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [1.0, 0.55, 0.2]
+glow = 1.7
+
+[[entity]]
+id = "motes-30"
+name = "motes-30"
+at = [199.7569, 8.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [1.0, 0.55, 0.2]
+glow = 1.7
+
+[[entity]]
+id = "hang-17"
+name = "hang-17"
+at = [206.1486, 17.6, 4.0741]
+
+[entity.Sprite]
+image = "back/kiln_hang"
+dots = 105.5466
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "motes-31"
+name = "motes-31"
+at = [206.1486, 8.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [1.0, 0.55, 0.2]
+glow = 1.7
+
+[[entity]]
+id = "near-12"
+name = "near-12"
+at = [214.2548, 14.2, -2.7]
+
+[entity.Sprite]
+image = "flora/kiln_near1"
+dots = 88.0
+blur = 7.0
+lit = 0.0
+haze = 0.0
+sway = 0.06
+mirror = true
+color = [0.55, 0.6, 0.7]
+
+[[entity]]
+id = "motes-32"
+name = "motes-32"
+at = [212.2548, 8.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [1.0, 0.55, 0.2]
+glow = 1.7
+
+[[entity]]
+id = "hang-18"
+name = "hang-18"
+at = [220.2799, 17.6, 4.7531]
+
+[entity.Sprite]
+image = "back/kiln_hang"
+dots = 110.8382
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "motes-33"
+name = "motes-33"
+at = [220.2799, 8.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [1.0, 0.55, 0.2]
+glow = 1.7
+
+[[entity]]
+id = "motes-34"
+name = "motes-34"
+at = [229.5676, 8.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [1.0, 0.55, 0.2]
+glow = 1.7
+
+[[entity]]
+id = "hang-19"
+name = "hang-19"
+at = [234.5145, 17.6, 4.2356]
+
+[entity.Sprite]
+image = "back/kiln_hang"
+dots = 96.972
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "near-13"
+name = "near-13"
+at = [236.5145, 14.2, -2.7]
+
+[entity.Sprite]
+image = "flora/kiln_near1"
+dots = 88.0
+blur = 7.0
+lit = 0.0
+haze = 0.0
+sway = 0.06
+mirror = false
+color = [0.55, 0.6, 0.7]
+
+[[entity]]
+id = "motes-35"
+name = "motes-35"
+at = [234.5145, 8.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [1.0, 0.55, 0.2]
+glow = 1.7
+
+[[entity]]
+id = "motes-36"
+name = "motes-36"
+at = [240.8163, 8.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [1.0, 0.55, 0.2]
+glow = 1.7
+
+[[entity]]
+id = "hang-20"
+name = "hang-20"
+at = [249.4357, 17.6, 6.2553]
+
+[entity.Sprite]
+image = "back/kiln_hang"
+dots = 107.7933
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "motes-37"
+name = "motes-37"
+at = [249.4357, 8.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [1.0, 0.55, 0.2]
+glow = 1.7
+
+[[entity]]
+id = "near-14"
+name = "near-14"
+at = [259.7405, 14.2, -2.7]
+
+[entity.Sprite]
+image = "flora/kiln_near1"
+dots = 88.0
+blur = 7.0
+lit = 0.0
+haze = 0.0
+sway = 0.06
+mirror = true
+color = [0.55, 0.6, 0.7]
+
+[[entity]]
+id = "motes-38"
+name = "motes-38"
+at = [257.7405, 8.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [1.0, 0.55, 0.2]
+glow = 1.7
+
+[[entity]]
+id = "hang-21"
+name = "hang-21"
+at = [264.942, 17.6, 6.2354]
+
+[entity.Sprite]
+image = "back/kiln_hang"
+dots = 101.4225
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "motes-39"
+name = "motes-39"
+at = [264.942, 8.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [1.0, 0.55, 0.2]
+glow = 1.7
+
+[[entity]]
+id = "motes-40"
+name = "motes-40"
+at = [274.1715, 8.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [1.0, 0.55, 0.2]
+glow = 1.7
+
+[[entity]]
+id = "hang-22"
+name = "hang-22"
+at = [281.7915, 17.6, 3.5013]
+
+[entity.Sprite]
+image = "back/kiln_hang"
+dots = 89.0826
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "near-15"
+name = "near-15"
+at = [283.7915, 14.2, -2.7]
+
+[entity.Sprite]
+image = "flora/kiln_near1"
+dots = 88.0
+blur = 7.0
+lit = 0.0
+haze = 0.0
+sway = 0.06
+mirror = false
+color = [0.55, 0.6, 0.7]
+
+[[entity]]
+id = "motes-41"
+name = "motes-41"
+at = [281.7915, 8.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [1.0, 0.55, 0.2]
+glow = 1.7
+
+[[entity]]
+id = "chain-10"
+name = "chain-10"
+at = [196.6, 15.6, 0.4]
+
+[entity.Sprite]
+wide = 0.05
+tall = 4.4
+pivot_y = 1.0
+color = [0.08, 0.05, 0.06]
+lit = 0.3
+order = -3
+
+[[entity]]
+id = "lantern-10"
+name = "lantern-10"
+at = [196.6, 11.4, 0.35]
+
+[entity.Sprite]
+image = "props/lantern"
+dots = 150.0
+pivot_y = 1.0
+shine = 1.5
+sway = 0.0
+order = -2
+
+[[entity]]
+id = "lanternlight-10"
+name = "lanternlight-10"
+at = [196.6, 10.2, -0.7]
+
+[entity.Light]
+color = [1.0, 0.66, 0.3]
+power = 16.0
+reach = 7.0
+
+[[entity]]
+id = "halo-13"
+name = "halo-13"
+at = [196.6, 10.2, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 4.2
+tall = 4.2
+color = [1.0, 0.55, 0.2]
+alpha = 0.22
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "chain-11"
+name = "chain-11"
+at = [229.6, 16.2, 0.4]
+
+[entity.Sprite]
+wide = 0.05
+tall = 4.4
+pivot_y = 1.0
+color = [0.08, 0.05, 0.06]
+lit = 0.3
+order = -3
+
+[[entity]]
+id = "lantern-11"
+name = "lantern-11"
+at = [229.6, 12.0, 0.35]
+
+[entity.Sprite]
+image = "props/lantern"
+dots = 150.0
+pivot_y = 1.0
+shine = 1.5
+sway = 0.0
+order = -2
+
+[[entity]]
+id = "lanternlight-11"
+name = "lanternlight-11"
+at = [229.6, 10.8, -0.7]
+
+[entity.Light]
+color = [1.0, 0.66, 0.3]
+power = 16.0
+reach = 7.0
+
+[[entity]]
+id = "halo-14"
+name = "halo-14"
+at = [229.6, 10.8, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 4.2
+tall = 4.2
+color = [1.0, 0.55, 0.2]
+alpha = 0.22
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "chain-12"
+name = "chain-12"
+at = [249.6, 16.8, 0.4]
+
+[entity.Sprite]
+wide = 0.05
+tall = 4.4
+pivot_y = 1.0
+color = [0.08, 0.05, 0.06]
+lit = 0.3
+order = -3
+
+[[entity]]
+id = "lantern-12"
+name = "lantern-12"
+at = [249.6, 12.6, 0.35]
+
+[entity.Sprite]
+image = "props/lantern"
+dots = 150.0
+pivot_y = 1.0
+shine = 1.5
+sway = 0.0
+order = -2
+
+[[entity]]
+id = "lanternlight-12"
+name = "lanternlight-12"
+at = [249.6, 11.4, -0.7]
+
+[entity.Light]
+color = [1.0, 0.66, 0.3]
+power = 16.0
+reach = 7.0
+
+[[entity]]
+id = "halo-15"
+name = "halo-15"
+at = [249.6, 11.4, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 4.2
+tall = 4.2
+color = [1.0, 0.55, 0.2]
+alpha = 0.22
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "chain-13"
+name = "chain-13"
+at = [275.4, 16.6, 0.4]
+
+[entity.Sprite]
+wide = 0.05
+tall = 4.4
+pivot_y = 1.0
+color = [0.08, 0.05, 0.06]
+lit = 0.3
+order = -3
+
+[[entity]]
+id = "lantern-13"
+name = "lantern-13"
+at = [275.4, 12.4, 0.35]
+
+[entity.Sprite]
+image = "props/lantern"
+dots = 150.0
+pivot_y = 1.0
+shine = 1.5
+sway = 0.0
+order = -2
+
+[[entity]]
+id = "lanternlight-13"
+name = "lanternlight-13"
+at = [275.4, 11.2, -0.7]
+
+[entity.Light]
+color = [1.0, 0.66, 0.3]
+power = 16.0
+reach = 7.0
+
+[[entity]]
+id = "halo-16"
+name = "halo-16"
+at = [275.4, 11.2, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 4.2
+tall = 4.2
+color = [1.0, 0.55, 0.2]
+alpha = 0.22
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "hall-far"
+name = "hall-far"
+at = [202.2222, 12.0, 60.0]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_far"
+wide = 114.0053
+lit = 0.0
+haze = 0.0
+mirror = false
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-far-2"
+name = "hall-far-2"
+at = [316.0, 12.0, 60.0]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_far"
+wide = 114.0053
+lit = 0.0
+haze = 0.0
+mirror = true
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-far-3"
+name = "hall-far-3"
+at = [429.7778, 12.0, 60.0]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_far"
+wide = 114.0053
+lit = 0.0
+haze = 0.0
+mirror = false
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk"
+name = "hall-trunk"
+at = [236.7378, -0.4, 35.7324]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 36.6795
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-2"
+name = "hall-trunk-2"
+at = [247.2997, -0.4, 34.7663]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 31.1669
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-3"
+name = "hall-trunk-3"
+at = [265.8469, -0.4, 33.2053]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 37.2094
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-4"
+name = "hall-trunk-4"
+at = [280.833, -0.4, 35.1224]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 38.7729
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-5"
+name = "hall-trunk-5"
+at = [298.4732, -0.4, 35.2227]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 40.3492
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-6"
+name = "hall-trunk-6"
+at = [311.4398, -0.4, 34.7536]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 41.3342
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-7"
+name = "hall-trunk-7"
+at = [329.0194, -0.4, 35.5569]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 34.5252
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-8"
+name = "hall-trunk-8"
+at = [347.505, -0.4, 35.6526]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 39.9068
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-9"
+name = "hall-trunk-9"
+at = [361.491, -0.4, 32.1777]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 31.9775
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-10"
+name = "hall-trunk-10"
+at = [378.4909, -0.4, 34.678]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 34.8631
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-11"
+name = "hall-trunk-11"
+at = [393.5687, -0.4, 32.3578]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 34.9625
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-fog"
+name = "hall-fog"
+at = [263.5591, 7.3147, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 40.5307
+color = [0.18, 0.1, 0.3]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-fog-2"
+name = "hall-fog-2"
+at = [288.9475, 7.6369, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 36.9411
+color = [0.18, 0.1, 0.3]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-fog-3"
+name = "hall-fog-3"
+at = [313.3944, 6.97, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 43.65
+color = [0.18, 0.1, 0.3]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-fog-4"
+name = "hall-fog-4"
+at = [335.5497, 7.8538, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 43.9564
+color = [0.18, 0.1, 0.3]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-fog-5"
+name = "hall-fog-5"
+at = [354.9369, 7.0496, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 33.7291
+color = [0.18, 0.1, 0.3]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-fog-6"
+name = "hall-fog-6"
+at = [372.9882, 7.5201, 30.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 33.5572
+color = [0.18, 0.1, 0.3]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-12"
+name = "hall-trunk-12"
+at = [252.1944, 0.7, 22.2068]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 46.8194
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-13"
+name = "hall-trunk-13"
+at = [264.9438, 0.7, 23.817]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 47.5818
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-14"
+name = "hall-trunk-14"
+at = [277.942, 0.7, 21.6581]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 41.3336
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-15"
+name = "hall-trunk-15"
+at = [290.9255, 0.7, 21.4329]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 50.0438
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-16"
+name = "hall-trunk-16"
+at = [306.0343, 0.7, 21.2069]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 39.3455
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-17"
+name = "hall-trunk-17"
+at = [317.5459, 0.7, 22.2014]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 53.9979
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-18"
+name = "hall-trunk-18"
+at = [338.4489, 0.7, 24.2361]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 40.1918
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-19"
+name = "hall-trunk-19"
+at = [355.9332, 0.7, 22.9669]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 48.3747
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-20"
+name = "hall-trunk-20"
+at = [367.9462, 0.7, 23.2465]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 50.5641
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-21"
+name = "hall-trunk-21"
+at = [384.9154, 0.7, 21.2123]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 38.3663
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-fog-7"
+name = "hall-fog-7"
+at = [260.8873, 6.4187, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 29.3501
+color = [0.18, 0.1, 0.3]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-fog-8"
+name = "hall-fog-8"
+at = [283.5374, 7.3972, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 36.2764
+color = [0.18, 0.1, 0.3]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-fog-9"
+name = "hall-fog-9"
+at = [308.7545, 6.2462, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 40.0708
+color = [0.18, 0.1, 0.3]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-fog-10"
+name = "hall-fog-10"
+at = [326.0103, 7.3852, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 36.5125
+color = [0.18, 0.1, 0.3]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-fog-11"
+name = "hall-fog-11"
+at = [346.5334, 8.1681, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 40.4024
+color = [0.18, 0.1, 0.3]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-fog-12"
+name = "hall-fog-12"
+at = [362.6485, 8.329, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 29.3142
+color = [0.18, 0.1, 0.3]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-fog-13"
+name = "hall-fog-13"
+at = [379.4794, 7.5892, 19.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 27.7388
+color = [0.18, 0.1, 0.3]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-22"
+name = "hall-trunk-22"
+at = [258.9827, 1.5, 13.5597]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 53.433
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-23"
+name = "hall-trunk-23"
+at = [278.7068, 1.5, 13.0367]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 62.447
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-24"
+name = "hall-trunk-24"
+at = [298.0618, 1.5, 16.0194]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 60.7021
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-25"
+name = "hall-trunk-25"
+at = [326.0771, 1.5, 13.4116]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 58.7539
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-26"
+name = "hall-trunk-26"
+at = [345.4634, 1.5, 13.503]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 66.8442
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-27"
+name = "hall-trunk-27"
+at = [364.4286, 1.5, 15.4295]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 55.5434
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-fog-14"
+name = "hall-fog-14"
+at = [274.028, 8.1209, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 33.8731
+color = [0.18, 0.1, 0.3]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-fog-15"
+name = "hall-fog-15"
+at = [290.2171, 7.9674, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 30.2865
+color = [0.18, 0.1, 0.3]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-fog-16"
+name = "hall-fog-16"
+at = [311.048, 7.4575, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 36.1737
+color = [0.18, 0.1, 0.3]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-fog-17"
+name = "hall-fog-17"
+at = [335.2992, 8.139, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 29.3447
+color = [0.18, 0.1, 0.3]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-fog-18"
+name = "hall-fog-18"
+at = [357.4178, 7.7769, 11.6]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 26.6815
+color = [0.18, 0.1, 0.3]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-arch"
+name = "hall-arch"
+at = [282.1032, 5.0, 9.7951]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_arch"
+dots = 84.7329
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-arch-2"
+name = "hall-arch-2"
+at = [321.3285, 5.0, 8.2025]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_arch"
+dots = 93.4482
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-crag"
+name = "hall-crag"
+at = [277.4408, 3.6, 5.6118]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_crag"
+dots = 78.9874
+pivot_y = 0.0
+mirror = false
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-crag-2"
+name = "hall-crag-2"
+at = [300.7116, 3.6, 6.1078]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_crag"
+dots = 85.2183
+pivot_y = 0.0
+mirror = false
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-crag-3"
+name = "hall-crag-3"
+at = [327.9329, 3.6, 6.9791]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_crag"
+dots = 92.9467
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-crag-4"
+name = "hall-crag-4"
+at = [350.6292, 3.6, 6.3787]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_crag"
+dots = 93.5186
+pivot_y = 0.0
+mirror = false
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-ray"
+name = "hall-ray"
+at = [277.6453, 21.0, 5.563]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 5.8513
+tall = 16.8581
+pivot_y = 1.0
+color = [0.72, 0.55, 1.0]
+alpha = 0.1601
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-ray-2"
+name = "hall-ray-2"
+at = [281.7146, 21.0, 10.6511]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 5.4464
+tall = 16.0594
+pivot_y = 1.0
+color = [0.72, 0.55, 1.0]
+alpha = 0.3687
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-ray-3"
+name = "hall-ray-3"
+at = [294.9069, 21.0, 10.1109]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 6.3257
+tall = 17.3019
+pivot_y = 1.0
+color = [0.72, 0.55, 1.0]
+alpha = 0.4073
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-ray-4"
+name = "hall-ray-4"
+at = [296.386, 21.0, 11.7102]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 4.2504
+tall = 14.5719
+pivot_y = 1.0
+color = [0.72, 0.55, 1.0]
+alpha = 0.2418
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-ray-5"
+name = "hall-ray-5"
+at = [305.3128, 21.0, 11.5395]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 5.9484
+tall = 17.1928
+pivot_y = 1.0
+color = [0.72, 0.55, 1.0]
+alpha = 0.4043
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-ray-6"
+name = "hall-ray-6"
+at = [317.2558, 21.0, 8.528]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 7.8176
+tall = 15.2876
+pivot_y = 1.0
+color = [0.72, 0.55, 1.0]
+alpha = 0.3701
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-ray-7"
+name = "hall-ray-7"
+at = [321.7755, 21.0, 5.6178]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 6.123
+tall = 16.7327
+pivot_y = 1.0
+color = [0.72, 0.55, 1.0]
+alpha = 0.378
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-ray-8"
+name = "hall-ray-8"
+at = [331.0635, 21.0, 12.3991]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 7.1533
+tall = 16.1571
+pivot_y = 1.0
+color = [0.72, 0.55, 1.0]
+alpha = 0.3045
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-ray-9"
+name = "hall-ray-9"
+at = [339.338, 21.0, 8.7603]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 5.4928
+tall = 15.0289
+pivot_y = 1.0
+color = [0.72, 0.55, 1.0]
+alpha = 0.2366
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-ray-10"
+name = "hall-ray-10"
+at = [352.5125, 21.0, 11.8894]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 7.4079
+tall = 16.6056
+pivot_y = 1.0
+color = [0.72, 0.55, 1.0]
+alpha = 0.3906
+add = 1.0
+lit = 0.0
+haze = 0.15
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "land-hall"
+name = "land-hall"
+at = [327.25, 15.0, 0.0]
+
+[entity.Lens]
+
+[entity.Land]
+name = "hall"
+wide = 89.5
+tall = 50.0
+
+[[entity]]
+id = "frame-6"
+name = "frame-6"
+at = [290.25, 11.7, 0.0]
+
+[entity.Lens]
+
+[entity.Frame]
+wide = 17.5
+tall = 16.6
+away = 0.0
+
+[[entity]]
+id = "frame-7"
+name = "frame-7"
+at = [312.5, 13.3, 0.0]
+
+[entity.Lens]
+
+[entity.Frame]
+wide = 27.0
+tall = 15.4
+away = 15.0
+
+[[entity]]
+id = "frame-8"
+name = "frame-8"
+at = [344.0, 11.7, 0.0]
+
+[entity.Lens]
+
+[entity.Frame]
+wide = 36.0
+tall = 16.6
+away = 0.0
+
+[[entity]]
+id = "hallfloor"
+name = "hallfloor"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [284.8, 7.35, 290.0, 7.4, 298.0, 7.4, 312.0, 7.4, 327.0, 7.4, 334.0, 7.45, 342.0, 8.0, 350.0, 8.6, 358.0, 9.0, 372.0, 9.4, 372.0, -4.65, 284.8, -4.65]
+fill = "ground/root_in"
+top = "ground/root_top"
+side = "ground/root_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+
+[entity.Body]
+
+[[entity]]
+id = "rest-hall"
+name = "rest-hall"
+at = [291.0, 7.37, 0.25]
+
+[entity.Sprite]
+image = "props/perch"
+dots = 170.0
+pivot_y = 0.0
+order = -1
+
+[entity.Perch]
+land = "hall"
+
+[[entity]]
+id = "wick-7"
+name = "wick-7"
+at = [290.065, 9.12, 0.2]
+size = [0.42, 0.42, 1.0]
+
+[entity.Sprite]
+sheet = "hero/flame"
+clip = "burn"
+lit = 0.0
+haze = 0.0
+add = 0.5
+order = 0
+
+[entity.Animator]
+
+[[entity]]
+id = "wick-8"
+name = "wick-8"
+at = [291.935, 9.12, 0.2]
+size = [0.42, 0.42, 1.0]
+
+[entity.Sprite]
+sheet = "hero/flame"
+clip = "burn"
+lit = 0.0
+haze = 0.0
+add = 0.5
+order = 0
+
+[entity.Animator]
+
+[[entity]]
+id = "perchlight-4"
+name = "perchlight-4"
+at = [291.0, 9.3, -0.8]
+
+[entity.Light]
+color = [1.0, 0.68, 0.34]
+power = 22.0
+reach = 8.0
+
+[[entity]]
+id = "halo-17"
+name = "halo-17"
+at = [291.0, 8.9, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 6.0
+tall = 5.0
+color = [1.0, 0.55, 0.2]
+alpha = 0.25
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "gate-in"
+name = "gate-in"
+at = [299.4, 7.35, 0.05]
+
+[entity.Sprite]
+image = "props/gate"
+tall = 4.6
+pivot_y = 0.0
+shine = 1.6
+order = -1
+
+[entity.Body]
+
+[entity.Gate]
+opens = "arena"
+tall = 4.6
+
+[[entity]]
+id = "gate-out"
+name = "gate-out"
+at = [325.6, 7.35, 0.05]
+
+[entity.Sprite]
+image = "props/gate"
+tall = 4.6
+pivot_y = 0.0
+shine = 1.6
+order = -1
+
+[entity.Body]
+
+[entity.Gate]
+opens = "won"
+tall = 4.6
+
+[[entity]]
+id = "hallroof"
+name = "hallroof"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [281.0, 26.6, 372.0, 26.6, 372.0, 18.2, 352.0, 17.6, 338.0, 18.4, 327.4, 17.0, 326.4, 12.4, 324.6, 12.4, 323.4, 17.6, 312.0, 18.6, 301.6, 17.4, 300.4, 12.4, 299.2, 12.6, 298.4, 17.0, 290.0, 17.6, 281.0, 18.4]
+fill = "ground/root_in"
+top = "ground/root_top"
+side = "ground/root_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+
+[entity.Body]
+
+[[entity]]
+id = "snuffer"
+name = "snuffer"
+at = [318.0, 7.4, 0.0]
+
+[entity.Puppet]
+puppet = "boss/snuffer"
+lit = 0.95
+shine = 1.5
+order = 1
+
+[entity.Animator]
+moves = "boss/snuffer"
+
+[entity.Tyrant]
+left = -17.4
+right = 6.4
+gates = "gate-in"
+
+[[entity]]
+id = "gloom"
+name = "gloom"
+at = [318.0, 12.0, -1.2]
+
+[entity.Light]
+color = [0.72, 0.4, 1.0]
+power = 0.1
+reach = 11.0
+
+[[entity]]
+id = "pillar"
+name = "pillar"
+at = [303.4, 6.4, 2.2]
+
+[entity.Sprite]
+image = "back/drown_trunk2"
+dots = 104.0
+pivot_y = 0.0
+color = [0.62, 0.56, 0.8]
+order = -10
+
+[[entity]]
+id = "pillar-2"
+name = "pillar-2"
+at = [308.4, 6.4, 2.2]
+
+[entity.Sprite]
+image = "back/drown_trunk2"
+dots = 104.0
+pivot_y = 0.0
+color = [0.62, 0.56, 0.8]
+order = -10
+
+[[entity]]
+id = "pillar-3"
+name = "pillar-3"
+at = [316.6, 6.4, 2.2]
+
+[entity.Sprite]
+image = "back/drown_trunk2"
+dots = 104.0
+pivot_y = 0.0
+color = [0.62, 0.56, 0.8]
+order = -10
+
+[[entity]]
+id = "pillar-4"
+name = "pillar-4"
+at = [321.6, 6.4, 2.2]
+
+[entity.Sprite]
+image = "back/drown_trunk2"
+dots = 104.0
+pivot_y = 0.0
+color = [0.62, 0.56, 0.8]
+order = -10
+
+[[entity]]
+id = "chain-14"
+name = "chain-14"
+at = [287.0, 17.4, 0.6]
+
+[entity.Sprite]
+wide = 0.05
+tall = 3.2
+pivot_y = 1.0
+color = [0.06, 0.05, 0.1]
+lit = 0.3
+order = -3
+
+[[entity]]
+id = "lantern-14"
+name = "lantern-14"
+at = [287.0, 14.4, 0.35]
+
+[entity.Sprite]
+image = "props/lantern"
+dots = 150.0
+pivot_y = 1.0
+shine = 1.5
+sway = 0.0
+order = -2
+
+[[entity]]
+id = "lanternlight-14"
+name = "lanternlight-14"
+at = [287.0, 13.2, -0.7]
+
+[entity.Light]
+color = [1.0, 0.66, 0.3]
+power = 11.0
+reach = 7.0
+
+[[entity]]
+id = "halo-18"
+name = "halo-18"
+at = [287.0, 13.2, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 4.2
+tall = 4.2
+color = [1.0, 0.55, 0.2]
+alpha = 0.22
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "chain-15"
+name = "chain-15"
+at = [295.0, 17.4, 0.6]
+
+[entity.Sprite]
+wide = 0.05
+tall = 3.2
+pivot_y = 1.0
+color = [0.06, 0.05, 0.1]
+lit = 0.3
+order = -3
+
+[[entity]]
+id = "lantern-15"
+name = "lantern-15"
+at = [295.0, 14.4, 0.35]
+
+[entity.Sprite]
+image = "props/lantern"
+dots = 150.0
+pivot_y = 1.0
+shine = 1.5
+sway = 0.0
+order = -2
+
+[[entity]]
+id = "lanternlight-15"
+name = "lanternlight-15"
+at = [295.0, 13.2, -0.7]
+
+[entity.Light]
+color = [1.0, 0.66, 0.3]
+power = 11.0
+reach = 7.0
+
+[[entity]]
+id = "halo-19"
+name = "halo-19"
+at = [295.0, 13.2, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 4.2
+tall = 4.2
+color = [1.0, 0.55, 0.2]
+alpha = 0.22
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "chain-16"
+name = "chain-16"
+at = [305.8, 17.4, 0.6]
+
+[entity.Sprite]
+wide = 0.05
+tall = 3.2
+pivot_y = 1.0
+color = [0.06, 0.05, 0.1]
+lit = 0.3
+order = -3
+
+[[entity]]
+id = "lantern-16"
+name = "lantern-16"
+at = [305.8, 14.4, 0.35]
+
+[entity.Sprite]
+image = "props/lantern"
+dots = 150.0
+pivot_y = 1.0
+shine = 1.5
+sway = 0.0
+order = -2
+
+[[entity]]
+id = "lanternlight-16"
+name = "lanternlight-16"
+at = [305.8, 13.2, -0.7]
+
+[entity.Light]
+color = [1.0, 0.66, 0.3]
+power = 11.0
+reach = 7.0
+
+[[entity]]
+id = "halo-20"
+name = "halo-20"
+at = [305.8, 13.2, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 4.2
+tall = 4.2
+color = [1.0, 0.55, 0.2]
+alpha = 0.22
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "chain-17"
+name = "chain-17"
+at = [312.5, 17.4, 0.6]
+
+[entity.Sprite]
+wide = 0.05
+tall = 3.2
+pivot_y = 1.0
+color = [0.06, 0.05, 0.1]
+lit = 0.3
+order = -3
+
+[[entity]]
+id = "lantern-17"
+name = "lantern-17"
+at = [312.5, 14.4, 0.35]
+
+[entity.Sprite]
+image = "props/lantern"
+dots = 150.0
+pivot_y = 1.0
+shine = 1.5
+sway = 0.0
+order = -2
+
+[[entity]]
+id = "lanternlight-17"
+name = "lanternlight-17"
+at = [312.5, 13.2, -0.7]
+
+[entity.Light]
+color = [1.0, 0.66, 0.3]
+power = 11.0
+reach = 7.0
+
+[[entity]]
+id = "halo-21"
+name = "halo-21"
+at = [312.5, 13.2, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 4.2
+tall = 4.2
+color = [1.0, 0.55, 0.2]
+alpha = 0.22
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "chain-18"
+name = "chain-18"
+at = [319.2, 17.4, 0.6]
+
+[entity.Sprite]
+wide = 0.05
+tall = 3.2
+pivot_y = 1.0
+color = [0.06, 0.05, 0.1]
+lit = 0.3
+order = -3
+
+[[entity]]
+id = "lantern-18"
+name = "lantern-18"
+at = [319.2, 14.4, 0.35]
+
+[entity.Sprite]
+image = "props/lantern"
+dots = 150.0
+pivot_y = 1.0
+shine = 1.5
+sway = 0.0
+order = -2
+
+[[entity]]
+id = "lanternlight-18"
+name = "lanternlight-18"
+at = [319.2, 13.2, -0.7]
+
+[entity.Light]
+color = [1.0, 0.66, 0.3]
+power = 11.0
+reach = 7.0
+
+[[entity]]
+id = "halo-22"
+name = "halo-22"
+at = [319.2, 13.2, 0.5]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 4.2
+tall = 4.2
+color = [1.0, 0.55, 0.2]
+alpha = 0.22
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[[entity]]
+id = "great"
+name = "great"
+at = [346.0, 13.4, 1.6]
+
+[entity.Sprite]
+image = "props/lantern"
+dots = 42.0
+shine = 2.4
+order = -6
+
+[[entity]]
+id = "greatlight"
+name = "greatlight"
+at = [346.0, 12.4, -1.4]
+
+[entity.Light]
+color = [1.0, 0.74, 0.4]
+power = 120.0
+reach = 20.0
+
+[[entity]]
+id = "greathalo"
+name = "greathalo"
+at = [346.0, 12.4, 1.8]
+
+[entity.Sprite]
+image = "fx/glow"
+wide = 20.0
+tall = 20.0
+color = [1.0, 0.62, 0.28]
+alpha = 0.6
+add = 1.0
+lit = 0.0
+haze = 0.0
+order = -7
+
+[[entity]]
+id = "bloom1-11"
+name = "bloom1-11"
+at = [331.0, 7.4, 0.3]
+
+[entity.Sprite]
+image = "flora/root_bloom1"
+dots = 110.0
+pivot_y = 0.03
+sway = 0.05
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-28"
+name = "glow-28"
+at = [331.0, 8.6, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 9.0
+reach = 5.0
+
+[[entity]]
+id = "shroom1-11"
+name = "shroom1-11"
+at = [335.4, 7.55, 0.3]
+
+[entity.Sprite]
+image = "flora/root_shroom1"
+dots = 91.6667
+pivot_y = 0.03
+sway = 0.0
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-29"
+name = "glow-29"
+at = [335.4, 8.99, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 10.8
+reach = 5.0
+
+[[entity]]
+id = "bloom2-5"
+name = "bloom2-5"
+at = [339.0, 7.8, 0.3]
+
+[entity.Sprite]
+image = "flora/root_bloom2"
+dots = 100.0
+pivot_y = 0.03
+sway = 0.05
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-30"
+name = "glow-30"
+at = [339.0, 9.12, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 9.9
+reach = 5.0
+
+[[entity]]
+id = "bloom1-12"
+name = "bloom1-12"
+at = [343.0, 8.1, 0.3]
+
+[entity.Sprite]
+image = "flora/root_bloom1"
+dots = 91.6667
+pivot_y = 0.03
+sway = 0.05
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-31"
+name = "glow-31"
+at = [343.0, 9.54, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 10.8
+reach = 5.0
+
+[[entity]]
+id = "shroom1-12"
+name = "shroom1-12"
+at = [349.4, 8.55, 0.3]
+
+[entity.Sprite]
+image = "flora/root_shroom1"
+dots = 84.6154
+pivot_y = 0.03
+sway = 0.0
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-32"
+name = "glow-32"
+at = [349.4, 10.11, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 11.7
+reach = 5.0
+
+[[entity]]
+id = "bloom1-13"
+name = "bloom1-13"
+at = [353.0, 8.75, 0.3]
+
+[entity.Sprite]
+image = "flora/root_bloom1"
+dots = 91.6667
+pivot_y = 0.03
+sway = 0.05
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-33"
+name = "glow-33"
+at = [353.0, 10.19, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 10.8
+reach = 5.0
+
+[[entity]]
+id = "shroom2-4"
+name = "shroom2-4"
+at = [287.4, 7.4, 0.3]
+
+[entity.Sprite]
+image = "flora/root_shroom2"
+dots = 91.6667
+pivot_y = 0.03
+sway = 0.0
+shine = 2.2
+order = -1
+mirror = false
+
+[[entity]]
+id = "glow-34"
+name = "glow-34"
+at = [287.4, 8.84, -0.5]
+
+[entity.Light]
+color = [0.45, 0.85, 1.0]
+power = 10.8
+reach = 5.0
+
+[[entity]]
+id = "motes-42"
+name = "motes-42"
+at = [286.0, 11.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.8, 0.6, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "motes-43"
+name = "motes-43"
+at = [293.4, 11.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.8, 0.6, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "motes-44"
+name = "motes-44"
+at = [300.8, 11.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.8, 0.6, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "motes-45"
+name = "motes-45"
+at = [308.2, 11.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.8, 0.6, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "motes-46"
+name = "motes-46"
+at = [315.6, 11.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.8, 0.6, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "motes-47"
+name = "motes-47"
+at = [323.0, 11.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.8, 0.6, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "motes-48"
+name = "motes-48"
+at = [330.4, 11.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.8, 0.6, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "motes-49"
+name = "motes-49"
+at = [337.8, 11.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.8, 0.6, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "motes-50"
+name = "motes-50"
+at = [345.2, 11.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.8, 0.6, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "motes-51"
+name = "motes-51"
+at = [352.6, 11.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.8, 0.6, 1.0]
+glow = 1.7

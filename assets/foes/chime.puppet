@@ -1,0 +1,104 @@
+format = 1
+dots = 170
+
+[[bone]]
+name = "root"
+at = [0, 0]
+
+[[bone]]
+name = "bell"
+parent = "root"
+at = [0, 0]
+
+[[bone]]
+name = "tail0"
+parent = "bell"
+at = [-40, -58]
+
+[[part]]
+name = "tail0"
+bone = "tail0"
+image = "foes/chime_tail"
+at = [0, 0]
+pivot = [0.5, 0.97]
+
+[[bone]]
+name = "tail1"
+parent = "bell"
+at = [-12, -58]
+
+[[part]]
+name = "tail1"
+bone = "tail1"
+image = "foes/chime_tail"
+at = [0, 0]
+pivot = [0.5, 0.97]
+
+[[bone]]
+name = "tail2"
+parent = "bell"
+at = [16, -58]
+
+[[part]]
+name = "tail2"
+bone = "tail2"
+image = "foes/chime_tail"
+at = [0, 0]
+pivot = [0.5, 0.97]
+
+[[bone]]
+name = "tail3"
+parent = "bell"
+at = [44, -58]
+
+[[part]]
+name = "tail3"
+bone = "tail3"
+image = "foes/chime_tail"
+at = [0, 0]
+pivot = [0.5, 0.97]
+
+[[part]]
+name = "bell"
+bone = "bell"
+image = "foes/chime_bell"
+at = [0, 0]
+pivot = [0.5, 0.5]
+
+[[box]]
+name = "body"
+bone = "bell"
+at = [-66, -84, 132, 160]
+
+[[clip]]
+name = "float"
+time = 1.6
+loop = true
+ease = "flow"
+turn.bell = [0, -5, 0.8, 5]
+turn.tail0 = [0, -18, 0.8, 8]
+turn.tail1 = [0, 11, 0.8, -15]
+turn.tail2 = [0, -12, 0.8, 14]
+turn.tail3 = [0, 17, 0.8, -9]
+size.bell = [0, 1, 1, 0.8, 0.95, 1.06]
+
+[[clip]]
+name = "ring"
+time = 0.9
+loop = false
+ease = "smooth"
+turn.bell = [0, 0, 0.45, -26, 0.55, 22, 0.7, -14, 0.9, 0]
+turn.tail0 = [0, -35, 0.45, 25]
+turn.tail1 = [0, 28, 0.45, -32]
+turn.tail2 = [0, -29, 0.45, 31]
+turn.tail3 = [0, 34, 0.45, -26]
+size.bell = [0, 1, 1, 0.45, 0.86, 1.14, 0.55, 1.22, 0.86, 0.9, 1, 1]
+marks.ring = [0.55]
+
+[[clip]]
+name = "hurt"
+time = 0.24
+loop = false
+ease = "smooth"
+turn.bell = [0, 36, 0.24, 0]
+size.bell = [0, 1.2, 0.8, 0.24, 1, 1]

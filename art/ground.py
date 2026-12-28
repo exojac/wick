@@ -1,0 +1,150 @@
+"""What the ground is made of, in each kingdom: its inside, its brim, what grows on it."""
+import sys
+from paint import *
+
+KINDS = {
+    "root": dict(
+        rock=["#0b1420", "#14222f", "#22384a", "#38566a", "#587e8c"],
+        moss=["#0c2a2c", "#17494a", "#2a7566", "#58a878", "#a9dc94"],
+        soil="#0d1722",
+    ),
+    "drown": dict(
+        rock=["#0a1024", "#121e3d", "#20335c", "#365688", "#5f8ab4"],
+        moss=["#0b2142", "#144070", "#1f6c98", "#46a5bd", "#a2e2dc"],
+        soil="#0a1228",
+    ),
+    "kiln": dict(
+        rock=["#170c12", "#2c161a", "#4c2623", "#7a4030", "#b06a45"],
+        moss=["#2a1416", "#54261f", "#8a4428", "#cf7b36", "#ffcf7a"],
+        soil="#1a0d12",
+    ),
+}
+
+
+def inside(kind, seed):
+    """The inside of the ground: stones that fade into the dark. It repeats."""
+    k = KINDS[kind]
+    n = 768
+    pal = [hexc(c) for c in k["rock"]]
+    r = rng(seed)
+    pts = r.random((46, 2)) * n
+    all_ = np.concatenate([pts + np.array([dx, dy]) * n for dx in (-1, 0, 1) for dy in (-1, 0, 1)])
+    from scipy.spatial import cKDTree
+    wy = noise(n, n, 120, seed + 1, 3, wrap=True) * 26
+    wx = noise(n, n, 120, seed + 2, 3, wrap=True) * 26
+    yy, xx = np.mgrid[0:n, 0:n]
+    d, i = cKDTree(all_).query(np.stack([yy + wy, (xx + wx)], -1).reshape(-1, 2) * [1.0, 0.8], k=2)
+    gap = (d[:, 1] - d[:, 0]).reshape(n, n)
+    who = (i[:, 0] % 46).reshape(n, n)
+    z = smooth(0, 26, gap) * 14 + noise(n, n, 40, seed + 3, 4, wrap=True) * 5
+    gy = np.roll(z, -1, 0) - np.roll(z, 1, 0)
+    gx = np.roll(z, -1, 1) - np.roll(z, 1, 1)
+    lam = 0.5 + (gy * 0.8 + gx * 0.45) * 0.11
+    tone = (r.random(46)[who] - 0.5) * 0.16
+    v = 0.30 + (lam - 0.5) * 0.55 + tone + noise(n, n, 60, seed + 5, 4, wrap=True) * 0.09
+    v -= (1 - smooth(0, 9, gap)) * 0.22
+    rgb = ramp(np.clip(v, 0.02, 0.8), pal)
+    big = np.pad(rgb, ((12, 12), (12, 12), (0, 0)), mode="wrap")
+    rgb = kuwahara(big, 5)[12:-12, 12:-12]
+    s = Sheet(n, n)
+    s.rgb, s.a = rgb, np.ones((n, n))
+    s.z = z * 0.55
+    s.save(f"ground/{kind}_in")
+
+
+def brim(kind, seed, w=1536, h=224):
+    """The brim of what faces up: overhanging moss over stone, fading into the inside."""
+    k = KINDS[kind]
+    rock, moss = [hexc(c) for c in k["rock"]], [hexc(c) for c in k["moss"]]
+    s = Sheet(w * 3, h)
+    r = rng(seed)
+    top = 70
+    for turn in range(3):
+        rr = rng(seed + 11)
+        x = 0
+        while x < w:
+            wide = rr.uniform(70, 170)
+            hh = rr.uniform(46, 84)
+            cx, cy = turn * w + x + wide / 2, top + 28 + rr.uniform(-5, 9)
+            m = 9
+            pts = [(cx + math.cos(a) * wide * 0.62 * rr.uniform(0.82, 1.1), cy + 14 + math.sin(a) * hh * 0.62 * rr.uniform(0.82, 1.12)) for a in np.linspace(0, 2 * math.pi, m, endpoint=False)]
+            s.solid(curve(pts), rock, round_=26, seed=int(rr.integers(1e6)), brush=4, up=0.5, tone=-0.04 + rr.uniform(-0.06, 0.06))
+            x += wide * 0.72
+    fade = 1 - smooth(h * 0.56, h * 0.97, np.arange(h))[:, None]
+    n = noise(h, w * 3, 34, seed + 4, 3, wrap=True)
+    s.a = np.clip(s.a * np.clip(fade * 1.25 + n * 0.25 * (fade < 0.98), 0, 1), 0, 1)
+    # the moss: tufts hung over the edge
+    for turn in range(3):
+        rr = rng(seed + 12)
+        blobs = []
+        x = 0
+        while x < w:
+            wide = rr.uniform(46, 120)
+            drop = rr.uniform(16, 58) if rr.random() < 0.75 else rr.uniform(60, 92)
+            blobs.append((x + wide / 2, wide, drop, rr.uniform(-4, 6)))
+            x += wide * rr.uniform(0.42, 0.66)
+        rr.shuffle(blobs)
+        for (cx, wide, drop, lift) in blobs:
+            cx += turn * w
+            y = top + lift
+            pts = [(cx - wide * 0.62, y + 9), (cx - wide * 0.3, y - 11), (cx + wide * 0.1, y - 14), (cx + wide * 0.62, y + 6), (cx + wide * 0.44, y + drop * 0.45), (cx + wide * 0.16, y + drop), (cx - wide * 0.1, y + drop * 0.72), (cx - wide * 0.4, y + drop * 0.5)]
+            s.solid(curve(pts), moss, round_=17, seed=int(rr.integers(1e6)), brush=2, up=0.95, ragged=5, grain=8, rough=0.6, tone=-0.05 + rr.uniform(-0.05, 0.05))
+    # blades along the edge
+    rr = rng(seed + 13)
+    for q in range(int(w / 5.2)):
+        x = rr.uniform(0, w)
+        tall = rr.uniform(7, 26)
+        lean = rr.uniform(-9, 9)
+        t = rr.uniform(0.45, 0.98)
+        col = ramp(np.array([t]), moss)[0]
+        for turn in range(3):
+            o = stroke([(x + turn * w, top + 6), (x + turn * w + lean * 0.4, top - tall * 0.5), (x + turn * w + lean, top - tall)], 4.6)
+            x0, x1 = int(max(0, o[:, 0].min() - 2)), int(min(s.w, o[:, 0].max() + 3))
+            y0, y1 = int(max(0, o[:, 1].min() - 2)), int(o[:, 1].max() + 3)
+            if x1 <= x0:
+                continue
+            m = fill(y1 - y0, x1 - x0, o - [x0, y0])
+            sub = (slice(y0, y1), slice(x0, x1))
+            a = s.a[sub]
+            out = m + a * (1 - m)
+            kk = np.where(out > 1e-5, m / np.maximum(out, 1e-5), 0)[..., None]
+            s.rgb[sub] = s.rgb[sub] * (1 - kk) + col * kk
+            s.a[sub] = out
+            s.z[sub] = np.maximum(s.z[sub], m * 6)
+    s.light_rim(moss[-1], 0.55, (-0.2, -1), 1.6)
+    out = Sheet(w, h)
+    for f in ("rgb", "a", "z", "glow"):
+        setattr(out, f, getattr(s, f)[:, w:2 * w].copy())
+    out.save(f"ground/{kind}_top")
+
+
+def flank(kind, seed, w=1024, h=176):
+    """The brim of what faces sideways or down: bare stone."""
+    k = KINDS[kind]
+    rock = [hexc(c) for c in k["rock"]]
+    s = Sheet(w * 3, h)
+    for turn in range(3):
+        rr = rng(seed + 21)
+        x = 0
+        while x < w:
+            wide, hh = rr.uniform(60, 150), rr.uniform(46, 90)
+            cx, cy = turn * w + x + wide / 2, 74 + rr.uniform(-10, 8)
+            pts = [(cx + math.cos(a) * wide * 0.62 * rr.uniform(0.78, 1.12), cy + math.sin(a) * hh * 0.58 * rr.uniform(0.8, 1.14)) for a in np.linspace(0, 2 * math.pi, 8, endpoint=False)]
+            s.solid(curve(pts, steps=6), rock, light=(-0.45, -0.8), round_=24, seed=int(rr.integers(1e6)), brush=4, up=0.45, tone=-0.05 + rr.uniform(-0.07, 0.07))
+            x += wide * 0.62
+    fade = 1 - smooth(h * 0.5, h * 0.96, np.arange(h))[:, None]
+    n = noise(h, w * 3, 30, seed + 5, 3, wrap=True)
+    s.a = np.clip(s.a * np.clip(fade * 1.25 + n * 0.25 * (fade < 0.98), 0, 1), 0, 1)
+    out = Sheet(w, h)
+    for f in ("rgb", "a", "z", "glow"):
+        setattr(out, f, getattr(s, f)[:, w:2 * w].copy())
+    out.save(f"ground/{kind}_side")
+
+
+if __name__ == "__main__":
+    for n, kind in enumerate(KINDS):
+        if len(sys.argv) > 1 and kind not in sys.argv[1:]:
+            continue
+        inside(kind, 40 + n)
+        brim(kind, 60 + n)
+        flank(kind, 80 + n)

@@ -1,0 +1,115 @@
+format = 1
+dots = 185
+
+[[bone]]
+name = "root"
+at = [0, 0]
+
+[[bone]]
+name = "robe"
+parent = "root"
+at = [0, 0]
+
+[[bone]]
+name = "chest"
+parent = "robe"
+at = [0, 176]
+
+[[bone]]
+name = "head"
+parent = "chest"
+at = [6, 6]
+
+[[bone]]
+name = "arm"
+parent = "chest"
+at = [16, -26]
+
+[[bone]]
+name = "pole"
+parent = "arm"
+at = [0, -76]
+
+[[part]]
+name = "pole"
+bone = "pole"
+image = "foes/acolyte_pole"
+at = [0, 0]
+pivot = [0.42, 0.5]
+
+[[part]]
+name = "robe"
+bone = "robe"
+image = "foes/acolyte_robe"
+at = [0, 0]
+pivot = [0.5, 0.02]
+
+[[part]]
+name = "arm"
+bone = "arm"
+image = "foes/acolyte_arm"
+at = [0, 0]
+pivot = [0.48, 0.93]
+
+[[part]]
+name = "head"
+bone = "head"
+image = "foes/acolyte_head"
+at = [0, -34]
+pivot = [0.5, 0.02]
+
+[[box]]
+name = "body"
+bone = "robe"
+at = [-70, 0, 140, 330]
+
+[[box]]
+name = "blade"
+bone = "pole"
+at = [20, -40, 180, 80]
+clip = "lunge"
+from = 0.0
+to = 0.26
+
+[[clip]]
+name = "walk"
+time = 0.9
+loop = true
+ease = "flow"
+turn.robe = [0, -2, 0.45, 2]
+turn.head = [0, 4, 0.45, -2]
+turn.arm = [0, 18, 0.45, 26]
+turn.pole = [0, 44, 0.45, 40]
+move.robe = [0, 0, 0, 0.225, 0, 9, 0.45, 0, 0, 0.675, 0, 9]
+
+[[clip]]
+name = "ready"
+time = 0.55
+loop = false
+ease = "smooth"
+turn.robe = [0, 0, 0.55, 14]
+turn.head = [0, 0, 0.55, -10]
+turn.arm = [0, 22, 0.55, -62]
+turn.pole = [0, 44, 0.55, 60]
+move.root = [0, 0, 0, 0.55, -26, -4]
+
+[[clip]]
+name = "lunge"
+time = 0.42
+loop = false
+ease = "smooth"
+turn.robe = [0, -20, 0.3, -14, 0.42, 0]
+turn.head = [0, 12, 0.42, 0]
+turn.arm = [0, 88, 0.3, 80, 0.42, 22]
+turn.pole = [0, -76, 0.3, -70, 0.42, 40]
+move.root = [0, 34, -8, 0.42, 0, 0]
+
+[[clip]]
+name = "hurt"
+time = 0.26
+loop = false
+ease = "smooth"
+turn.robe = [0, 18, 0.26, 0]
+turn.head = [0, 26, 0.26, 0]
+turn.arm = [0, 60, 0.26, 22]
+turn.pole = [0, 60, 0.26, 44]

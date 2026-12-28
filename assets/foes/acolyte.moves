@@ -1,0 +1,49 @@
+format = 1
+start = "walk"
+
+[[act]]
+name = "walk"
+clip = "walk"
+
+[[act]]
+name = "ready"
+clip = "ready"
+loop = false
+
+[[act]]
+name = "lunge"
+clip = "lunge"
+loop = false
+
+[[act]]
+name = "hurt"
+clip = "hurt"
+loop = false
+
+[[turn]]
+to = "hurt"
+when = "hurt"
+fade = 0.0
+
+[[turn]]
+to = "ready"
+when = "ready"
+fade = 0.08
+
+[[turn]]
+from = "ready"
+to = "lunge"
+when = "done"
+fade = 0.0
+
+[[turn]]
+from = "lunge"
+to = "walk"
+when = "done"
+fade = 0.12
+
+[[turn]]
+from = "hurt"
+to = "walk"
+when = "done"
+fade = 0.08

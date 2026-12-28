@@ -1,0 +1,42 @@
+format = 1
+tempo = 88
+echo = 0.4
+gain = 0.9
+
+[[voice]]
+wave = "pad"
+volume = 0.2
+bright = 1100
+attack = 0.4
+release = 1.0
+notes = "c2+g2+eb3:8 | ab1+eb2+c3:8 | f2+c3+ab3:8 | g2+d3+b3:8"
+
+[[voice]]
+wave = "bass"
+volume = 0.3
+notes = "c2:1.5 c2:0.5 .:1 g2:1 c2:2 eb2:1 d2:1 | ab1:1.5 ab1:0.5 .:1 eb2:1 ab1:2 c2:1 bb1:1 | f1:1.5 f1:0.5 .:1 c2:1 f1:2 ab1:1 g1:1 | g1:1.5 g1:0.5 .:1 d2:1 g1:2 b1:1 d2:1"
+
+[[voice]]
+wave = "kick"
+volume = 0.34
+notes = "x .:1 x:0.5 x:0.5 .:1"
+
+[[voice]]
+wave = "marimba"
+volume = 0.2
+notes = "c4:0.5 g4:0.5 eb4:0.5 g4:0.5 c5:0.5 g4:0.5 eb4:0.5 g4:0.5 c4:0.5 g4:0.5 eb4:0.5 g4:0.5 c5:0.5 g4:0.5 eb4:0.5 g4:0.5 | ab3:0.5 eb4:0.5 c4:0.5 eb4:0.5 ab4:0.5 eb4:0.5 c4:0.5 eb4:0.5 ab3:0.5 eb4:0.5 c4:0.5 eb4:0.5 ab4:0.5 eb4:0.5 c4:0.5 eb4:0.5 | f3:0.5 c4:0.5 ab3:0.5 c4:0.5 f4:0.5 c4:0.5 ab3:0.5 c4:0.5 f3:0.5 c4:0.5 ab3:0.5 c4:0.5 f4:0.5 c4:0.5 ab3:0.5 c4:0.5 | g3:0.5 d4:0.5 b3:0.5 d4:0.5 g4:0.5 d4:0.5 b3:0.5 d4:0.5 g3:0.5 d4:0.5 b3:0.5 d4:0.5 g4:0.5 d4:0.5 b3:0.5 d4:0.5"
+
+[[voice]]
+wave = "flute"
+volume = 0.17
+bright = 1800
+attack = 0.1
+notes = ".:32 | g5:3 c6:3 eb6:1 d6:1 | c6:6 .:2 | ab5:3 c6:3 f6:2 | d6:4 b5:4"
+
+[[voice]]
+wave = "noise"
+volume = 0.05
+bright = 500
+sway = 5
+echo = 0
+notes = "x:32"

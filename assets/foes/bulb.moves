@@ -1,0 +1,38 @@
+format = 1
+start = "sway"
+
+[[act]]
+name = "sway"
+clip = "sway"
+
+[[act]]
+name = "spit"
+clip = "spit"
+loop = false
+
+[[act]]
+name = "hurt"
+clip = "hurt"
+loop = false
+
+[[turn]]
+to = "hurt"
+when = "hurt"
+fade = 0.0
+
+[[turn]]
+to = "spit"
+when = "spit"
+fade = 0.05
+
+[[turn]]
+from = "spit"
+to = "sway"
+when = "done"
+fade = 0.1
+
+[[turn]]
+from = "hurt"
+to = "sway"
+when = "done"
+fade = 0.08

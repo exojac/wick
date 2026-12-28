@@ -1,0 +1,88 @@
+format = 1
+dots = 170
+
+[[bone]]
+name = "root"
+at = [0, 0]
+
+[[bone]]
+name = "body"
+parent = "root"
+at = [0, 0]
+
+[[bone]]
+name = "wing_a"
+parent = "body"
+at = [-6, 12]
+
+[[bone]]
+name = "wing_b"
+parent = "body"
+at = [4, 12]
+
+[[part]]
+name = "far"
+bone = "wing_b"
+image = "foes/moth_wing"
+at = [0, 0]
+pivot = [0.07, 0.38]
+tint = [0.6, 0.6, 0.7]
+
+[[part]]
+name = "body"
+bone = "body"
+image = "foes/moth_body"
+at = [0, 0]
+pivot = [0.5, 0.5]
+
+[[part]]
+name = "near"
+bone = "wing_a"
+image = "foes/moth_wing"
+at = [0, 0]
+pivot = [0.07, 0.38]
+size = [-1.0, 1.0]
+
+[[box]]
+name = "body"
+bone = "body"
+at = [-46, -54, 92, 106]
+
+[[clip]]
+name = "fly"
+time = 0.26
+loop = true
+ease = "flow"
+turn.wing_a = [0, -46, 0.13, 34]
+turn.wing_b = [0, 46, 0.13, -34]
+turn.body = [0, 3, 0.13, -3]
+move.body = [0, 0, 10, 0.13, 0, -8]
+
+[[clip]]
+name = "windup"
+time = 0.45
+loop = false
+ease = "smooth"
+turn.wing_a = [0, 0, 0.45, -74]
+turn.wing_b = [0, 0, 0.45, 74]
+turn.body = [0, 0, 0.45, 26]
+move.body = [0, 0, 0, 0.45, -12, 26]
+
+[[clip]]
+name = "dive"
+time = 0.2
+loop = true
+ease = "flow"
+turn.wing_a = [0, 58, 0.1, 50]
+turn.wing_b = [0, -58, 0.1, -50]
+turn.body = [0, -34]
+
+[[clip]]
+name = "hurt"
+time = 0.24
+loop = false
+ease = "smooth"
+turn.body = [0, 60, 0.24, 0]
+turn.wing_a = [0, -80, 0.24, 0]
+turn.wing_b = [0, 80, 0.24, 0]
+size.root = [0, 1.2, 0.8, 0.24, 1, 1]

@@ -1,0 +1,54 @@
+format = 1
+dots = 165
+
+[[bone]]
+name = "root"
+at = [0, 0]
+
+[[bone]]
+name = "head"
+parent = "root"
+at = [0, 34]
+
+[[part]]
+name = "head"
+bone = "head"
+image = "foes/bulb_head"
+at = [0, -14]
+pivot = [0.5, 0.05]
+
+[[part]]
+name = "leaves"
+bone = "root"
+image = "foes/bulb_leaves"
+at = [0, 0]
+pivot = [0.5, 0.08]
+
+[[box]]
+name = "body"
+bone = "head"
+at = [-62, -30, 124, 176]
+
+[[clip]]
+name = "sway"
+time = 2.2
+loop = true
+ease = "flow"
+turn.head = [0, -4, 1.1, 4]
+size.head = [0, 1, 1, 1.1, 1.03, 0.97]
+
+[[clip]]
+name = "spit"
+time = 0.8
+loop = false
+ease = "smooth"
+size.head = [0, 1, 1, 0.4, 1.24, 0.78, 0.5, 0.82, 1.24, 0.8, 1, 1]
+marks.spit = [0.5]
+
+[[clip]]
+name = "hurt"
+time = 0.24
+loop = false
+ease = "smooth"
+turn.head = [0, 26, 0.24, 0]
+size.head = [0, 1.2, 0.8, 0.24, 1, 1]

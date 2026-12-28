@@ -1,0 +1,32 @@
+format = 1
+start = "roll"
+
+[[act]]
+name = "roll"
+clip = "roll"
+
+[[act]]
+name = "swell"
+clip = "swell"
+loop = false
+
+[[act]]
+name = "hurt"
+clip = "hurt"
+loop = false
+
+[[turn]]
+to = "hurt"
+when = "hurt"
+fade = 0.0
+
+[[turn]]
+to = "swell"
+when = "swell"
+fade = 0.05
+
+[[turn]]
+from = "hurt"
+to = "roll"
+when = "done"
+fade = 0.05

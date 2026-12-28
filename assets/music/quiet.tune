@@ -1,0 +1,22 @@
+format = 1
+tempo = 58
+echo = 0.6
+gain = 0.9
+
+[[voice]]
+wave = "pad"
+volume = 0.24
+bright = 1100
+attack = 1.2
+release = 2.4
+notes = "a2+e3+b3:8 | f2+c3+a3:8 | c3+g3+e4:8 | g2+d3+b3:8"
+
+[[voice]]
+wave = "pluck"
+volume = 0.16
+notes = "e4:1.5 a4:1.5 c5:1 b4:4 | a4:2 c5:2 f5:4 | e5:1.5 g5:1.5 c6:1 b5:4 | d5:2 b4:2 g4:4"
+
+[[voice]]
+wave = "bell"
+volume = 0.07
+notes = ".:6 e6:2 | .:6 c6:2 | .:4 g6:4 | .:6 d6:2"
