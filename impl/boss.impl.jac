@@ -183,7 +183,7 @@ impl Boss.tick(stage: Stage) {
         stage.sound("sfx/whoosh", volume=0.8, pitch=0.7);
     } elif self.mood == "slam" {
         if stage.happened(self.id, "land") {
-            self._wave(stage, x + self.way * 4.7);
+            self._wave(stage, x + self.way * 6.0);
         }
         if self.spell <= 0.0 {
             (self.mood, self.spell) = ("rest", 0.5 if self.angry() else 0.95);
