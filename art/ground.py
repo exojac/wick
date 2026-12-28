@@ -33,7 +33,7 @@ def inside(kind, seed):
     wy = noise(n, n, 120, seed + 1, 3, wrap=True) * 26
     wx = noise(n, n, 120, seed + 2, 3, wrap=True) * 26
     yy, xx = np.mgrid[0:n, 0:n]
-    d, i = cKDTree(all_).query(np.stack([yy + wy, (xx + wx)], -1).reshape(-1, 2) * [1.0, 0.8], k=2)
+    d, i = cKDTree(all_ * [1.0, 0.8]).query(np.stack([yy + wy, (xx + wx)], -1).reshape(-1, 2) * [1.0, 0.8], k=2)
     gap = (d[:, 1] - d[:, 0]).reshape(n, n)
     who = (i[:, 0] % 46).reshape(n, n)
     z = smooth(0, 26, gap) * 14 + noise(n, n, 40, seed + 3, 4, wrap=True) * 5
