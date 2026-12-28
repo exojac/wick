@@ -121,9 +121,6 @@ impl Wick._where(stage: Stage) {
         (lx, ly, _) = actor.at;
         if abs(x - lx) <= part.wide / 2.0 and abs(y - ly) <= part.tall / 2.0 {
             name = str(part.name);
-            if self.tale.won and name == "hall" {
-                name = "dawn";
-            }
             if name != self.land or self.begun < 0.05 {
                 self.land = name;
                 place = PLACES[name];
@@ -168,9 +165,6 @@ impl Wick._seasons(stage: Stage) {
     }
     for (name, ids) in self.behind.items() {
         share = self.shares.get(name, 0.0);
-        if name == "hall" {
-            share = max(share, self.shares.get("dawn", 0.0));
-        }
         for id in ids {
             if share <= 0.0 {
                 if id not in stage.hidden {

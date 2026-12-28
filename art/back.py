@@ -44,6 +44,7 @@ def trunk(kind, name, seed, w=640, h=1500, strands=7):
         ww = r.uniform(10, 26)
         s.solid(curve([(x - ww, y), (x, y - 14), (x + ww, y), (x + ww * 0.7, y + t * 0.5), (x + r.normal() * 5, y + t), (x - ww * 0.8, y + t * 0.45)]) , moss, round_=9, seed=seed + 60 + n, ragged=6, brush=2, tone=-0.20, up=0.8)
         s.a = np.minimum(s.a, 1)
+    faded(s)
     s.save(f"back/{name}")
 
 
@@ -100,6 +101,7 @@ def crag(kind, name, seed, w=1200, h=760):
         pts = [(x - wide * 0.6, h + 20), (x - wide * 0.5, h - tall * 0.6), (x - wide * 0.36, h - tall * 0.93), (x + r.normal() * 14, h - tall), (x + wide * 0.4, h - tall * 0.9), (x + wide * 0.52, h - tall * 0.5), (x + wide * 0.64, h + 20)]
         s.solid(curve(pts, steps=5), pal, round_=34, grain=40, rough=0.8, seed=seed + n, brush=6, up=0.45, tone=-0.1 + r.uniform(-0.07, 0.05))
         s.solid(curve([(x - wide * 0.42, h - tall * 0.9), (x, h - tall * 1.02), (x + wide * 0.44, h - tall * 0.87), (x + wide * 0.2, h - tall * 0.78), (x - wide * 0.12, h - tall * 0.8)]), moss, round_=14, ragged=7, seed=seed + 50 + n, brush=3, tone=-0.1, up=0.8)
+    faded(s)
     s.save(f"back/{name}")
 
 
@@ -133,6 +135,13 @@ def far(kind, seed, w=2048, h=1152):
     s = Sheet(w, h)
     s.rgb, s.a = kuwahara(base, 6), np.ones((h, w))
     s.save(f"back/{kind}_far", normal=False)
+
+
+def faded(s, share=0.16):
+    """Let the foot of something go into the haze."""
+    yy = np.arange(s.h)[:, None] / s.h
+    s.a = s.a * (1 - smooth(1 - share, 0.995, yy))
+    return s
 
 
 def light():
@@ -207,6 +216,7 @@ def pillar(name, seed, w=460, h=1500):
         y = r.uniform(0.02, 0.98) * h
         x = cx + r.choice([-1, 1]) * r.uniform(40, 96)
         s.solid(curve([(x - r.uniform(20, 46), y), (x - 8, y - 14), (x + r.uniform(18, 44), y + 2), (x + 12, y + r.uniform(20, 70)), (x - 14, y + r.uniform(18, 50))]), moss, round_=10, seed=seed + 60 + n, ragged=6, brush=2, tone=-0.14, up=0.7)
+    faded(s)
     s.save(f"back/{name}")
 
 
@@ -239,6 +249,7 @@ def nave(name, seed, w=1400, h=960):
         px = 70 + r.normal() * 30 if t < 0.5 else w - 70 + r.normal() * 30
         py = r.uniform(0.4, 0.98) * h
         s.solid(curve([(px - r.uniform(24, 50), py), (px, py - 14), (px + r.uniform(24, 50), py), (px + 14, py + r.uniform(24, 90)), (px - 12, py + r.uniform(20, 60))]), [hexc(c) for c in KINDS["drown"]["moss"]], round_=10, ragged=6, seed=seed + 50 + n, brush=2, tone=-0.12, up=0.7)
+    faded(s)
     s.save(f"back/{name}")
 
 
@@ -259,6 +270,7 @@ def pipes(name, seed, w=1200, h=1000):
         s.lay(fill(h, w, m), pal[0])
     for y in (h - 120, h - 380):
         s.solid(np.array([(10, y), (w - 10, y), (w - 10, y + 34), (10, y + 34)], float), pal, round_=14, brush=3, rough=0.1, tone=-0.02)
+    faded(s)
     s.save(f"back/{name}")
 
 
@@ -299,6 +311,7 @@ def chimney(name, seed, w=520, h=1500):
         s.glow = np.maximum(s.glow, soft * 0.7)
         for k in range(3):
             strokes(s, [stroke([(cx - 16 + k * 16, y - 20), (cx - 16 + k * 16, y + 56)], 6, (1, 1))], [iron[0]], 5)
+    faded(s)
     s.save(f"back/{name}", glow=True)
 
 
@@ -328,6 +341,7 @@ def furnace(name, seed, w=1400, h=980):
         x = cx - r_in + 50 + k * (2 * r_in - 100) / 8
         top = cy - math.sqrt(max(0, r_in ** 2 - (x - cx) ** 2)) + 6
         s.solid(np.array([(x - 11, top), (x + 11, top), (x + 11, h + 10), (x - 11, h + 10)], float), iron, light=(-0.9, -0.2), round_=10, brush=1, rough=0)
+    faded(s)
     s.save(f"back/{name}", glow=True)
 
 
@@ -406,7 +420,35 @@ def farther(kind, seed, w=2048, h=1152):
     s.save(f"back/{kind}_far", normal=False)
 
 
+def dawn(w=2048, h=1152):
+    """The morning past the hall: a low sun, and hills with trees on them."""
+    yy, xx = np.mgrid[0:h, 0:w] / np.array([h, w])[:, None, None]
+    n = noise(h, w, 360, 77, 5, stretch=(2.6, 1))
+    base = ramp(np.clip(1 - yy * 1.25 + n * 0.05, 0, 1), [hexc("#fff2c8"), hexc("#ffd392"), hexc("#ffab7e"), hexc("#d98aa0"), hexc("#7f86c4"), hexc("#5570b4")])
+    sun = np.exp(-(((xx - 0.5) * 1.78) ** 2 + (yy - 0.60) ** 2) / 0.010)
+    halo = np.exp(-(((xx - 0.5) * 1.78) ** 2 + (yy - 0.60) ** 2) / 0.11)
+    base = base + hexc("#ffd890") * halo[..., None] * 0.42 + sun[..., None] * hexc("#fff8e0") * 0.8
+    cloud = smooth(0.18, 0.75, noise(h, w, 260, 78, 5, stretch=(3.4, 0.8))) * smooth(0.62, 0.2, yy)
+    base = base * (1 - cloud[..., None] * 0.55) + hexc("#ffe6cc") * cloud[..., None] * 0.55
+    r = rng(79)
+    for d, (level, amp, col) in enumerate([(0.68, 46, "#e6b896"), (0.75, 60, "#b99a92"), (0.84, 70, "#7f8a86"), (0.93, 60, "#4b6a66")]):
+        line = h * level + noise(1, w, 300 - d * 40, 81 + d, 4)[0] * amp
+        m = (np.arange(h)[:, None] > line[None]).astype(float)
+        for q in range(14 + d * 10):
+            x = r.uniform(0, w)
+            y = line[int(min(w - 1, x))]
+            t = r.uniform(18, 34) * (1 + d * 0.8)
+            m = np.maximum(m, fill(h, w, np.array([(x - t * 0.05, y + 6), (x - t * 0.04, y - t), (x + t * 0.04, y - t), (x + t * 0.05, y + 6)])))
+            m = np.maximum(m, fill(h, w, curve([(x + math.cos(a) * t * r.uniform(0.35, 0.55), y - t * 1.15 + math.sin(a) * t * 0.36) for a in np.linspace(0, 6.28, 9)[:-1]], steps=4)))
+        m = nd.gaussian_filter(m, 1.4)
+        base = base * (1 - m[..., None]) + (hexc(col) * (1.1 - 0.25 * (yy - level))[..., None] + hexc("#ffcf90") * halo[..., None] * 0.25) * m[..., None]
+    s = Sheet(w, h)
+    s.rgb, s.a = kuwahara(np.clip(base, 0, 1), 5), np.ones((h, w))
+    s.save("back/dawn_far", normal=False)
+
+
 def own():
+    dawn()
     pillar("drown_trunk1", 501); pillar("drown_trunk2", 502, 460, 1300)
     nave("drown_arch", 505); pipes("drown_crag", 507); farther("drown", 509)
     chimney("kiln_trunk1", 521); chimney("kiln_trunk2", 522, 440, 1350)

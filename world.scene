@@ -5270,6 +5270,7 @@ every = 0.42
 vary = 0.45
 sway = 0.09
 spread = 0.35
+order = 10
 
 [entity.Body]
 
@@ -5292,14 +5293,15 @@ inside = [0.5, 0.55, 0.62]
 [[entity]]
 id = "pool"
 name = "pool"
-at = [142.9, -23.35, 0.0]
+at = [143.4, -23.35, 0.0]
 
 [entity.Pool]
-wide = 16.4
-deep = 6.2
-color = [0.08, 0.26, 0.5]
-low = [0.02, 0.05, 0.16]
-gleam = [0.6, 0.85, 1.0]
+wide = 19.4
+deep = 6.4
+color = [0.035, 0.15, 0.36]
+low = [0.006, 0.02, 0.09]
+alpha = 0.5
+gleam = [0.45, 0.75, 1.0]
 
 [[entity]]
 id = "pool-2"
@@ -5307,11 +5309,122 @@ name = "pool-2"
 at = [172.6, -23.3, 0.0]
 
 [entity.Pool]
-wide = 19.4
-deep = 8.4
-color = [0.1, 0.24, 0.55]
-low = [0.02, 0.04, 0.15]
-gleam = [0.7, 0.8, 1.0]
+wide = 22.4
+deep = 8.6
+color = [0.05, 0.13, 0.38]
+low = [0.008, 0.015, 0.08]
+alpha = 0.5
+gleam = [0.55, 0.68, 1.0]
+
+[[entity]]
+id = "shaft"
+name = "shaft"
+at = [140.0, -22.6, 0.9]
+turn = [0.0, 0.0, 9.0]
+
+[entity.Sprite]
+image = "fx/ray"
+wide = 5.0
+tall = 9.0
+pivot_y = 1.0
+color = [0.5, 0.78, 1.0]
+alpha = 0.35
+add = 1.0
+lit = 0.0
+haze = 0.0
+look = "flowing"
+values = [0.0, 0.0, 0.03]
+
+[[entity]]
+id = "shaft-2"
+name = "shaft-2"
+at = [146.0, -22.6, 0.7]
+turn = [0.0, 0.0, 9.0]
+
+[entity.Sprite]
+image = "fx/ray"
+wide = 5.0
+tall = 9.0
+pivot_y = 1.0
+color = [0.5, 0.78, 1.0]
+alpha = 0.28
+add = 1.0
+lit = 0.0
+haze = 0.0
+look = "flowing"
+values = [0.0, 0.0, 0.03]
+
+[[entity]]
+id = "shaft-3"
+name = "shaft-3"
+at = [168.0, -22.6, 0.9]
+turn = [0.0, 0.0, 9.0]
+
+[entity.Sprite]
+image = "fx/ray"
+wide = 5.0
+tall = 9.0
+pivot_y = 1.0
+color = [0.5, 0.78, 1.0]
+alpha = 0.3
+add = 1.0
+lit = 0.0
+haze = 0.0
+look = "flowing"
+values = [0.0, 0.0, 0.03]
+
+[[entity]]
+id = "shaft-4"
+name = "shaft-4"
+at = [177.0, -22.6, 0.8]
+turn = [0.0, 0.0, 9.0]
+
+[entity.Sprite]
+image = "fx/ray"
+wide = 5.0
+tall = 9.0
+pivot_y = 1.0
+color = [0.5, 0.78, 1.0]
+alpha = 0.34
+add = 1.0
+lit = 0.0
+haze = 0.0
+look = "flowing"
+values = [0.0, 0.0, 0.03]
+
+[[entity]]
+id = "bubbles"
+name = "bubbles"
+at = [143.0, -28.4, 0.2]
+
+[entity.Particles]
+rate = 7.0
+life = 4.0
+speed = 1.1
+vary = 0.6
+spread = 8.0
+radius = 5.0
+size = 0.045
+color = [0.6, 0.85, 1.0]
+alpha = 0.6
+alphas = [0.0, 1.0, 1.0, 1.0, 0.0]
+
+[[entity]]
+id = "bubbles-2"
+name = "bubbles-2"
+at = [172.0, -30.2, 0.2]
+
+[entity.Particles]
+rate = 8.0
+life = 5.0
+speed = 1.1
+vary = 0.6
+spread = 8.0
+radius = 6.0
+size = 0.045
+color = [0.6, 0.85, 1.0]
+alpha = 0.6
+alphas = [0.0, 1.0, 1.0, 1.0, 0.0]
 
 [[entity]]
 id = "rest-drown"
@@ -6617,6 +6730,236 @@ alpha = 0.22
 add = 1.0
 lit = 0.0
 haze = 0.0
+
+[[entity]]
+id = "crack"
+name = "crack"
+at = [202.4, 1.6, -0.02]
+turn = [0.0, 0.0, 0.0]
+
+[entity.Sprite]
+image = "props/crack1"
+dots = 150.0
+lit = 0.0
+haze = 0.0
+order = 6
+
+[[entity]]
+id = "cracklight"
+name = "cracklight"
+at = [202.4, 1.6, -0.7]
+
+[entity.Light]
+color = [1.0, 0.4, 0.12]
+power = 5.0
+reach = 3.0
+
+[[entity]]
+id = "crack-2"
+name = "crack-2"
+at = [206.0, -0.4, -0.02]
+turn = [0.0, 0.0, 40.0]
+
+[entity.Sprite]
+image = "props/crack2"
+dots = 150.0
+lit = 0.0
+haze = 0.0
+order = 6
+
+[[entity]]
+id = "cracklight-2"
+name = "cracklight-2"
+at = [206.0, -0.4, -0.7]
+
+[entity.Light]
+color = [1.0, 0.4, 0.12]
+power = 5.0
+reach = 3.0
+
+[[entity]]
+id = "crack-3"
+name = "crack-3"
+at = [226.2, 3.8, -0.02]
+turn = [0.0, 0.0, 180.0]
+
+[entity.Sprite]
+image = "props/crack3"
+dots = 150.0
+lit = 0.0
+haze = 0.0
+order = 6
+
+[[entity]]
+id = "cracklight-3"
+name = "cracklight-3"
+at = [226.2, 3.8, -0.7]
+
+[entity.Light]
+color = [1.0, 0.4, 0.12]
+power = 5.0
+reach = 3.0
+
+[[entity]]
+id = "crack-4"
+name = "crack-4"
+at = [231.0, 0.6, -0.02]
+turn = [0.0, 0.0, 12.0]
+
+[entity.Sprite]
+image = "props/crack1"
+dots = 150.0
+lit = 0.0
+haze = 0.0
+order = 6
+
+[[entity]]
+id = "cracklight-4"
+name = "cracklight-4"
+at = [231.0, 0.6, -0.7]
+
+[entity.Light]
+color = [1.0, 0.4, 0.12]
+power = 5.0
+reach = 3.0
+
+[[entity]]
+id = "crack-5"
+name = "crack-5"
+at = [238.4, 0.8, -0.02]
+turn = [0.0, 0.0, 70.0]
+
+[entity.Sprite]
+image = "props/crack2"
+dots = 150.0
+lit = 0.0
+haze = 0.0
+order = 6
+
+[[entity]]
+id = "cracklight-5"
+name = "cracklight-5"
+at = [238.4, 0.8, -0.7]
+
+[entity.Light]
+color = [1.0, 0.4, 0.12]
+power = 5.0
+reach = 3.0
+
+[[entity]]
+id = "crack-6"
+name = "crack-6"
+at = [244.8, 5.4, -0.02]
+turn = [0.0, 0.0, 90.0]
+
+[entity.Sprite]
+image = "props/crack3"
+dots = 150.0
+lit = 0.0
+haze = 0.0
+order = 6
+
+[[entity]]
+id = "cracklight-6"
+name = "cracklight-6"
+at = [244.8, 5.4, -0.7]
+
+[entity.Light]
+color = [1.0, 0.4, 0.12]
+power = 5.0
+reach = 3.0
+
+[[entity]]
+id = "crack-7"
+name = "crack-7"
+at = [245.2, 1.0, -0.02]
+turn = [0.0, 0.0, 20.0]
+
+[entity.Sprite]
+image = "props/crack1"
+dots = 150.0
+lit = 0.0
+haze = 0.0
+order = 6
+
+[[entity]]
+id = "cracklight-7"
+name = "cracklight-7"
+at = [245.2, 1.0, -0.7]
+
+[entity.Light]
+color = [1.0, 0.4, 0.12]
+power = 5.0
+reach = 3.0
+
+[[entity]]
+id = "crack-8"
+name = "crack-8"
+at = [259.4, 5.0, -0.02]
+turn = [0.0, 0.0, 0.0]
+
+[entity.Sprite]
+image = "props/crack2"
+dots = 150.0
+lit = 0.0
+haze = 0.0
+order = 6
+
+[[entity]]
+id = "cracklight-8"
+name = "cracklight-8"
+at = [259.4, 5.0, -0.7]
+
+[entity.Light]
+color = [1.0, 0.4, 0.12]
+power = 5.0
+reach = 3.0
+
+[[entity]]
+id = "crack-9"
+name = "crack-9"
+at = [274.6, 4.8, -0.02]
+turn = [0.0, 0.0, 30.0]
+
+[entity.Sprite]
+image = "props/crack3"
+dots = 150.0
+lit = 0.0
+haze = 0.0
+order = 6
+
+[[entity]]
+id = "cracklight-9"
+name = "cracklight-9"
+at = [274.6, 4.8, -0.7]
+
+[entity.Light]
+color = [1.0, 0.4, 0.12]
+power = 5.0
+reach = 3.0
+
+[[entity]]
+id = "crack-10"
+name = "crack-10"
+at = [280.4, 3.2, -0.02]
+turn = [0.0, 0.0, 200.0]
+
+[entity.Sprite]
+image = "props/crack1"
+dots = 150.0
+lit = 0.0
+haze = 0.0
+order = 6
+
+[[entity]]
+id = "cracklight-10"
+name = "cracklight-10"
+at = [280.4, 3.2, -0.7]
+
+[entity.Light]
+color = [1.0, 0.4, 0.12]
+power = 5.0
+reach = 3.0
 
 [[entity]]
 id = "kiln-far"
@@ -9667,7 +10010,7 @@ haze = 0.0
 [[entity]]
 id = "hall-far"
 name = "hall-far"
-at = [202.2222, 12.0, 60.0]
+at = [191.2222, 12.0, 60.0]
 
 [entity.Sprite]
 order = -20
@@ -9683,7 +10026,7 @@ land = "hall"
 [[entity]]
 id = "hall-far-2"
 name = "hall-far-2"
-at = [316.0, 12.0, 60.0]
+at = [305.0, 12.0, 60.0]
 
 [entity.Sprite]
 order = -20
@@ -9699,7 +10042,7 @@ land = "hall"
 [[entity]]
 id = "hall-far-3"
 name = "hall-far-3"
-at = [429.7778, 12.0, 60.0]
+at = [418.7778, 12.0, 60.0]
 
 [entity.Sprite]
 order = -20
@@ -9731,7 +10074,7 @@ land = "hall"
 [[entity]]
 id = "hall-trunk-2"
 name = "hall-trunk-2"
-at = [247.2997, -0.4, 34.7663]
+at = [246.1261, -0.4, 34.7663]
 
 [entity.Sprite]
 order = -20
@@ -9747,7 +10090,7 @@ land = "hall"
 [[entity]]
 id = "hall-trunk-3"
 name = "hall-trunk-3"
-at = [265.8469, -0.4, 33.2053]
+at = [262.6126, -0.4, 33.2053]
 
 [entity.Sprite]
 order = -20
@@ -9763,7 +10106,7 @@ land = "hall"
 [[entity]]
 id = "hall-trunk-4"
 name = "hall-trunk-4"
-at = [280.833, -0.4, 35.1224]
+at = [275.9335, -0.4, 35.1224]
 
 [entity.Sprite]
 order = -20
@@ -9779,7 +10122,7 @@ land = "hall"
 [[entity]]
 id = "hall-trunk-5"
 name = "hall-trunk-5"
-at = [298.4732, -0.4, 35.2227]
+at = [291.6138, -0.4, 35.2227]
 
 [entity.Sprite]
 order = -20
@@ -9795,7 +10138,7 @@ land = "hall"
 [[entity]]
 id = "hall-trunk-6"
 name = "hall-trunk-6"
-at = [311.4398, -0.4, 34.7536]
+at = [303.1396, -0.4, 34.7536]
 
 [entity.Sprite]
 order = -20
@@ -9811,7 +10154,7 @@ land = "hall"
 [[entity]]
 id = "hall-trunk-7"
 name = "hall-trunk-7"
-at = [329.0194, -0.4, 35.5569]
+at = [318.7659, -0.4, 35.5569]
 
 [entity.Sprite]
 order = -20
@@ -9827,7 +10170,7 @@ land = "hall"
 [[entity]]
 id = "hall-trunk-8"
 name = "hall-trunk-8"
-at = [347.505, -0.4, 35.6526]
+at = [335.1976, -0.4, 35.6526]
 
 [entity.Sprite]
 order = -20
@@ -9843,7 +10186,7 @@ land = "hall"
 [[entity]]
 id = "hall-trunk-9"
 name = "hall-trunk-9"
-at = [361.491, -0.4, 32.1777]
+at = [347.6295, -0.4, 32.1777]
 
 [entity.Sprite]
 order = -20
@@ -9859,7 +10202,7 @@ land = "hall"
 [[entity]]
 id = "hall-trunk-10"
 name = "hall-trunk-10"
-at = [378.4909, -0.4, 34.678]
+at = [362.7405, -0.4, 34.678]
 
 [entity.Sprite]
 order = -20
@@ -9873,30 +10216,14 @@ lit = 0.95
 land = "hall"
 
 [[entity]]
-id = "hall-trunk-11"
-name = "hall-trunk-11"
-at = [393.5687, -0.4, 32.3578]
-
-[entity.Sprite]
-order = -20
-image = "back/drown_trunk2"
-dots = 34.9625
-pivot_y = 0.0
-mirror = true
-lit = 0.95
-
-[entity.Back]
-land = "hall"
-
-[[entity]]
 id = "hall-fog"
 name = "hall-fog"
-at = [263.5591, 7.3147, 30.6]
+at = [251.9727, 7.1667, 30.6]
 
 [entity.Sprite]
 order = -20
 image = "fx/fog"
-wide = 40.5307
+wide = 27.6102
 color = [0.18, 0.1, 0.3]
 alpha = 0.42
 lit = 0.0
@@ -9908,12 +10235,12 @@ land = "hall"
 [[entity]]
 id = "hall-fog-2"
 name = "hall-fog-2"
-at = [288.9475, 7.6369, 30.6]
+at = [268.8427, 8.2453, 30.6]
 
 [entity.Sprite]
 order = -20
 image = "fx/fog"
-wide = 36.9411
+wide = 35.4658
 color = [0.18, 0.1, 0.3]
 alpha = 0.42
 lit = 0.0
@@ -9925,12 +10252,12 @@ land = "hall"
 [[entity]]
 id = "hall-fog-3"
 name = "hall-fog-3"
-at = [313.3944, 6.97, 30.6]
+at = [294.5298, 7.9559, 30.6]
 
 [entity.Sprite]
 order = -20
 image = "fx/fog"
-wide = 43.65
+wide = 37.7858
 color = [0.18, 0.1, 0.3]
 alpha = 0.42
 lit = 0.0
@@ -9942,12 +10269,12 @@ land = "hall"
 [[entity]]
 id = "hall-fog-4"
 name = "hall-fog-4"
-at = [335.5497, 7.8538, 30.6]
+at = [317.8239, 7.7598, 30.6]
 
 [entity.Sprite]
 order = -20
 image = "fx/fog"
-wide = 43.9564
+wide = 32.9843
 color = [0.18, 0.1, 0.3]
 alpha = 0.42
 lit = 0.0
@@ -9959,12 +10286,12 @@ land = "hall"
 [[entity]]
 id = "hall-fog-5"
 name = "hall-fog-5"
-at = [354.9369, 7.0496, 30.6]
+at = [345.5905, 7.2824, 30.6]
 
 [entity.Sprite]
 order = -20
 image = "fx/fog"
-wide = 33.7291
+wide = 39.3477
 color = [0.18, 0.1, 0.3]
 alpha = 0.42
 lit = 0.0
@@ -9974,18 +10301,17 @@ haze = 0.0
 land = "hall"
 
 [[entity]]
-id = "hall-fog-6"
-name = "hall-fog-6"
-at = [372.9882, 7.5201, 30.6]
+id = "hall-trunk-11"
+name = "hall-trunk-11"
+at = [250.4387, 0.7, 21.6838]
 
 [entity.Sprite]
 order = -20
-image = "fx/fog"
-wide = 33.5572
-color = [0.18, 0.1, 0.3]
-alpha = 0.42
-lit = 0.0
-haze = 0.0
+image = "back/drown_trunk2"
+dots = 45.9127
+pivot_y = 0.0
+mirror = false
+lit = 0.95
 
 [entity.Back]
 land = "hall"
@@ -9993,12 +10319,12 @@ land = "hall"
 [[entity]]
 id = "hall-trunk-12"
 name = "hall-trunk-12"
-at = [252.1944, 0.7, 22.2068]
+at = [266.2586, 0.7, 22.6693]
 
 [entity.Sprite]
 order = -20
-image = "back/drown_trunk1"
-dots = 46.8194
+image = "back/drown_trunk2"
+dots = 39.7989
 pivot_y = 0.0
 mirror = false
 lit = 0.95
@@ -10009,14 +10335,14 @@ land = "hall"
 [[entity]]
 id = "hall-trunk-13"
 name = "hall-trunk-13"
-at = [264.9438, 0.7, 23.817]
+at = [277.3197, 0.7, 21.5205]
 
 [entity.Sprite]
 order = -20
-image = "back/drown_trunk2"
-dots = 47.5818
+image = "back/drown_trunk1"
+dots = 48.06
 pivot_y = 0.0
-mirror = true
+mirror = false
 lit = 0.95
 
 [entity.Back]
@@ -10025,14 +10351,14 @@ land = "hall"
 [[entity]]
 id = "hall-trunk-14"
 name = "hall-trunk-14"
-at = [277.942, 0.7, 21.6581]
+at = [293.6499, 0.7, 21.6147]
 
 [entity.Sprite]
 order = -20
 image = "back/drown_trunk1"
-dots = 41.3336
+dots = 41.8845
 pivot_y = 0.0
-mirror = true
+mirror = false
 lit = 0.95
 
 [entity.Back]
@@ -10041,12 +10367,12 @@ land = "hall"
 [[entity]]
 id = "hall-trunk-15"
 name = "hall-trunk-15"
-at = [290.9255, 0.7, 21.4329]
+at = [311.7655, 0.7, 21.6091]
 
 [entity.Sprite]
 order = -20
-image = "back/drown_trunk2"
-dots = 50.0438
+image = "back/drown_trunk1"
+dots = 50.6026
 pivot_y = 0.0
 mirror = true
 lit = 0.95
@@ -10057,14 +10383,14 @@ land = "hall"
 [[entity]]
 id = "hall-trunk-16"
 name = "hall-trunk-16"
-at = [306.0343, 0.7, 21.2069]
+at = [330.2622, 0.7, 22.414]
 
 [entity.Sprite]
 order = -20
-image = "back/drown_trunk1"
-dots = 39.3455
+image = "back/drown_trunk2"
+dots = 51.7254
 pivot_y = 0.0
-mirror = true
+mirror = false
 lit = 0.95
 
 [entity.Back]
@@ -10073,14 +10399,14 @@ land = "hall"
 [[entity]]
 id = "hall-trunk-17"
 name = "hall-trunk-17"
-at = [317.5459, 0.7, 22.2014]
+at = [349.6011, 0.7, 21.0517]
 
 [entity.Sprite]
 order = -20
 image = "back/drown_trunk1"
-dots = 53.9979
+dots = 52.9039
 pivot_y = 0.0
-mirror = false
+mirror = true
 lit = 0.95
 
 [entity.Back]
@@ -10089,12 +10415,12 @@ land = "hall"
 [[entity]]
 id = "hall-trunk-18"
 name = "hall-trunk-18"
-at = [338.4489, 0.7, 24.2361]
+at = [362.4528, 0.7, 24.6082]
 
 [entity.Sprite]
 order = -20
 image = "back/drown_trunk1"
-dots = 40.1918
+dots = 48.0839
 pivot_y = 0.0
 mirror = false
 lit = 0.95
@@ -10103,49 +10429,18 @@ lit = 0.95
 land = "hall"
 
 [[entity]]
-id = "hall-trunk-19"
-name = "hall-trunk-19"
-at = [355.9332, 0.7, 22.9669]
+id = "hall-fog-6"
+name = "hall-fog-6"
+at = [271.8551, 8.0226, 19.6]
 
 [entity.Sprite]
 order = -20
-image = "back/drown_trunk1"
-dots = 48.3747
-pivot_y = 0.0
-mirror = false
-lit = 0.95
-
-[entity.Back]
-land = "hall"
-
-[[entity]]
-id = "hall-trunk-20"
-name = "hall-trunk-20"
-at = [367.9462, 0.7, 23.2465]
-
-[entity.Sprite]
-order = -20
-image = "back/drown_trunk2"
-dots = 50.5641
-pivot_y = 0.0
-mirror = true
-lit = 0.95
-
-[entity.Back]
-land = "hall"
-
-[[entity]]
-id = "hall-trunk-21"
-name = "hall-trunk-21"
-at = [384.9154, 0.7, 21.2123]
-
-[entity.Sprite]
-order = -20
-image = "back/drown_trunk2"
-dots = 38.3663
-pivot_y = 0.0
-mirror = true
-lit = 0.95
+image = "fx/fog"
+wide = 36.4112
+color = [0.18, 0.1, 0.3]
+alpha = 0.42
+lit = 0.0
+haze = 0.0
 
 [entity.Back]
 land = "hall"
@@ -10153,12 +10448,12 @@ land = "hall"
 [[entity]]
 id = "hall-fog-7"
 name = "hall-fog-7"
-at = [260.8873, 6.4187, 19.6]
+at = [288.3787, 6.7099, 19.6]
 
 [entity.Sprite]
 order = -20
 image = "fx/fog"
-wide = 29.3501
+wide = 34.8512
 color = [0.18, 0.1, 0.3]
 alpha = 0.42
 lit = 0.0
@@ -10170,12 +10465,12 @@ land = "hall"
 [[entity]]
 id = "hall-fog-8"
 name = "hall-fog-8"
-at = [283.5374, 7.3972, 19.6]
+at = [305.1035, 7.755, 19.6]
 
 [entity.Sprite]
 order = -20
 image = "fx/fog"
-wide = 36.2764
+wide = 28.9968
 color = [0.18, 0.1, 0.3]
 alpha = 0.42
 lit = 0.0
@@ -10187,12 +10482,12 @@ land = "hall"
 [[entity]]
 id = "hall-fog-9"
 name = "hall-fog-9"
-at = [308.7545, 6.2462, 19.6]
+at = [327.843, 7.3241, 19.6]
 
 [entity.Sprite]
 order = -20
 image = "fx/fog"
-wide = 40.0708
+wide = 42.3895
 color = [0.18, 0.1, 0.3]
 alpha = 0.42
 lit = 0.0
@@ -10204,12 +10499,12 @@ land = "hall"
 [[entity]]
 id = "hall-fog-10"
 name = "hall-fog-10"
-at = [326.0103, 7.3852, 19.6]
+at = [355.7414, 6.1327, 19.6]
 
 [entity.Sprite]
 order = -20
 image = "fx/fog"
-wide = 36.5125
+wide = 32.2846
 color = [0.18, 0.1, 0.3]
 alpha = 0.42
 lit = 0.0
@@ -10219,14 +10514,110 @@ haze = 0.0
 land = "hall"
 
 [[entity]]
+id = "hall-trunk-19"
+name = "hall-trunk-19"
+at = [257.0013, 1.5, 15.2355]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 59.3893
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-20"
+name = "hall-trunk-20"
+at = [277.233, 1.5, 16.1268]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 70.0987
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-21"
+name = "hall-trunk-21"
+at = [291.7402, 1.5, 14.5077]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 58.8007
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-22"
+name = "hall-trunk-22"
+at = [315.6104, 1.5, 16.7263]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk1"
+dots = 72.6544
+pivot_y = 0.0
+mirror = true
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-23"
+name = "hall-trunk-23"
+at = [331.0932, 1.5, 13.3864]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 57.8095
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-trunk-24"
+name = "hall-trunk-24"
+at = [353.5631, 1.5, 16.5466]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_trunk2"
+dots = 62.5717
+pivot_y = 0.0
+mirror = false
+lit = 0.95
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
 id = "hall-fog-11"
 name = "hall-fog-11"
-at = [346.5334, 8.1681, 19.6]
+at = [264.686, 7.1289, 11.6]
 
 [entity.Sprite]
 order = -20
 image = "fx/fog"
-wide = 40.4024
+wide = 33.3462
 color = [0.18, 0.1, 0.3]
 alpha = 0.42
 lit = 0.0
@@ -10238,12 +10629,12 @@ land = "hall"
 [[entity]]
 id = "hall-fog-12"
 name = "hall-fog-12"
-at = [362.6485, 8.329, 19.6]
+at = [280.7962, 6.8108, 11.6]
 
 [entity.Sprite]
 order = -20
 image = "fx/fog"
-wide = 29.3142
+wide = 31.6065
 color = [0.18, 0.1, 0.3]
 alpha = 0.42
 lit = 0.0
@@ -10255,12 +10646,12 @@ land = "hall"
 [[entity]]
 id = "hall-fog-13"
 name = "hall-fog-13"
-at = [379.4794, 7.5892, 19.6]
+at = [302.6722, 7.8871, 11.6]
 
 [entity.Sprite]
 order = -20
 image = "fx/fog"
-wide = 27.7388
+wide = 43.1241
 color = [0.18, 0.1, 0.3]
 alpha = 0.42
 lit = 0.0
@@ -10270,110 +10661,14 @@ haze = 0.0
 land = "hall"
 
 [[entity]]
-id = "hall-trunk-22"
-name = "hall-trunk-22"
-at = [258.9827, 1.5, 13.5597]
-
-[entity.Sprite]
-order = -20
-image = "back/drown_trunk2"
-dots = 53.433
-pivot_y = 0.0
-mirror = false
-lit = 0.95
-
-[entity.Back]
-land = "hall"
-
-[[entity]]
-id = "hall-trunk-23"
-name = "hall-trunk-23"
-at = [278.7068, 1.5, 13.0367]
-
-[entity.Sprite]
-order = -20
-image = "back/drown_trunk2"
-dots = 62.447
-pivot_y = 0.0
-mirror = false
-lit = 0.95
-
-[entity.Back]
-land = "hall"
-
-[[entity]]
-id = "hall-trunk-24"
-name = "hall-trunk-24"
-at = [298.0618, 1.5, 16.0194]
-
-[entity.Sprite]
-order = -20
-image = "back/drown_trunk1"
-dots = 60.7021
-pivot_y = 0.0
-mirror = false
-lit = 0.95
-
-[entity.Back]
-land = "hall"
-
-[[entity]]
-id = "hall-trunk-25"
-name = "hall-trunk-25"
-at = [326.0771, 1.5, 13.4116]
-
-[entity.Sprite]
-order = -20
-image = "back/drown_trunk1"
-dots = 58.7539
-pivot_y = 0.0
-mirror = true
-lit = 0.95
-
-[entity.Back]
-land = "hall"
-
-[[entity]]
-id = "hall-trunk-26"
-name = "hall-trunk-26"
-at = [345.4634, 1.5, 13.503]
-
-[entity.Sprite]
-order = -20
-image = "back/drown_trunk1"
-dots = 66.8442
-pivot_y = 0.0
-mirror = true
-lit = 0.95
-
-[entity.Back]
-land = "hall"
-
-[[entity]]
-id = "hall-trunk-27"
-name = "hall-trunk-27"
-at = [364.4286, 1.5, 15.4295]
-
-[entity.Sprite]
-order = -20
-image = "back/drown_trunk2"
-dots = 55.5434
-pivot_y = 0.0
-mirror = true
-lit = 0.95
-
-[entity.Back]
-land = "hall"
-
-[[entity]]
 id = "hall-fog-14"
 name = "hall-fog-14"
-at = [274.028, 8.1209, 11.6]
+at = [326.1721, 7.4661, 11.6]
 
 [entity.Sprite]
 order = -20
 image = "fx/fog"
-wide = 33.8731
+wide = 27.8523
 color = [0.18, 0.1, 0.3]
 alpha = 0.42
 lit = 0.0
@@ -10385,63 +10680,12 @@ land = "hall"
 [[entity]]
 id = "hall-fog-15"
 name = "hall-fog-15"
-at = [290.2171, 7.9674, 11.6]
+at = [346.0914, 7.8105, 11.6]
 
 [entity.Sprite]
 order = -20
 image = "fx/fog"
-wide = 30.2865
-color = [0.18, 0.1, 0.3]
-alpha = 0.42
-lit = 0.0
-haze = 0.0
-
-[entity.Back]
-land = "hall"
-
-[[entity]]
-id = "hall-fog-16"
-name = "hall-fog-16"
-at = [311.048, 7.4575, 11.6]
-
-[entity.Sprite]
-order = -20
-image = "fx/fog"
-wide = 36.1737
-color = [0.18, 0.1, 0.3]
-alpha = 0.42
-lit = 0.0
-haze = 0.0
-
-[entity.Back]
-land = "hall"
-
-[[entity]]
-id = "hall-fog-17"
-name = "hall-fog-17"
-at = [335.2992, 8.139, 11.6]
-
-[entity.Sprite]
-order = -20
-image = "fx/fog"
-wide = 29.3447
-color = [0.18, 0.1, 0.3]
-alpha = 0.42
-lit = 0.0
-haze = 0.0
-
-[entity.Back]
-land = "hall"
-
-[[entity]]
-id = "hall-fog-18"
-name = "hall-fog-18"
-at = [357.4178, 7.7769, 11.6]
-
-[entity.Sprite]
-order = -20
-image = "fx/fog"
-wide = 26.6815
+wide = 29.9873
 color = [0.18, 0.1, 0.3]
 alpha = 0.42
 lit = 0.0
@@ -10453,14 +10697,14 @@ land = "hall"
 [[entity]]
 id = "hall-arch"
 name = "hall-arch"
-at = [282.1032, 5.0, 9.7951]
+at = [281.7767, 5.0, 9.0726]
 
 [entity.Sprite]
 order = -20
 image = "back/drown_arch"
-dots = 84.7329
+dots = 76.0521
 pivot_y = 0.0
-mirror = true
+mirror = false
 
 [entity.Back]
 land = "hall"
@@ -10468,12 +10712,12 @@ land = "hall"
 [[entity]]
 id = "hall-arch-2"
 name = "hall-arch-2"
-at = [321.3285, 5.0, 8.2025]
+at = [313.5045, 5.0, 9.6967]
 
 [entity.Sprite]
 order = -20
 image = "back/drown_arch"
-dots = 93.4482
+dots = 83.5696
 pivot_y = 0.0
 mirror = true
 
@@ -10483,42 +10727,12 @@ land = "hall"
 [[entity]]
 id = "hall-crag"
 name = "hall-crag"
-at = [277.4408, 3.6, 5.6118]
+at = [280.7217, 3.6, 5.781]
 
 [entity.Sprite]
 order = -20
 image = "back/drown_crag"
-dots = 78.9874
-pivot_y = 0.0
-mirror = false
-
-[entity.Back]
-land = "hall"
-
-[[entity]]
-id = "hall-crag-2"
-name = "hall-crag-2"
-at = [300.7116, 3.6, 6.1078]
-
-[entity.Sprite]
-order = -20
-image = "back/drown_crag"
-dots = 85.2183
-pivot_y = 0.0
-mirror = false
-
-[entity.Back]
-land = "hall"
-
-[[entity]]
-id = "hall-crag-3"
-name = "hall-crag-3"
-at = [327.9329, 3.6, 6.9791]
-
-[entity.Sprite]
-order = -20
-image = "back/drown_crag"
-dots = 92.9467
+dots = 86.0514
 pivot_y = 0.0
 mirror = true
 
@@ -10526,16 +10740,31 @@ mirror = true
 land = "hall"
 
 [[entity]]
-id = "hall-crag-4"
-name = "hall-crag-4"
-at = [350.6292, 3.6, 6.3787]
+id = "hall-crag-2"
+name = "hall-crag-2"
+at = [303.7004, 3.6, 6.769]
 
 [entity.Sprite]
 order = -20
 image = "back/drown_crag"
-dots = 93.5186
+dots = 81.7163
 pivot_y = 0.0
-mirror = false
+mirror = true
+
+[entity.Back]
+land = "hall"
+
+[[entity]]
+id = "hall-crag-3"
+name = "hall-crag-3"
+at = [326.738, 3.6, 5.4606]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_crag"
+dots = 91.0327
+pivot_y = 0.0
+mirror = true
 
 [entity.Back]
 land = "hall"
@@ -10543,16 +10772,16 @@ land = "hall"
 [[entity]]
 id = "hall-ray"
 name = "hall-ray"
-at = [277.6453, 21.0, 5.563]
+at = [277.9624, 21.0, 9.4821]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 5.8513
-tall = 16.8581
+wide = 5.9789
+tall = 15.7807
 pivot_y = 1.0
 color = [0.72, 0.55, 1.0]
-alpha = 0.1601
+alpha = 0.1863
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -10563,16 +10792,16 @@ land = "hall"
 [[entity]]
 id = "hall-ray-2"
 name = "hall-ray-2"
-at = [281.7146, 21.0, 10.6511]
+at = [282.5585, 21.0, 5.4014]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 5.4464
-tall = 16.0594
+wide = 4.5294
+tall = 14.1975
 pivot_y = 1.0
 color = [0.72, 0.55, 1.0]
-alpha = 0.3687
+alpha = 0.2698
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -10583,16 +10812,16 @@ land = "hall"
 [[entity]]
 id = "hall-ray-3"
 name = "hall-ray-3"
-at = [294.9069, 21.0, 10.1109]
+at = [289.1591, 21.0, 7.4236]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 6.3257
-tall = 17.3019
+wide = 5.4437
+tall = 15.5022
 pivot_y = 1.0
 color = [0.72, 0.55, 1.0]
-alpha = 0.4073
+alpha = 0.3042
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -10603,16 +10832,16 @@ land = "hall"
 [[entity]]
 id = "hall-ray-4"
 name = "hall-ray-4"
-at = [296.386, 21.0, 11.7102]
+at = [303.801, 21.0, 3.5347]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 4.2504
-tall = 14.5719
+wide = 5.9681
+tall = 14.3388
 pivot_y = 1.0
 color = [0.72, 0.55, 1.0]
-alpha = 0.2418
+alpha = 0.319
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -10623,16 +10852,16 @@ land = "hall"
 [[entity]]
 id = "hall-ray-5"
 name = "hall-ray-5"
-at = [305.3128, 21.0, 11.5395]
+at = [310.6065, 21.0, 6.2906]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 5.9484
-tall = 17.1928
+wide = 5.0252
+tall = 15.8513
 pivot_y = 1.0
 color = [0.72, 0.55, 1.0]
-alpha = 0.4043
+alpha = 0.3458
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -10643,16 +10872,16 @@ land = "hall"
 [[entity]]
 id = "hall-ray-6"
 name = "hall-ray-6"
-at = [317.2558, 21.0, 8.528]
+at = [315.0052, 21.0, 3.7522]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 7.8176
-tall = 15.2876
+wide = 7.0604
+tall = 15.4464
 pivot_y = 1.0
 color = [0.72, 0.55, 1.0]
-alpha = 0.3701
+alpha = 0.2939
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -10663,76 +10892,16 @@ land = "hall"
 [[entity]]
 id = "hall-ray-7"
 name = "hall-ray-7"
-at = [321.7755, 21.0, 5.6178]
+at = [327.7628, 21.0, 12.3985]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 6.123
-tall = 16.7327
+wide = 6.8444
+tall = 16.3257
 pivot_y = 1.0
 color = [0.72, 0.55, 1.0]
-alpha = 0.378
-add = 1.0
-lit = 0.0
-haze = 0.15
-
-[entity.Back]
-land = "hall"
-
-[[entity]]
-id = "hall-ray-8"
-name = "hall-ray-8"
-at = [331.0635, 21.0, 12.3991]
-
-[entity.Sprite]
-order = -20
-image = "fx/ray"
-wide = 7.1533
-tall = 16.1571
-pivot_y = 1.0
-color = [0.72, 0.55, 1.0]
-alpha = 0.3045
-add = 1.0
-lit = 0.0
-haze = 0.15
-
-[entity.Back]
-land = "hall"
-
-[[entity]]
-id = "hall-ray-9"
-name = "hall-ray-9"
-at = [339.338, 21.0, 8.7603]
-
-[entity.Sprite]
-order = -20
-image = "fx/ray"
-wide = 5.4928
-tall = 15.0289
-pivot_y = 1.0
-color = [0.72, 0.55, 1.0]
-alpha = 0.2366
-add = 1.0
-lit = 0.0
-haze = 0.15
-
-[entity.Back]
-land = "hall"
-
-[[entity]]
-id = "hall-ray-10"
-name = "hall-ray-10"
-at = [352.5125, 21.0, 11.8894]
-
-[entity.Sprite]
-order = -20
-image = "fx/ray"
-wide = 7.4079
-tall = 16.6056
-pivot_y = 1.0
-color = [0.72, 0.55, 1.0]
-alpha = 0.3906
+alpha = 0.3746
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -10743,14 +10912,321 @@ land = "hall"
 [[entity]]
 id = "land-hall"
 name = "land-hall"
-at = [327.25, 15.0, 0.0]
+at = [304.95, 15.0, 0.0]
 
 [entity.Lens]
 
 [entity.Land]
 name = "hall"
-wide = 89.5
+wide = 44.9
 tall = 50.0
+
+[[entity]]
+id = "land-dawn"
+name = "land-dawn"
+at = [353.7, 15.0, 0.0]
+
+[entity.Lens]
+
+[entity.Land]
+name = "dawn"
+wide = 52.6
+tall = 50.0
+
+[[entity]]
+id = "dawn-far"
+name = "dawn-far"
+at = [240.0, 14.0, 60.0]
+
+[entity.Sprite]
+order = -20
+image = "back/dawn_far"
+wide = 113.8
+lit = 0.0
+haze = 0.0
+mirror = false
+
+[entity.Back]
+land = "dawn"
+
+[[entity]]
+id = "dawn-far-2"
+name = "dawn-far-2"
+at = [353.5, 14.0, 60.0]
+
+[entity.Sprite]
+order = -20
+image = "back/dawn_far"
+wide = 113.8
+lit = 0.0
+haze = 0.0
+mirror = true
+
+[entity.Back]
+land = "dawn"
+
+[[entity]]
+id = "dawn-far-3"
+name = "dawn-far-3"
+at = [467.0, 14.0, 60.0]
+
+[entity.Sprite]
+order = -20
+image = "back/dawn_far"
+wide = 113.8
+lit = 0.0
+haze = 0.0
+mirror = false
+
+[entity.Back]
+land = "dawn"
+
+[[entity]]
+id = "dawn-tree"
+name = "dawn-tree"
+at = [326.0, -1.2, 22.0]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 41.3333
+pivot_y = 0.0
+mirror = false
+color = [1.0, 0.86, 0.72]
+
+[entity.Back]
+land = "dawn"
+
+[[entity]]
+id = "dawn-tree-2"
+name = "dawn-tree-2"
+at = [339.0, -1.6, 26.0]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 36.4706
+pivot_y = 0.0
+mirror = true
+color = [1.0, 0.86, 0.72]
+
+[entity.Back]
+land = "dawn"
+
+[[entity]]
+id = "dawn-tree-3"
+name = "dawn-tree-3"
+at = [352.0, -1.0, 20.0]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 47.6923
+pivot_y = 0.0
+mirror = false
+color = [1.0, 0.86, 0.72]
+
+[entity.Back]
+land = "dawn"
+
+[[entity]]
+id = "dawn-tree-4"
+name = "dawn-tree-4"
+at = [366.0, -1.5, 25.0]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 38.75
+pivot_y = 0.0
+mirror = true
+color = [1.0, 0.86, 0.72]
+
+[entity.Back]
+land = "dawn"
+
+[[entity]]
+id = "dawn-tree-5"
+name = "dawn-tree-5"
+at = [333.0, -0.2, 12.0]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk2"
+dots = 62.0
+pivot_y = 0.0
+mirror = true
+color = [1.0, 0.86, 0.72]
+
+[entity.Back]
+land = "dawn"
+
+[[entity]]
+id = "dawn-tree-6"
+name = "dawn-tree-6"
+at = [358.0, -0.1, 11.0]
+
+[entity.Sprite]
+order = -20
+image = "back/root_trunk1"
+dots = 59.0476
+pivot_y = 0.0
+mirror = false
+color = [1.0, 0.86, 0.72]
+
+[entity.Back]
+land = "dawn"
+
+[[entity]]
+id = "dawn-mist"
+name = "dawn-mist"
+at = [334.0, 6.5, 16.0]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 30.0
+color = [1.0, 0.82, 0.62]
+alpha = 0.5
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "dawn"
+
+[[entity]]
+id = "dawn-mist-2"
+name = "dawn-mist-2"
+at = [350.0, 6.5, 14.0]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 34.0
+color = [1.0, 0.82, 0.62]
+alpha = 0.5
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "dawn"
+
+[[entity]]
+id = "dawn-mist-3"
+name = "dawn-mist-3"
+at = [366.0, 6.5, 18.0]
+
+[entity.Sprite]
+order = -20
+image = "fx/fog"
+wide = 30.0
+color = [1.0, 0.82, 0.62]
+alpha = 0.5
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "dawn"
+
+[[entity]]
+id = "dawn-ray"
+name = "dawn-ray"
+at = [331.0, 22.0, 5.0]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 7.0
+tall = 18.0
+pivot_y = 1.0
+color = [1.0, 0.86, 0.56]
+alpha = 0.5
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "dawn"
+
+[[entity]]
+id = "dawn-ray-2"
+name = "dawn-ray-2"
+at = [338.0, 22.0, 9.0]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 7.0
+tall = 18.0
+pivot_y = 1.0
+color = [1.0, 0.86, 0.56]
+alpha = 0.6
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "dawn"
+
+[[entity]]
+id = "dawn-ray-3"
+name = "dawn-ray-3"
+at = [345.0, 22.0, 4.0]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 7.0
+tall = 18.0
+pivot_y = 1.0
+color = [1.0, 0.86, 0.56]
+alpha = 0.5
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "dawn"
+
+[[entity]]
+id = "dawn-ray-4"
+name = "dawn-ray-4"
+at = [353.0, 22.0, 8.0]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 7.0
+tall = 18.0
+pivot_y = 1.0
+color = [1.0, 0.86, 0.56]
+alpha = 0.6
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "dawn"
+
+[[entity]]
+id = "dawn-ray-5"
+name = "dawn-ray-5"
+at = [361.0, 22.0, 5.0]
+
+[entity.Sprite]
+order = -20
+image = "fx/ray"
+wide = 7.0
+tall = 18.0
+pivot_y = 1.0
+color = [1.0, 0.86, 0.56]
+alpha = 0.5
+add = 1.0
+lit = 0.0
+haze = 0.0
+
+[entity.Back]
+land = "dawn"
 
 [[entity]]
 id = "frame-6"
@@ -10803,6 +11279,26 @@ lip = 0.3
 inside = [0.5, 0.55, 0.62]
 
 [entity.Body]
+
+[[entity]]
+id = "morning"
+name = "morning"
+at = [0.0, 0.0, 0.0]
+
+[entity.Bank]
+points = [328.2, 7.44, 334.0, 7.47, 342.0, 8.02, 350.0, 8.62, 358.0, 9.02, 371.0, 9.4, 371.0, 5.44, 328.2, 5.44]
+fill = "ground/root_in"
+top = "ground/root_top"
+side = "ground/root_side"
+dots = 110.0
+lip = 0.3
+inside = [0.5, 0.55, 0.62]
+grows = ["flora/root_grass1", "flora/root_grass2", "flora/root_grass3", "flora/root_grass4", "flora/root_grass1", "flora/root_grass2", "flora/root_fern2"]
+every = 0.42
+vary = 0.45
+sway = 0.09
+spread = 0.35
+order = 1
 
 [[entity]]
 id = "rest-hall"
@@ -10917,7 +11413,7 @@ name = "hallroof"
 at = [0.0, 0.0, 0.0]
 
 [entity.Bank]
-points = [281.0, 26.6, 372.0, 26.6, 372.0, 18.2, 352.0, 17.6, 338.0, 18.4, 327.4, 17.0, 326.4, 12.4, 324.6, 12.4, 323.4, 17.6, 312.0, 18.6, 301.6, 17.4, 300.4, 12.4, 299.2, 12.6, 298.4, 17.0, 290.0, 17.6, 281.0, 18.4]
+points = [281.0, 30.0, 328.4, 30.0, 328.4, 22.0, 327.2, 14.0, 326.4, 12.4, 324.6, 12.4, 323.4, 17.6, 312.0, 18.6, 301.6, 17.4, 300.4, 12.4, 299.2, 12.6, 298.4, 17.0, 290.0, 17.6, 281.0, 18.4]
 fill = "ground/root_in"
 top = "ground/root_top"
 side = "ground/root_side"

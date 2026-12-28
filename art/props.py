@@ -152,17 +152,28 @@ def bricks():
         if row == 0:
             o = curve([(x0 - 2, y0 - 2), (x0 + 24, y0 + 9), (x0 + 48, y0 + 5), (x0 + 72, y0 + 10), (x0 + n + 2, y0 - 2)], False)
             s.solid(np.concatenate([[(x0, y0)], [(x0 + q, y0 + 9 + 3 * math.sin(q / n * 12.566)) for q in range(0, n + 1, 6)], [(x0 + n, y0)]]).astype(float), [hexc(c) for c in KINDS["kiln"]["moss"]], round_=6, brush=1, rough=0.2, seed=t, tone=0.12)
-        if row == 1 and t % across in (2, 5):
-            for q in range(3):
-                p = [(x0 + r.uniform(20, 76), y0 + r.uniform(10, 40))]
-                for z in range(3):
-                    p.append((p[-1][0] + r.uniform(-20, 20), p[-1][1] + r.uniform(8, 20)))
-                o = stroke(p, 6, (1, 0.3))
-                m = fill(s.h, s.w, o)
-                s.lay(m, HOT, 2.0, 0.9)
-                s.glow = np.maximum(s.glow, nd.gaussian_filter(m, 4) * 0.8)
     s.a[:] = 1
-    s.save("ground/bricks", glow=True)
+    s.save("ground/bricks")
+    for n in range(3):
+        c = Sheet(420, 260)
+        q = rng(90 + n)
+        lines = []
+        for k in range(3):
+            p = [(210 + q.normal() * 20, 130 + q.normal() * 12)]
+            a = k * 2.1 + q.normal() * 0.5
+            for z in range(6):
+                a += q.normal() * 0.45
+                p.append((p[-1][0] + math.cos(a) * 34, p[-1][1] + math.sin(a) * 20))
+                if z == 2:
+                    b = a + q.choice([-0.9, 0.9])
+                    lines.append(stroke([p[-1], (p[-1][0] + math.cos(b) * 30, p[-1][1] + math.sin(b) * 20), (p[-1][0] + math.cos(b) * 62, p[-1][1] + math.sin(b) * 40)], 5, (1, 0.1)))
+            lines.append(stroke(p, 9, (1, 0.1)))
+        m = fill(c.h, c.w, lines)
+        soft = nd.gaussian_filter(m, 11)
+        c.rgb[:] = hexc("#ff5a18")
+        c.a = np.clip(soft * 1.3, 0, 1) * 0.7
+        c.lay(m, ramp(nd.gaussian_filter(m, 2), [hexc("#ff6a1c"), hexc("#ffb04a"), hexc("#fff0b8")]))
+        c.save(f"props/crack{n + 1}", normal=False, glow=False)
 
 
 def arc():

@@ -122,21 +122,21 @@ impl Screen._title(panel: Panel, s: float) {
     }
     a = min(1.0, tale.shown * 1.1) * min(1.0, max(0.0, (5.0 - tale.shown) * 0.9));
     x = panel.width / 2.0;
-    y = panel.height * 0.27;
-    panel.text(tale.title, x, y, 58.0 * s, tone(0xfff3dcff, a), "center");
-    (w, _) = panel.measure(tale.title, 58.0 * s);
+    y = panel.height * 0.15;
+    panel.text(tale.title, x, y, 50.0 * s, tone(0xfff3dcff, a), "center");
+    (w, _) = panel.measure(tale.title, 50.0 * s);
     line = (w * 0.5 + 40.0 * s) * min(1.0, tale.shown * 0.9);
     panel.canvas.line(
         x - line,
-        y + 74.0 * s,
+        y + 66.0 * s,
         x + line,
-        y + 74.0 * s,
+        y + 66.0 * s,
         1.6 * s,
         tone(0xffc878ff, a * 0.9),
     );
     if tale.under {
         panel.text(
-            tale.under, x, y + 86.0 * s, 22.0 * s, tone(0xe6d8c4ff, a), "center"
+            tale.under, x, y + 80.0 * s, 25.0 * s, tone(0xe6d8c4ff, a), "center"
         );
     }
 }
