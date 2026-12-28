@@ -80,27 +80,30 @@ def mite():
     s.save("foes/mite_shell")
     s = Sheet(96, 84)
     s.solid(circle(46, 44, 38, 33), SOOT, round_=26, brush=1, rough=0.05, up=0.5, tone=0.04)
-    s.solid(stroke([(66, 60), (84, 66), (90, 78)], 9, (1, 0.2)), SOOT[1:], round_=4, brush=0, rough=0)
-    s.solid(stroke([(52, 66), (66, 76), (66, 83)], 8, (1, 0.2)), SOOT[1:], round_=4, brush=0, rough=0)
+    s.solid(stroke([(58, 60), (86, 58), (92, 80)], 13, (1, 0.12)), [SOOT[2], SOOT[3], RIM], round_=4, brush=0, rough=0)
+    s.solid(stroke([(40, 66), (62, 68), (68, 83)], 11, (1, 0.12)), [SOOT[2], SOOT[3], RIM], round_=4, brush=0, rough=0)
     s.light_rim(RIM, 0.95, (-0.4, -0.9), 2.4)
-    eye(s, 60, 38, 12.5, ry=14.5)
-    eye(s, 36, 35, 8, ry=10)
+    eye(s, 62, 40, 13, ry=13)
+    eye(s, 36, 38, 8, ry=8)
+    for x, y, rr in ((66, 41, 5.0), (39, 39, 3.2)):
+        s.lay(fill(s.h, s.w, circle(x, y, rr * 0.6, rr * 1.7)), SOOT[0])
+    s.solid(np.array([(20, 22), (44, 26), (82, 34), (80, 26), (50, 14), (26, 12)], float), SOOT, round_=6, brush=1, rough=0, tone=0.1)
     s.save("foes/mite_head", glow=True)
     s = Sheet(34, 74)
     s.solid(stroke([(16, 5), (22, 34), (12, 68)], 13, (1, 0.35)), SOOT, round_=6, brush=0, rough=0, tone=0.08)
     s.light_rim(RIM, 0.75, (-0.8, -0.4), 1.8)
     s.save("foes/mite_leg")
     d = Doll("foes/mite", 190)
-    d.bone("root", "", 0, 0).bone("body", "root", 0, 40).bone("head", "body", 78, 4)
-    for k, x in enumerate((-56, -18, 22, 56)):
-        d.bone(f"leg{k}", "body", x, 0)
+    d.bone("root", "", 0, 0).bone("body", "root", 0, 58).bone("head", "body", 80, 2)
+    for k, x in enumerate((-66, -26, 26, 62)):
+        d.bone(f"leg{k}", "body", x, 6, (-16, -5, 6, 16)[k])
     for k in (1, 3):
         d.part(f"far{k}", f"leg{k}", "foes/mite_leg", pivot=(0.5, 0.93), tint="[0.55, 0.55, 0.6]")
     d.part("head", "head", "foes/mite_head", pivot=(0.35, 0.5))
-    d.part("shell", "body", "foes/mite_shell", (0, 30))
+    d.part("shell", "body", "foes/mite_shell", (0, 34))
     for k in (0, 2):
         d.part(f"near{k}", f"leg{k}", "foes/mite_leg", pivot=(0.5, 0.93))
-    d.box("body", "body", (-96, -36, 200, 128))
+    d.box("body", "body", (-96, -54, 200, 146))
     w = {f"leg{k}": [(0, 30 if k % 2 else -30), (0.15, -30 if k % 2 else 30)] for k in range(4)}
     d.clip("walk", 0.3, turn=dict(head=[(0, 4), (0.15, -4)], body=[(0, 2), (0.15, -2)], **w), move=dict(body=[(0, 0, 0), (0.15, 0, 7)]))
     d.clip("windup", 0.42, False, "smooth", turn=dict(body=[(0, 0), (0.42, 16)], head=[(0, 0), (0.42, 24)]), move=dict(body=[(0, 0, 0), (0.42, -22, 6)]))
@@ -292,13 +295,19 @@ def cinder():
 def snuffer():
     """The Snuffer: a tower of cloth under a great brass cone, and the long staff that puts lights out."""
     s = Sheet(560, 660)
-    hem = [(24, 640), (90, 656), (150, 632), (220, 658), (290, 634), (360, 657), (430, 632), (490, 654), (540, 636)]
+    r = rng(77)
+    hem = [(18, 612)] + [(18 + 524 * q / 26 + r.normal() * 5, (650 + r.uniform(-8, 9)) if q % 2 else (598 + r.uniform(-30, 26))) for q in range(1, 26)] + [(544, 610)]
     o = np.concatenate([curve([(228, 14), (176, 110), (120, 300), (60, 520), hem[0]], False), np.array(hem[1:-1], float), curve([hem[-1], (490, 500), (430, 290), (380, 110), (334, 14)], False)])
     s.solid(o, ROBE, light=(-0.6, -0.6), round_=120, rough=0.12, grain=90, seed=19, brush=4, up=0.35)
     for (x0, x1, w) in [(240, 110, 22), (262, 190, 18), (284, 276, 24), (304, 360, 18), (322, 450, 22), (250, 60, 14), (326, 510, 14)]:
         f = lambda v: math.sin(math.pi * min(1, v + 0.04))
         strokes(s, [stroke([(x0, 60), ((x0 + x1) / 2 + 6, 320), (x1, 640)], w, f)], [ROBE[0]], 5)
         strokes(s, [stroke([(x0 - 14, 80), ((x0 + x1) / 2 - 12, 320), (x1 - 18, 630)], w * 0.45, f)], [mix(ROBE[2], ROBE[3], 0.6)], 9)
+    for q in range(7):
+        x, y = 90 + q * 62 + r.normal() * 16, r.uniform(470, 585)
+        tear = curve([(x, y - 46), (x + 9, y), (x + 5, y + 34), (x - 7, y + 26), (x - 9, y - 4)])
+        s.lay(fill(s.h, s.w, tear), ROBE[0] * 0.5)
+        strokes(s, [stroke([(x - 11, y - 4), (x - 7, y + 28)], 3, (0.6, 0.6))], [ROBE[3]], 2)
     for y, a in ((210, 1.0), (236, 0.7)):
         strokes(s, [stroke([(150, y), (280, y + 34), (408, y)], 15 * a, (1, 1))], [BRASS[2] * a], 10)
     s.solid(circle(280, 246, 26), BRASS, round_=16, brush=1, rough=0)
@@ -351,7 +360,7 @@ def snuffer():
     b = dict(robe=[(0, -1.5), (1.4, 1.5)], head=[(0, 2), (1.4, -3)], arm_a=[(0, 14), (1.4, 18)], arm_b=[(0, -12), (1.4, -8)], staff=[(0, 70), (1.4, 72)])
     d.clip("idle", 2.8, turn=b, move=dict(robe=[(0, 0, 10), (1.4, 0, 34)]))
     d.clip("lift", 0.62, False, "smooth", turn=dict(robe=[(0, 0), (0.62, 9)], head=[(0, 0), (0.62, 10)], arm_a=[(0, 14), (0.62, 164)], staff=[(0, 70), (0.62, 0)], arm_b=[(0, -10), (0.62, -40)]), move=dict(robe=[(0, 0, 20), (0.62, -30, 52)]))
-    d.clip("slam", 0.75, False, "smooth", marks=dict(land=[0.09]), turn=dict(robe=[(0, 9), (0.09, -20), (0.55, -18), (0.75, 0)], head=[(0, 6), (0.09, 14), (0.75, 0)], arm_a=[(0, 164), (0.09, 62), (0.55, 60), (0.75, 14)], staff=[(0, 0), (0.09, -84), (0.55, -82), (0.75, 70)], arm_b=[(0, -40), (0.09, 30), (0.75, -10)]), move=dict(robe=[(0, -30, 50), (0.09, 44, -6), (0.55, 40, 0), (0.75, 0, 10)]))
+    d.clip("slam", 0.75, False, "smooth", marks=dict(land=[0.09]), turn=dict(robe=[(0, 9), (0.09, -20), (0.55, -18), (0.75, 0)], head=[(0, 6), (0.09, 14), (0.75, 0)], arm_a=[(0, 164), (0.09, 62), (0.55, 60), (0.75, 14)], staff=[(0, 0), (0.09, -58), (0.55, -58), (0.75, 70)], arm_b=[(0, -40), (0.09, 30), (0.75, -10)]), move=dict(robe=[(0, -30, 50), (0.09, 44, -6), (0.55, 40, 0), (0.75, 0, 10)]))
     d.clip("draw", 0.55, False, "smooth", turn=dict(robe=[(0, 0), (0.55, 12)], head=[(0, 0), (0.55, -8)], arm_a=[(0, 14), (0.55, -84)], staff=[(0, 70), (0.55, 76)], arm_b=[(0, -10), (0.55, 20)]), move=dict(robe=[(0, 0, 20), (0.55, -40, 0)]))
     d.clip("sweep", 0.6, False, "smooth", turn=dict(robe=[(0, 12), (0.12, -16), (0.42, -14), (0.6, 0)], head=[(0, 0), (0.12, 12), (0.6, 0)], arm_a=[(0, -84), (0.12, 76), (0.42, 82), (0.6, 14)], staff=[(0, 60), (0.12, -70), (0.42, -74), (0.6, 70)], arm_b=[(0, 20), (0.12, -40), (0.6, -10)]), move=dict(robe=[(0, -40, 0), (0.12, 60, 0), (0.6, 0, 10)]))
     d.clip("call", 1.3, False, "smooth", marks=dict(call=[0.6]), turn=dict(robe=[(0, 0), (0.5, 4), (1.3, 0)], head=[(0, 0), (0.5, 20), (1.0, 18), (1.3, 0)], arm_a=[(0, 14), (0.5, 120), (1.0, 124), (1.3, 14)], arm_b=[(0, -10), (0.5, -128), (1.0, -132), (1.3, -10)], staff=[(0, 70), (0.5, -10), (1.0, -8), (1.3, 70)]), move=dict(robe=[(0, 0, 10), (0.5, 0, 70), (1.3, 0, 10)]))

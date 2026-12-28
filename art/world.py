@@ -70,7 +70,7 @@ def bank(s, id, kind, points, z=0.0, solid=True, grows=True, art=True, **more):
 KIND_AIR = {
     "root": dict(ray=[0.62, 1.0, 0.85], fog=[0.24, 0.47, 0.50], mote=[0.75, 1.0, 0.8], lamp=[0.45, 0.85, 1.0]),
     "drown": dict(ray=[0.55, 0.72, 1.0], fog=[0.14, 0.22, 0.50], mote=[0.6, 0.8, 1.0], lamp=[0.72, 0.5, 1.0]),
-    "kiln": dict(ray=[1.0, 0.5, 0.25], fog=[0.40, 0.14, 0.08], mote=[1.0, 0.55, 0.2], lamp=[1.0, 0.55, 0.2]),
+    "kiln": dict(ray=[1.0, 0.55, 0.36], fog=[0.27, 0.13, 0.22], mote=[1.0, 0.55, 0.2], lamp=[1.0, 0.55, 0.2]),
     "hall": dict(ray=[0.72, 0.55, 1.0], fog=[0.18, 0.10, 0.30], mote=[0.8, 0.6, 1.0], lamp=[0.8, 0.5, 1.0]),
 }
 
@@ -100,9 +100,9 @@ class World(Scene):
             hi = mid + ((x1 - x0) / 2 + 12 * (13 + z) / 13)
             x = lo + r.uniform(0, step)
             while x < hi:
-                name = ["trunk1", "trunk2"][int(r.integers(0, 2))]
+                name = f"trunk{int(r.integers(1, 5 if art == 'root' else 3))}"
                 sz = size * r.uniform(0.85, 1.2)
-                self.back(land, f"{land}-trunk", (x, y - 5.0 - z * 0.10, z0 + r.uniform(-2, 2)), image=f"back/{art}_{name}", dots=62.0 / sz, pivot_y=0.0, mirror=bool(r.integers(0, 2)), lit=0.95)
+                self.back(land, f"{land}-trunk", (x, y - 5.0 - z * 0.10, z0 + r.uniform(-2, 2)), image=f"back/{art}_{name}", dots=62.0 / sz, pivot_y=0.0, mirror=bool(r.integers(0, 2)), lit=0.95, color=[0.74, 0.68, 0.98] if land == "kiln" else [1.0, 1.0, 1.0])
                 x += step * r.uniform(0.7, 1.35) / density
             x = lo + r.uniform(0, 30)
             while x < hi:
@@ -124,6 +124,16 @@ class World(Scene):
     def ground(self, id, kind, line, deep=12.0, **more):
         a, b = line[0], line[-1]
         low = min(p[1] for p in line) - deep
+        if deep >= 5 and b[0] - a[0] > 9 and more.get("solid", True):
+            r = rng(int(a[0] * 13) % 9999)
+            x = a[0] + r.uniform(2.6, 5.0)
+            while x < b[0] - 2.6:
+                near = [(p, q) for p, q in zip(line, line[1:]) if p[0] <= x <= q[0]]
+                if near and abs(near[0][1][1] - near[0][0][1]) < 0.34 * (near[0][1][0] - near[0][0][0]):
+                    (p, q) = near[0]
+                    y = p[1] + (q[1] - p[1]) * (x - p[0]) / max(0.01, q[0] - p[0])
+                    self.add("relic", (x, y - r.uniform(1.35, 1.85), more.get("z", 0.0) - 0.012), Sprite=dict(image=f"ground/{kind}_relic{int(r.integers(1, 5))}", dots=r.uniform(120, 165), mirror=bool(r.integers(0, 2)), order=1), turn=(0.0, 0.0, r.uniform(-24, 24)))
+                x += r.uniform(5.5, 10.0)
         return bank(self, id, kind, list(line) + [(b[0], low), (a[0], low)], **more)
 
     def roof(self, id, kind, line, high=10.0, **more):
@@ -389,6 +399,9 @@ def kiln(s):
     s.lift("lift1", 218.0, 5.6, [(0.0, 0.0, 0.0), (0.6, 0.0, 0.0), (3.2, 3.2, 1.4), (3.8, 3.2, 1.4), (6.4, 0.0, 0.0)])
     s.foe("moth", 214.0, 9.6, 4.0)
     tiles(s, "bricks2", 223.0, 6.0, ["#" * 7] * 3 + ["#" * 20] * 6)
+    for x, y, d in [(201.6, 1.9, 140.0), (228.6, 4.5, 135.0), (234.4, 1.6, 140.0), (245.2, 7.7, 130.0), (259.5, 6.1, 135.0), (275.4, 5.0, 110.0), (281.0, 4.6, 120.0)]:
+        s.add("vent", (x, y, -0.02), Sprite=dict(image="props/vent", dots=d, shine=0.55, lit=0.7, order=2))
+        s.add("ventlight", (x, y, -0.7), Light=dict(color=[1.0, 0.42, 0.14], power=5.0, reach=3.0))
     s.jar(224.0, 6.0, 5, 2); s.foe("bulb", 227.6, 6.0)
     s.foe("cinder", 232.6, 3.0, 2.0); s.jar(234.6, 3.0, 4)
     # the high way: a tower with planks, and the third gift
@@ -397,7 +410,7 @@ def kiln(s):
     s.gift("gift-updraft", 245.0, 11.4, "updraft", "Updraft", "Leap again in the air")
     s.foe("acolyte", 240.0, 3.0, 2.0)
     s.ground("fallsoot", k, [(246.5, 3.0), (249, 2.4), (254, 2.2), (257, 2.4)], deep=8)
-    s.foe("cinder", 252.0, 2.3, 2.0); s.foe("acolyte", 255.0, 2.4, 2.0)
+    s.foe("cinder", 250.6, 2.3, 1.4); s.foe("acolyte", 255.4, 2.4, 0.9)
     s.sign(256.6, 4.0, "Leap, and leap again", 4.0)
     tiles(s, "bricks4", 257.0, 7.4, ["#####", "#####", "#####", "#####", "#####", "#####", "#####", "#####", "#####"])
     s.jar(258.0, 7.4, 6, 2)
@@ -435,8 +448,8 @@ def hall(s):
     s.region("dawn", 327.4, 380, -10, 40)
     for n in range(3):
         s.back("dawn", "dawn-far", (266 + n * 113.5, 14, 60), image="back/dawn_far", wide=113.8, lit=0.0, haze=0.0, mirror=bool(n % 2))
-    for x, z, sz, m in [(326, 22, 1.5, 0), (339, 26, 1.7, 1), (352, 20, 1.3, 0), (366, 25, 1.6, 1), (333, 12, 1.0, 1), (358, 11, 1.05, 0)]:
-        s.back("dawn", "dawn-tree", (x, 1.0 - z * 0.1, z), image=f"back/root_trunk{1 + m}", dots=62.0 / sz, pivot_y=0.0, mirror=bool(m), color=[1.0, 0.86, 0.72])
+    for x, z, sz, m in [(326, 22, 1.5, 2), (339, 26, 1.7, 3), (352, 20, 1.3, 0), (366, 25, 1.6, 2), (333, 12, 1.0, 3), (358, 11, 1.05, 1)]:
+        s.back("dawn", "dawn-tree", (x, 1.0 - z * 0.1, z), image=f"back/root_trunk{1 + m}", dots=62.0 / sz, pivot_y=0.0, mirror=bool(m % 2), color=[1.0, 0.86, 0.72])
     for x, z, w in [(334, 16, 30), (350, 14, 34), (366, 18, 30)]:
         s.back("dawn", "dawn-mist", (x, 6.5, z), image="fx/fog", wide=float(w), color=[1.0, 0.82, 0.62], alpha=0.5, lit=0.0, haze=0.0)
     for n, x in enumerate(range(328, 368, 5)):

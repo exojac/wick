@@ -55,7 +55,9 @@ impl Boss._wave(stage: Stage, x: float) {
             life=2.4,
         );
     }
-    stage.puff(stage.effect("fx/slam"), (x, self.ground + 0.1, -0.1));
+    for name in ["fx/slam", "fx/heave", "fx/turf"] {
+        stage.puff(stage.effect(name), (x, self.ground + 0.1, -0.1));
+    }
     stage.ripple((x, self.ground + 0.3, 0.0), 5.0, 0.11, 0.4);
     stage.sound("sfx/slam", volume=0.95);
     self.tale.shake = 0.7;

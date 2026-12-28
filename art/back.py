@@ -6,7 +6,7 @@ from ground import KINDS
 FAR = {
     "root": dict(deep="#0a1a2a", mid="#1d4a5c", glow="#9fe0c8", warm="#dff7d8"),
     "drown": dict(deep="#070d26", mid="#1c3272", glow="#7fb8f0", warm="#d8ecff"),
-    "kiln": dict(deep="#170a10", mid="#5a2420", glow="#ff9a4a", warm="#ffe2a8"),
+    "kiln": dict(deep="#130c1c", mid="#4c2a4a", glow="#ff9a4a", warm="#ffe2a8"),
 }
 
 
@@ -14,7 +14,7 @@ def strand(s, pts, width, pal, seed, tone=0.0, taper=(1, 0.5), rough=0.5, brush=
     s.solid(stroke(pts, width, taper, 14), pal, round_=max(6, width * 0.42), grain=44, rough=rough * 0.5, seed=seed, brush=brush, up=0.05, tone=tone, light=(-0.7, -0.35))
 
 
-def trunk(kind, name, seed, w=640, h=1500, strands=7):
+def trunk(kind, name, seed, w=640, h=1500, strands=7, hollow=False):
     """A great root that climbs out of sight, wound of many."""
     pal = [hexc(c) for c in KINDS[kind]["rock"]]
     moss = [hexc(c) for c in KINDS[kind]["moss"]]
@@ -30,12 +30,28 @@ def trunk(kind, name, seed, w=640, h=1500, strands=7):
         top = w / 2 - t * w * 0.42 * r.uniform(0.4, 1.2) + lean
         pts = [(foot, h + 30), (mix(foot, waist, 0.55), h * 0.86), (waist + r.normal() * 14, h * 0.6), (w / 2 + t * w * 0.05 + r.normal() * 22 + lean * 0.7, h * 0.36), (top, h * 0.12), (top + r.normal() * 30, -40)]
         strand(s, pts, r.uniform(66, 128), pal, seed + n, tone=-0.06 - 0.16 * abs(t) + r.uniform(-0.05, 0.05), taper=(1.0, 0.8))
+    bark = []
+    for n in range(70):
+        t, y = r.uniform(-0.46, 0.46), r.uniform(0.02, 0.92) * h
+        long = r.uniform(60, 220)
+        wide = lambda v: w * (0.10 + 0.30 * abs(v / h - 0.36) ** 1.5 * 3.0)
+        way = lambda v: w / 2 + lean * (1 - v / h) + t * 2 * wide(v)
+        bark.append(stroke([(way(y), y), (way(y + long / 2) + r.normal() * 7, y + long / 2), (way(y + long), y + long)], r.uniform(3, 9), (0.2, 0.2)))
+    strokes(s, bark, [pal[0] if n % 3 else mix(pal[2], pal[3], 0.5) for n in range(70)], 4)
+    if hollow:
+        x, y = w / 2 + lean * 0.45, h * 0.60
+        ring = [(x + 62 * math.cos(q) * (1 + 0.16 * math.sin(3 * q)), y + 118 * math.sin(q)) for q in np.linspace(0, 6.28, 15)[:-1]]
+        s.solid(curve(ring), pal[1:], round_=26, brush=3, rough=0.3, seed=seed + 5, tone=0.05)
+        s.lay(fill(h, w, curve([(x + (a - x) * 0.68, y + (b_ - y) * 0.76) for a, b_ in ring])), pal[0] * 0.55, 5.0)
     for n in range(5):
         a = r.uniform(0.1, 0.9) * h
         sd = r.choice([-1, 1])
         x = w / 2 + lean * (1 - a / h)
         lg = r.uniform(120, 250)
-        strand(s, [(x + sd * 30, a), (x + sd * lg * 0.55, a - r.uniform(10, 60)), (x + sd * lg, a + r.uniform(20, 150))], r.uniform(16, 34), pal, seed + 30 + n, taper=(1, 0.15), tone=-0.04)
+        strand(s, [(x + sd * 30, a), (x + sd * lg * 0.55, a - r.uniform(10, 60)), (x + sd * lg, a + r.uniform(-90, 130))], r.uniform(16, 34), pal, seed + 30 + n, taper=(1, 0.15), tone=-0.04)
+        for q in range(int(r.integers(1, 4))):
+            u = r.uniform(0.4, 0.85)
+            strand(s, [(x + sd * lg * u, a - 14), (x + sd * lg * (u + 0.12), a + r.uniform(-50, 40)), (x + sd * lg * (u + 0.30), a + r.uniform(-120, 90))], r.uniform(7, 14), pal, seed + 90 + n * 4 + q, taper=(1, 0.1), tone=-0.04)
     for n in range(30):
         ys, xs = np.where(s.a > 0.9)
         k = r.integers(len(ys))
@@ -44,6 +60,8 @@ def trunk(kind, name, seed, w=640, h=1500, strands=7):
         ww = r.uniform(10, 26)
         s.solid(curve([(x - ww, y), (x, y - 14), (x + ww, y), (x + ww * 0.7, y + t * 0.5), (x + r.normal() * 5, y + t), (x - ww * 0.8, y + t * 0.45)]) , moss, round_=9, seed=seed + 60 + n, ragged=6, brush=2, tone=-0.20, up=0.8)
         s.a = np.minimum(s.a, 1)
+    parts, count = nd.label(s.a > 0.05)
+    s.a[(parts > 0) & (parts != 1 + int(np.argmax(nd.sum(s.a > 0.05, parts, range(1, count + 1)))))] = 0
     faded(s)
     s.save(f"back/{name}")
 
@@ -210,6 +228,9 @@ if __name__ == "__main__":
             far(kind, b)
             trunk(kind, f"{kind}_trunk1", b + 3)
             trunk(kind, f"{kind}_trunk2", b + 4, 460, 1400, 5)
+            if kind == "root":
+                trunk(kind, "root_trunk3", b + 31, 760, 1500, 9, True)
+                trunk(kind, "root_trunk4", b + 33, 460, 1500, 4)
             arch(kind, f"{kind}_arch", b + 6)
             arch(kind, f"{kind}_arch2", b + 7, broken=True)
 

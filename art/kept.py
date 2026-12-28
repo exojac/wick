@@ -18,10 +18,18 @@ def aseprite():
         t = f / 6
         open_ = abs(math.cos(math.pi * t)) if f < 6 else (0.25, 0.16)[f - 6]
         wing = Sheet(w, h)
+        blue = [hexc(c) for c in ("#173a78", "#3f93d8", "#a4e6fb", "#f4ffff")]
         for sd in (-1, 1):
-            for (px, py, r1, r2, a) in ((20, -15, 21, 14, -0.5), (15, 12, 14, 10, 0.6)):
-                o = curve([(48 + sd * (px * open_ + math.cos(q) * r1 * open_ * math.cos(a) - math.sin(q) * r2 * math.sin(a) * open_), 42 + py + math.cos(q) * r1 * math.sin(a) + math.sin(q) * r2 * math.cos(a)) for q in np.linspace(0, 6.28, 12)[:-1]])
-                wing.solid(o, [hexc(c) for c in ("#2a6ab0", "#5fc4ee", "#c8f6ff", "#ffffff")], round_=9, brush=1, rough=0, up=0.6)
+            at = lambda q: (48 + sd * q[0] * open_, 42 + q[1])
+            for outline, veins in (
+                ([(1, 2), (12, 4), (24, 6), (27, 15), (20, 27), (15, 24), (8, 18), (3, 10)], [(22, 11), (18, 22), (10, 16)]),
+                ([(0, -4), (10, -22), (26, -35), (42, -34), (38, -22), (33, -10), (20, -1), (6, 3)], [(38, -31), (34, -18), (24, -5)]),
+            ):
+                o = curve([at(q) for q in outline])
+                wing.solid(o, blue, round_=9, brush=1, rough=0, up=0.6)
+                strokes(wing, [stroke([at((1, 0)), at((q[0] * 0.55, q[1] * 0.55 - 1)), at(q)], 1.8, (1, 0.5)) for q in veins], [blue[0]] * 3, 1)
+                ring = np.vstack([o, o[:1]])
+                strokes(wing, [stroke([tuple(v) for v in ring[::4]], 3.2, (1, 1))], [blue[0]], 1)
         body = Sheet(w, h)
         body.solid(stroke([(48, 26), (48, 44), (48, 60)], 7, lambda v: math.sin(math.pi * min(1, 0.2 + v * 0.8))), [hexc("#122038"), hexc("#2a4468"), hexc("#7fb0d8")], round_=4, brush=0, rough=0)
         for sd in (-1, 1):

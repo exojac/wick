@@ -295,6 +295,61 @@ def stacks():
     s.save("back/kiln_crag", glow=True)
 
 
+def relics():
+    """What the ground has swallowed: a shell, ribs, a stone candle with its face, a bell."""
+    for kind in ("root", "drown", "kiln"):
+        rock = [hexc(c) for c in KINDS[kind]["rock"]]
+        pal = [mix(rock[0], rock[1], 0.4), rock[1], mix(rock[1], rock[2], 0.7), rock[2], rock[3]]
+        def done(s, n):
+            s.a = s.a * 0.92
+            s.save(f"ground/{kind}_relic{n}")
+        s = Sheet(330, 300)
+        turns = np.linspace(0, 6.28 * 2.6, 44)
+        coil = [(165 + (10 + 7.4 * a) * math.cos(a), 150 + (9 + 6.6 * a) * math.sin(a)) for a in turns]
+        s.solid(stroke(coil, 46, (0.18, 1.0)), pal, round_=18, grain=24, rough=0.12, seed=5, brush=2, up=0.2)
+        for a in turns[14:]:
+            c, d = math.cos(a), math.sin(a)
+            u, v = 10 + 7.4 * a, 9 + 6.6 * a
+            strokes(s, [stroke([(165 + (u - 15) * c, 150 + (v - 15) * d), (165 + u * c + 4 * d, 150 + v * d - 4 * c), (165 + (u + 17) * c, 150 + (v + 17) * d)], 3.4, (0.6, 0.6))], [pal[0]], 2)
+        done(s, 1)
+        s = Sheet(420, 260)
+        s.solid(stroke([(20, 70), (200, 40), (400, 78)], 26, (0.7, 0.3)), pal, round_=11, rough=0.2, seed=8, brush=2, up=0.2)
+        for k in range(8):
+            x_ = 56 + k * 40
+            t = 170 * math.sin(math.pi * (0.24 + 0.09 * k))
+            s.solid(stroke([(x_, 52), (x_ + 38, 60 + t * 0.4), (x_ + 14, 66 + t)], 17, (1, 0.25)), pal, round_=7, rough=0.15, seed=20 + k, brush=2, up=0.2)
+        done(s, 2)
+        s = Sheet(240, 330)
+        s.solid(curve([(62, 322), (50, 200), (58, 110), (120, 62), (182, 110), (190, 200), (178, 322)]), pal, round_=40, grain=30, rough=0.2, seed=13, brush=3, up=0.2)
+        s.solid(curve([(120, 6), (142, 48), (134, 78), (106, 78), (98, 48)]), pal, round_=14, seed=14, brush=2)
+        for x_ in (96, 146):
+            s.lay(fill(s.h, s.w, curve([(x_ + 15 * math.cos(a), 160 + 25 * math.sin(a)) for a in np.linspace(0, 6.28, 12)[:-1]])), pal[0] * 0.7, 3.0)
+        strokes(s, [stroke([(170, 96), (150, 180), (172, 250), (160, 318)], 6, (0.4, 0.8))], [pal[0] * 0.7], 2)
+        done(s, 3)
+        s = Sheet(280, 290)
+        s.solid(curve([(140, 26), (186, 60), (204, 160), (250, 236), (140, 262), (30, 236), (76, 160), (94, 60)]), pal, round_=46, grain=30, rough=0.15, seed=17, brush=3, up=0.2)
+        s.solid(circle_(140, 20, 16), pal, round_=8, brush=1)
+        for y_, d in ((196, 74), (84, 46)):
+            strokes(s, [stroke([(140 - d, y_), (140, y_ + 12), (140 + d, y_)], 7, (1, 1))], [pal[4]], 3)
+        strokes(s, [stroke([(196, 120), (170, 170), (192, 206), (176, 250)], 6, (0.4, 0.9))], [pal[0] * 0.7], 2)
+        done(s, 4)
+    iron = [hexc(c) for c in ("#0d090c", "#241a1e", "#43333a", "#745a5a", "#b08e7c")]
+    s = Sheet(210, 170)
+    s.solid(np.array([(8, 160), (8, 60), (40, 16), (170, 16), (202, 60), (202, 160)], float), iron, round_=13, brush=2, rough=0.1, seed=3)
+    mouth = np.array([(26, 146), (26, 66), (50, 34), (160, 34), (184, 66), (184, 146)], float)
+    m = fill(s.h, s.w, mouth)
+    yy = np.arange(s.h)[:, None] / s.h * np.ones((s.h, s.w))
+    s.lay(m, ramp(np.clip(yy * 1.25 - 0.15, 0, 1), [hexc("#2a0a08"), hexc("#a8300c"), hexc("#ff7a22"), hexc("#ffce74")]), 2.0)
+    s.glow = m * np.clip(yy * 1.1, 0, 1)
+    for k in range(5):
+        s.solid(np.array([(44 + k * 28, 30), (53 + k * 28, 30), (53 + k * 28, 150), (44 + k * 28, 150)], float), iron, round_=4, brush=0, rough=0)
+    s.save("props/vent", glow=True)
+
+
+def circle_(x, y, r):
+    return curve([(x + r * math.cos(a), y + r * math.sin(a)) for a in np.linspace(0, 6.28, 12)[:-1]])
+
+
 def shade():
     """A dark that thins downward, to lay under words at the top of the picture."""
     h = 256
@@ -308,7 +363,7 @@ def isles():
             island(kind, f"{kind}_isle{k + 1}", 600 + n * 40 + k * 7, w, h)
 
 
-ALL = dict(isles=isles, masonry=masonry, cracks=cracks, lava=lava, wave=wave, shade=shade, stacks=stacks)
+ALL = dict(isles=isles, masonry=masonry, cracks=cracks, lava=lava, wave=wave, shade=shade, stacks=stacks, relics=relics)
 if __name__ == "__main__":
     for n, f in ALL.items():
         if len(sys.argv) < 2 or n in sys.argv[1:]:

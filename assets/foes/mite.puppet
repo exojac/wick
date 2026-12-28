@@ -8,32 +8,36 @@ at = [0, 0]
 [[bone]]
 name = "body"
 parent = "root"
-at = [0, 40]
+at = [0, 58]
 
 [[bone]]
 name = "head"
 parent = "body"
-at = [78, 4]
+at = [80, 2]
 
 [[bone]]
 name = "leg0"
 parent = "body"
-at = [-56, 0]
+at = [-66, 6]
+turn = -16
 
 [[bone]]
 name = "leg1"
 parent = "body"
-at = [-18, 0]
+at = [-26, 6]
+turn = -5
 
 [[bone]]
 name = "leg2"
 parent = "body"
-at = [22, 0]
+at = [26, 6]
+turn = 6
 
 [[bone]]
 name = "leg3"
 parent = "body"
-at = [56, 0]
+at = [62, 6]
+turn = 16
 
 [[part]]
 name = "far1"
@@ -62,7 +66,7 @@ pivot = [0.35, 0.5]
 name = "shell"
 bone = "body"
 image = "foes/mite_shell"
-at = [0, 30]
+at = [0, 34]
 pivot = [0.5, 0.5]
 
 [[part]]
@@ -82,7 +86,7 @@ pivot = [0.5, 0.93]
 [[box]]
 name = "body"
 bone = "body"
-at = [-96, -36, 200, 128]
+at = [-96, -54, 200, 146]
 
 [[clip]]
 name = "walk"

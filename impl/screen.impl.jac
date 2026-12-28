@@ -5,7 +5,7 @@ impl tone(color: int, alpha: float) -> int {
 impl Screen.draw(panel: Panel, near: str, ask: bool, boss: float, begun: float) {
     tale = self.tale;
     s = panel.height / 720.0;
-    seen = min(1.0, max(0.0, begun * 1.4 - 0.6));
+    seen = min(1.0, max(0.0, begun * 2.6 - 0.3));
     if tale.health != self.shown {
         (self.shown, self.since) = (tale.health, 0.0);
     }
@@ -23,7 +23,7 @@ impl Screen.draw(panel: Panel, near: str, ask: bool, boss: float, begun: float) 
         0.0,
         1.2 * panel.width,
         170.0 * s,
-        tone(0x08060eff, seen * 0.62),
+        tone(0x08060eff, seen * 0.8),
     );
     pop = max(0.0, 1.0 - self.since * 3.2);
     (x0, y0) = (34.0 * s, 26.0 * s);

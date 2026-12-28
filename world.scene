@@ -322,11 +322,12 @@ at = [-67.9703, -7.4, 32.1148]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk4"
 dots = 33.4067
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -338,11 +339,12 @@ at = [-59.2127, -7.4, 32.5191]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk1"
+image = "back/root_trunk2"
 dots = 40.5061
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -354,11 +356,12 @@ at = [-44.7321, -7.4, 34.0456]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk4"
 dots = 36.1831
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -370,11 +373,12 @@ at = [-32.2928, -7.4, 35.1522]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk4"
 dots = 39.4401
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -386,11 +390,12 @@ at = [-19.7997, -7.4, 34.1963]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk1"
+image = "back/root_trunk2"
 dots = 31.191
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -407,6 +412,7 @@ dots = 33.9417
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -418,11 +424,12 @@ at = [5.1397, -7.4, 35.2088]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk4"
 dots = 37.999
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -434,11 +441,12 @@ at = [19.0412, -7.4, 33.1086]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk4"
 dots = 34.9575
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -450,11 +458,12 @@ at = [27.3355, -7.4, 32.5908]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk4"
 dots = 35.4115
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -471,6 +480,7 @@ dots = 30.3977
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -487,6 +497,7 @@ dots = 36.4862
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -498,11 +509,12 @@ at = [61.9653, -7.4, 32.0675]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk3"
 dots = 36.571
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -519,6 +531,7 @@ dots = 35.0465
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -530,11 +543,12 @@ at = [78.899, -7.4, 34.3515]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk1"
+image = "back/root_trunk2"
 dots = 30.9133
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -546,11 +560,12 @@ at = [88.8062, -7.4, 32.6907]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk4"
 dots = 40.2034
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -567,6 +582,7 @@ dots = 34.9668
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -578,11 +594,12 @@ at = [109.6676, -7.4, 34.3936]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk4"
 dots = 40.6444
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -594,11 +611,12 @@ at = [123.7723, -7.4, 32.7607]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk3"
 dots = 31.3029
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -610,11 +628,12 @@ at = [132.1365, -7.4, 34.9084]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk3"
 dots = 37.1937
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -626,11 +645,12 @@ at = [143.3628, -7.4, 33.2607]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk1"
+image = "back/root_trunk2"
 dots = 38.2588
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -795,11 +815,12 @@ at = [-57.3586, -6.3, 21.2435]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk4"
 dots = 47.1022
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -811,11 +832,12 @@ at = [-40.9038, -6.3, 22.9931]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk1"
+image = "back/root_trunk2"
 dots = 50.6958
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -832,6 +854,7 @@ dots = 49.3253
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -843,11 +866,12 @@ at = [-21.0653, -6.3, 22.2992]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk4"
 dots = 42.8037
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -864,6 +888,7 @@ dots = 51.272
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -880,6 +905,7 @@ dots = 51.5743
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -891,11 +917,12 @@ at = [19.7566, -6.3, 23.801]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk3"
 dots = 39.3357
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -907,11 +934,12 @@ at = [29.4206, -6.3, 21.5757]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk3"
 dots = 42.1656
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -923,11 +951,12 @@ at = [42.4494, -6.3, 23.8745]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk4"
 dots = 40.6188
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -939,11 +968,12 @@ at = [58.3485, -6.3, 24.159]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk4"
 dots = 48.6741
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -960,6 +990,7 @@ dots = 46.548
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -971,11 +1002,12 @@ at = [81.0692, -6.3, 21.9593]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk3"
 dots = 43.2906
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -987,11 +1019,12 @@ at = [95.4299, -6.3, 22.1617]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk1"
+image = "back/root_trunk2"
 dots = 41.4815
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -1003,11 +1036,12 @@ at = [111.2797, -6.3, 23.6934]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk3"
 dots = 44.0058
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -1019,11 +1053,12 @@ at = [124.76, -6.3, 21.3842]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk1"
+image = "back/root_trunk2"
 dots = 38.5032
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -1040,6 +1075,7 @@ dots = 53.3994
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -1187,11 +1223,12 @@ at = [-36.9592, -5.5, 15.4773]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk4"
 dots = 70.3078
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -1203,11 +1240,12 @@ at = [-20.0327, -5.5, 13.5512]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk1"
+image = "back/root_trunk2"
 dots = 53.9971
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -1224,6 +1262,7 @@ dots = 59.9097
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -1235,11 +1274,12 @@ at = [12.0666, -5.5, 13.6849]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk4"
 dots = 53.8317
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -1251,11 +1291,12 @@ at = [24.0933, -5.5, 16.8978]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk4"
 dots = 61.3298
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -1267,11 +1308,12 @@ at = [36.4821, -5.5, 13.4806]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk3"
 dots = 59.7522
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -1288,6 +1330,7 @@ dots = 56.366
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -1299,11 +1342,12 @@ at = [68.0889, -5.5, 16.065]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk1"
+image = "back/root_trunk2"
 dots = 53.7522
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -1315,11 +1359,12 @@ at = [84.8088, -5.5, 16.8829]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk3"
 dots = 55.9508
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -1331,11 +1376,12 @@ at = [97.5883, -5.5, 15.0309]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk4"
 dots = 63.4716
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -1347,11 +1393,12 @@ at = [110.2774, -5.5, 14.5438]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk3"
 dots = 66.896
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "root"
@@ -2047,6 +2094,66 @@ tall = 16.0
 away = 0.0
 
 [[entity]]
+id = "relic"
+name = "relic"
+at = [-29.6063, 5.3803, -0.012]
+turn = [0.0, 0.0, -8.2091]
+
+[entity.Sprite]
+image = "ground/root_relic3"
+dots = 135.6378
+mirror = false
+order = 1
+
+[[entity]]
+id = "relic-2"
+name = "relic-2"
+at = [-13.3659, -1.5304, -0.012]
+turn = [0.0, 0.0, 13.9803]
+
+[entity.Sprite]
+image = "ground/root_relic1"
+dots = 155.3699
+mirror = false
+order = 1
+
+[[entity]]
+id = "relic-3"
+name = "relic-3"
+at = [-7.0566, -1.6677, -0.012]
+turn = [0.0, 0.0, 21.075]
+
+[entity.Sprite]
+image = "ground/root_relic4"
+dots = 130.3598
+mirror = false
+order = 1
+
+[[entity]]
+id = "relic-4"
+name = "relic-4"
+at = [1.157, -1.6371, -0.012]
+turn = [0.0, 0.0, 18.1833]
+
+[entity.Sprite]
+image = "ground/root_relic3"
+dots = 140.9411
+mirror = true
+order = 1
+
+[[entity]]
+id = "relic-5"
+name = "relic-5"
+at = [18.9916, -0.1974, -0.012]
+turn = [0.0, 0.0, 2.5726]
+
+[entity.Sprite]
+image = "ground/root_relic4"
+dots = 148.4039
+mirror = true
+order = 1
+
+[[entity]]
 id = "floor"
 name = "floor"
 at = [0.0, 0.0, 0.0]
@@ -2244,6 +2351,30 @@ kind = "mite"
 roam = 3.0
 
 [[entity]]
+id = "relic-6"
+name = "relic-6"
+at = [31.657, -0.8884, -0.012]
+turn = [0.0, 0.0, -4.735]
+
+[entity.Sprite]
+image = "ground/root_relic3"
+dots = 149.8227
+mirror = false
+order = 1
+
+[[entity]]
+id = "relic-7"
+name = "relic-7"
+at = [37.7343, -0.5575, -0.012]
+turn = [0.0, 0.0, -17.9903]
+
+[entity.Sprite]
+image = "ground/root_relic1"
+dots = 160.1849
+mirror = true
+order = 1
+
+[[entity]]
 id = "floor2"
 name = "floor2"
 at = [0.0, 0.0, 0.0]
@@ -2380,6 +2511,18 @@ order = 1
 
 [entity.Jar]
 embers = 5
+
+[[entity]]
+id = "relic-8"
+name = "relic-8"
+at = [46.4347, -5.7845, -0.012]
+turn = [0.0, 0.0, 9.9595]
+
+[entity.Sprite]
+image = "ground/root_relic2"
+dots = 143.1673
+mirror = false
+order = 1
 
 [[entity]]
 id = "pit2"
@@ -2526,6 +2669,66 @@ moves = "foes/moth"
 [entity.Foe]
 kind = "moth"
 roam = 5.0
+
+[[entity]]
+id = "relic-9"
+name = "relic-9"
+at = [59.3296, -0.5514, -0.012]
+turn = [0.0, 0.0, 8.2295]
+
+[entity.Sprite]
+image = "ground/root_relic2"
+dots = 142.9913
+mirror = false
+order = 1
+
+[[entity]]
+id = "relic-10"
+name = "relic-10"
+at = [66.7723, -0.2729, -0.012]
+turn = [0.0, 0.0, 21.4583]
+
+[entity.Sprite]
+image = "ground/root_relic4"
+dots = 135.9032
+mirror = false
+order = 1
+
+[[entity]]
+id = "relic-11"
+name = "relic-11"
+at = [72.9972, -0.958, -0.012]
+turn = [0.0, 0.0, -12.8523]
+
+[entity.Sprite]
+image = "ground/root_relic2"
+dots = 120.2212
+mirror = false
+order = 1
+
+[[entity]]
+id = "relic-12"
+name = "relic-12"
+at = [79.3161, -1.0738, -0.012]
+turn = [0.0, 0.0, 10.2311]
+
+[entity.Sprite]
+image = "ground/root_relic3"
+dots = 159.2747
+mirror = true
+order = 1
+
+[[entity]]
+id = "relic-13"
+name = "relic-13"
+at = [85.1807, -1.1536, -0.012]
+turn = [0.0, 0.0, 16.1003]
+
+[entity.Sprite]
+image = "ground/root_relic3"
+dots = 154.9546
+mirror = false
+order = 1
 
 [[entity]]
 id = "floor3"
@@ -2819,6 +3022,18 @@ at = [93.0, 1.6, 0.0]
 [entity.Sign]
 words = ""
 reach = 0.1
+
+[[entity]]
+id = "relic-14"
+name = "relic-14"
+at = [94.017, -6.1487, -0.012]
+turn = [0.0, 0.0, 0.3599]
+
+[entity.Sprite]
+image = "ground/root_relic3"
+dots = 137.0229
+mirror = true
+order = 1
 
 [[entity]]
 id = "pit3"
@@ -4261,6 +4476,7 @@ dots = 39.5839
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4277,6 +4493,7 @@ dots = 38.4833
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4293,6 +4510,7 @@ dots = 35.5949
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4309,6 +4527,7 @@ dots = 37.0782
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4325,6 +4544,7 @@ dots = 33.1522
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4341,6 +4561,7 @@ dots = 34.075
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4357,6 +4578,7 @@ dots = 31.08
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4373,6 +4595,7 @@ dots = 30.9029
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4389,6 +4612,7 @@ dots = 34.5916
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4405,6 +4629,7 @@ dots = 31.8925
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4421,6 +4646,7 @@ dots = 29.7694
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4437,6 +4663,7 @@ dots = 31.5414
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4453,6 +4680,7 @@ dots = 36.6773
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4469,6 +4697,7 @@ dots = 31.5235
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4485,6 +4714,7 @@ dots = 37.8983
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4637,6 +4867,7 @@ dots = 51.008
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4653,6 +4884,7 @@ dots = 39.7354
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4669,6 +4901,7 @@ dots = 52.5132
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4685,6 +4918,7 @@ dots = 41.9624
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4701,6 +4935,7 @@ dots = 48.0741
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4717,6 +4952,7 @@ dots = 49.0025
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4733,6 +4969,7 @@ dots = 43.8751
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4749,6 +4986,7 @@ dots = 42.3535
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4765,6 +5003,7 @@ dots = 40.3312
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4781,6 +5020,7 @@ dots = 53.6969
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4797,6 +5037,7 @@ dots = 40.2946
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4932,6 +5173,7 @@ dots = 63.7049
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4948,6 +5190,7 @@ dots = 67.9229
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4964,6 +5207,7 @@ dots = 61.131
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4980,6 +5224,7 @@ dots = 52.3851
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -4996,6 +5241,7 @@ dots = 60.3086
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -5012,6 +5258,7 @@ dots = 59.3968
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -5028,6 +5275,7 @@ dots = 55.1138
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -5044,6 +5292,7 @@ dots = 51.9521
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "drown"
@@ -5513,6 +5762,102 @@ at = [110.0, -9.0, 0.0]
 wide = 7.2
 tall = 46.0
 away = 0.0
+
+[[entity]]
+id = "relic-15"
+name = "relic-15"
+at = [101.6754, -11.5462, -0.012]
+turn = [0.0, 0.0, -11.362]
+
+[entity.Sprite]
+image = "ground/drown_relic1"
+dots = 132.1448
+mirror = true
+order = 1
+
+[[entity]]
+id = "relic-16"
+name = "relic-16"
+at = [108.1338, -24.1695, -0.012]
+turn = [0.0, 0.0, 23.5643]
+
+[entity.Sprite]
+image = "ground/drown_relic4"
+dots = 131.2861
+mirror = false
+order = 1
+
+[[entity]]
+id = "relic-17"
+name = "relic-17"
+at = [117.6939, -24.8801, -0.012]
+turn = [0.0, 0.0, 21.1945]
+
+[entity.Sprite]
+image = "ground/drown_relic1"
+dots = 148.6203
+mirror = false
+order = 1
+
+[[entity]]
+id = "relic-18"
+name = "relic-18"
+at = [125.4748, -24.6415, -0.012]
+turn = [0.0, 0.0, -17.0495]
+
+[entity.Sprite]
+image = "ground/drown_relic2"
+dots = 131.5611
+mirror = false
+order = 1
+
+[[entity]]
+id = "relic-19"
+name = "relic-19"
+at = [142.5967, -30.2447, -0.012]
+turn = [0.0, 0.0, -19.0033]
+
+[entity.Sprite]
+image = "ground/drown_relic1"
+dots = 150.1252
+mirror = false
+order = 1
+
+[[entity]]
+id = "relic-20"
+name = "relic-20"
+at = [158.0111, -24.2887, -0.012]
+turn = [0.0, 0.0, 2.7999]
+
+[entity.Sprite]
+image = "ground/drown_relic2"
+dots = 148.2745
+mirror = false
+order = 1
+
+[[entity]]
+id = "relic-21"
+name = "relic-21"
+at = [167.6903, -32.0069, -0.012]
+turn = [0.0, 0.0, 17.08]
+
+[entity.Sprite]
+image = "ground/drown_relic2"
+dots = 125.2275
+mirror = false
+order = 1
+
+[[entity]]
+id = "relic-22"
+name = "relic-22"
+at = [174.8133, -32.2074, -0.012]
+turn = [0.0, 0.0, -0.6519]
+
+[entity.Sprite]
+image = "ground/drown_relic3"
+dots = 143.1222
+mirror = true
+order = 1
 
 [[entity]]
 id = "shaft-l"
@@ -7320,6 +7665,7 @@ dots = 39.6253
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7336,6 +7682,7 @@ dots = 34.4303
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7352,6 +7699,7 @@ dots = 32.0224
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7368,6 +7716,7 @@ dots = 33.4875
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7384,6 +7733,7 @@ dots = 31.6961
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7400,6 +7750,7 @@ dots = 31.5541
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7416,6 +7767,7 @@ dots = 30.9931
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7432,6 +7784,7 @@ dots = 30.6099
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7448,6 +7801,7 @@ dots = 40.3268
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7464,6 +7818,7 @@ dots = 30.5955
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7480,6 +7835,7 @@ dots = 30.8649
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7496,6 +7852,7 @@ dots = 30.5173
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7512,6 +7869,7 @@ dots = 35.6061
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7528,6 +7886,7 @@ dots = 37.7521
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7544,6 +7903,7 @@ dots = 37.2333
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7557,7 +7917,7 @@ at = [164.8645, 3.1141, 30.6]
 order = -20
 image = "fx/fog"
 wide = 42.0204
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -7574,7 +7934,7 @@ at = [181.271, 4.5571, 30.6]
 order = -20
 image = "fx/fog"
 wide = 35.9259
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -7591,7 +7951,7 @@ at = [198.43, 5.44, 30.6]
 order = -20
 image = "fx/fog"
 wide = 37.6237
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -7608,7 +7968,7 @@ at = [225.8587, 4.7406, 30.6]
 order = -20
 image = "fx/fog"
 wide = 37.8548
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -7625,7 +7985,7 @@ at = [243.4673, 4.0101, 30.6]
 order = -20
 image = "fx/fog"
 wide = 36.4464
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -7642,7 +8002,7 @@ at = [260.3111, 3.319, 30.6]
 order = -20
 image = "fx/fog"
 wide = 37.7566
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -7659,7 +8019,7 @@ at = [283.3918, 4.1702, 30.6]
 order = -20
 image = "fx/fog"
 wide = 41.6038
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -7676,7 +8036,7 @@ at = [305.5663, 4.7804, 30.6]
 order = -20
 image = "fx/fog"
 wide = 29.0539
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -7696,6 +8056,7 @@ dots = 45.5549
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7712,6 +8073,7 @@ dots = 44.846
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7728,6 +8090,7 @@ dots = 49.3536
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7744,6 +8107,7 @@ dots = 38.4867
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7760,6 +8124,7 @@ dots = 45.4538
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7776,6 +8141,7 @@ dots = 42.6379
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7792,6 +8158,7 @@ dots = 38.775
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7808,6 +8175,7 @@ dots = 48.4049
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7824,6 +8192,7 @@ dots = 47.1534
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7840,6 +8209,7 @@ dots = 38.9182
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7856,6 +8226,7 @@ dots = 50.458
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7872,6 +8243,7 @@ dots = 49.9836
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7888,6 +8260,7 @@ dots = 42.915
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -7901,7 +8274,7 @@ at = [159.2674, 4.9512, 19.6]
 order = -20
 image = "fx/fog"
 wide = 33.4513
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -7918,7 +8291,7 @@ at = [182.3466, 5.1273, 19.6]
 order = -20
 image = "fx/fog"
 wide = 39.8594
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -7935,7 +8308,7 @@ at = [201.4031, 3.8302, 19.6]
 order = -20
 image = "fx/fog"
 wide = 27.6495
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -7952,7 +8325,7 @@ at = [220.6362, 5.1857, 19.6]
 order = -20
 image = "fx/fog"
 wide = 40.2921
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -7969,7 +8342,7 @@ at = [244.5633, 5.1938, 19.6]
 order = -20
 image = "fx/fog"
 wide = 40.786
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -7986,7 +8359,7 @@ at = [264.0999, 3.361, 19.6]
 order = -20
 image = "fx/fog"
 wide = 40.8251
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -8003,7 +8376,7 @@ at = [280.5382, 3.7766, 19.6]
 order = -20
 image = "fx/fog"
 wide = 31.6917
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -8020,7 +8393,7 @@ at = [299.5269, 3.4742, 19.6]
 order = -20
 image = "fx/fog"
 wide = 40.4571
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -8040,6 +8413,7 @@ dots = 58.5184
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -8056,6 +8430,7 @@ dots = 58.1171
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -8072,6 +8447,7 @@ dots = 60.725
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -8088,6 +8464,7 @@ dots = 55.6537
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -8104,6 +8481,7 @@ dots = 70.4547
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -8120,6 +8498,7 @@ dots = 59.3136
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -8136,6 +8515,7 @@ dots = 66.5966
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -8152,6 +8532,7 @@ dots = 65.4967
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [0.74, 0.68, 0.98]
 
 [entity.Back]
 land = "kiln"
@@ -8165,7 +8546,7 @@ at = [165.5884, 4.0908, 11.6]
 order = -20
 image = "fx/fog"
 wide = 39.298
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -8182,7 +8563,7 @@ at = [182.0773, 4.6034, 11.6]
 order = -20
 image = "fx/fog"
 wide = 30.6143
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -8199,7 +8580,7 @@ at = [206.0175, 4.0601, 11.6]
 order = -20
 image = "fx/fog"
 wide = 26.0513
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -8216,7 +8597,7 @@ at = [224.8661, 4.2862, 11.6]
 order = -20
 image = "fx/fog"
 wide = 31.9551
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -8233,7 +8614,7 @@ at = [245.48, 4.3781, 11.6]
 order = -20
 image = "fx/fog"
 wide = 33.6502
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -8250,7 +8631,7 @@ at = [266.6412, 3.8588, 11.6]
 order = -20
 image = "fx/fog"
 wide = 37.2457
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -8267,7 +8648,7 @@ at = [291.4799, 3.6985, 11.6]
 order = -20
 image = "fx/fog"
 wide = 39.3684
-color = [0.4, 0.14, 0.08]
+color = [0.27, 0.13, 0.22]
 alpha = 0.42
 lit = 0.0
 haze = 0.0
@@ -8421,7 +8802,7 @@ image = "fx/ray"
 wide = 4.8716
 tall = 15.7938
 pivot_y = 1.0
-color = [1.0, 0.5, 0.25]
+color = [1.0, 0.55, 0.36]
 alpha = 0.3036
 add = 1.0
 lit = 0.0
@@ -8441,7 +8822,7 @@ image = "fx/ray"
 wide = 4.7865
 tall = 15.1691
 pivot_y = 1.0
-color = [1.0, 0.5, 0.25]
+color = [1.0, 0.55, 0.36]
 alpha = 0.1804
 add = 1.0
 lit = 0.0
@@ -8461,7 +8842,7 @@ image = "fx/ray"
 wide = 4.841
 tall = 17.1244
 pivot_y = 1.0
-color = [1.0, 0.5, 0.25]
+color = [1.0, 0.55, 0.36]
 alpha = 0.1919
 add = 1.0
 lit = 0.0
@@ -8481,7 +8862,7 @@ image = "fx/ray"
 wide = 7.471
 tall = 17.9735
 pivot_y = 1.0
-color = [1.0, 0.5, 0.25]
+color = [1.0, 0.55, 0.36]
 alpha = 0.2824
 add = 1.0
 lit = 0.0
@@ -8501,7 +8882,7 @@ image = "fx/ray"
 wide = 4.4006
 tall = 15.6993
 pivot_y = 1.0
-color = [1.0, 0.5, 0.25]
+color = [1.0, 0.55, 0.36]
 alpha = 0.1731
 add = 1.0
 lit = 0.0
@@ -8521,7 +8902,7 @@ image = "fx/ray"
 wide = 7.6794
 tall = 14.6425
 pivot_y = 1.0
-color = [1.0, 0.5, 0.25]
+color = [1.0, 0.55, 0.36]
 alpha = 0.3428
 add = 1.0
 lit = 0.0
@@ -8541,7 +8922,7 @@ image = "fx/ray"
 wide = 6.2874
 tall = 14.1125
 pivot_y = 1.0
-color = [1.0, 0.5, 0.25]
+color = [1.0, 0.55, 0.36]
 alpha = 0.2254
 add = 1.0
 lit = 0.0
@@ -8561,7 +8942,7 @@ image = "fx/ray"
 wide = 6.5615
 tall = 17.5563
 pivot_y = 1.0
-color = [1.0, 0.5, 0.25]
+color = [1.0, 0.55, 0.36]
 alpha = 0.248
 add = 1.0
 lit = 0.0
@@ -8581,7 +8962,7 @@ image = "fx/ray"
 wide = 6.2023
 tall = 14.3459
 pivot_y = 1.0
-color = [1.0, 0.5, 0.25]
+color = [1.0, 0.55, 0.36]
 alpha = 0.3594
 add = 1.0
 lit = 0.0
@@ -8601,7 +8982,7 @@ image = "fx/ray"
 wide = 5.5589
 tall = 15.0243
 pivot_y = 1.0
-color = [1.0, 0.5, 0.25]
+color = [1.0, 0.55, 0.36]
 alpha = 0.3425
 add = 1.0
 lit = 0.0
@@ -8621,7 +9002,7 @@ image = "fx/ray"
 wide = 5.3721
 tall = 14.6244
 pivot_y = 1.0
-color = [1.0, 0.5, 0.25]
+color = [1.0, 0.55, 0.36]
 alpha = 0.328
 add = 1.0
 lit = 0.0
@@ -8641,7 +9022,7 @@ image = "fx/ray"
 wide = 4.0677
 tall = 17.0317
 pivot_y = 1.0
-color = [1.0, 0.5, 0.25]
+color = [1.0, 0.55, 0.36]
 alpha = 0.4158
 add = 1.0
 lit = 0.0
@@ -8811,6 +9192,18 @@ at = [235.75, 9.75, 0.0]
 wide = 96.5
 tall = 19.5
 away = 0.0
+
+[[entity]]
+id = "relic-23"
+name = "relic-23"
+at = [191.3516, 2.1713, -0.012]
+turn = [0.0, 0.0, 20.2382]
+
+[entity.Sprite]
+image = "ground/kiln_relic1"
+dots = 161.7528
+mirror = true
+order = 1
 
 [[entity]]
 id = "lip"
@@ -9111,6 +9504,160 @@ deep = 2.0
 [entity.Body]
 
 [[entity]]
+id = "vent"
+name = "vent"
+at = [201.6, 1.9, -0.02]
+
+[entity.Sprite]
+image = "props/vent"
+dots = 140.0
+shine = 0.55
+lit = 0.7
+order = 2
+
+[[entity]]
+id = "ventlight"
+name = "ventlight"
+at = [201.6, 1.9, -0.7]
+
+[entity.Light]
+color = [1.0, 0.42, 0.14]
+power = 5.0
+reach = 3.0
+
+[[entity]]
+id = "vent-2"
+name = "vent-2"
+at = [228.6, 4.5, -0.02]
+
+[entity.Sprite]
+image = "props/vent"
+dots = 135.0
+shine = 0.55
+lit = 0.7
+order = 2
+
+[[entity]]
+id = "ventlight-2"
+name = "ventlight-2"
+at = [228.6, 4.5, -0.7]
+
+[entity.Light]
+color = [1.0, 0.42, 0.14]
+power = 5.0
+reach = 3.0
+
+[[entity]]
+id = "vent-3"
+name = "vent-3"
+at = [234.4, 1.6, -0.02]
+
+[entity.Sprite]
+image = "props/vent"
+dots = 140.0
+shine = 0.55
+lit = 0.7
+order = 2
+
+[[entity]]
+id = "ventlight-3"
+name = "ventlight-3"
+at = [234.4, 1.6, -0.7]
+
+[entity.Light]
+color = [1.0, 0.42, 0.14]
+power = 5.0
+reach = 3.0
+
+[[entity]]
+id = "vent-4"
+name = "vent-4"
+at = [245.2, 7.7, -0.02]
+
+[entity.Sprite]
+image = "props/vent"
+dots = 130.0
+shine = 0.55
+lit = 0.7
+order = 2
+
+[[entity]]
+id = "ventlight-4"
+name = "ventlight-4"
+at = [245.2, 7.7, -0.7]
+
+[entity.Light]
+color = [1.0, 0.42, 0.14]
+power = 5.0
+reach = 3.0
+
+[[entity]]
+id = "vent-5"
+name = "vent-5"
+at = [259.5, 6.1, -0.02]
+
+[entity.Sprite]
+image = "props/vent"
+dots = 135.0
+shine = 0.55
+lit = 0.7
+order = 2
+
+[[entity]]
+id = "ventlight-5"
+name = "ventlight-5"
+at = [259.5, 6.1, -0.7]
+
+[entity.Light]
+color = [1.0, 0.42, 0.14]
+power = 5.0
+reach = 3.0
+
+[[entity]]
+id = "vent-6"
+name = "vent-6"
+at = [275.4, 5.0, -0.02]
+
+[entity.Sprite]
+image = "props/vent"
+dots = 110.0
+shine = 0.55
+lit = 0.7
+order = 2
+
+[[entity]]
+id = "ventlight-6"
+name = "ventlight-6"
+at = [275.4, 5.0, -0.7]
+
+[entity.Light]
+color = [1.0, 0.42, 0.14]
+power = 5.0
+reach = 3.0
+
+[[entity]]
+id = "vent-7"
+name = "vent-7"
+at = [281.0, 4.6, -0.02]
+
+[entity.Sprite]
+image = "props/vent"
+dots = 120.0
+shine = 0.55
+lit = 0.7
+order = 2
+
+[[entity]]
+id = "ventlight-7"
+name = "ventlight-7"
+at = [281.0, 4.6, -0.7]
+
+[entity.Light]
+color = [1.0, 0.42, 0.14]
+power = 5.0
+reach = 3.0
+
+[[entity]]
 id = "jar-13"
 name = "jar-13"
 at = [224.0, 6.0, 0.1]
@@ -9297,6 +9844,18 @@ kind = "acolyte"
 roam = 2.0
 
 [[entity]]
+id = "relic-24"
+name = "relic-24"
+at = [249.6515, 0.927, -0.012]
+turn = [0.0, 0.0, -11.1526]
+
+[entity.Sprite]
+image = "ground/kiln_relic3"
+dots = 147.7771
+mirror = true
+order = 1
+
+[[entity]]
 id = "fallsoot"
 name = "fallsoot"
 at = [0.0, 0.0, 0.0]
@@ -9321,7 +9880,7 @@ spread = 0.35
 [[entity]]
 id = "cinder-3"
 name = "cinder-3"
-at = [252.0, 2.3, 0.04]
+at = [250.6, 2.3, 0.04]
 
 [entity.Puppet]
 puppet = "foes/cinder"
@@ -9334,12 +9893,12 @@ moves = "foes/cinder"
 
 [entity.Foe]
 kind = "cinder"
-roam = 2.0
+roam = 1.4
 
 [[entity]]
 id = "acolyte-4"
 name = "acolyte-4"
-at = [255.0, 2.4, 0.04]
+at = [255.4, 2.4, 0.04]
 
 [entity.Puppet]
 puppet = "foes/acolyte"
@@ -9352,7 +9911,7 @@ moves = "foes/acolyte"
 
 [entity.Foe]
 kind = "acolyte"
-roam = 2.0
+roam = 0.9
 
 [[entity]]
 id = "sign-8"
@@ -10284,6 +10843,7 @@ dots = 36.6795
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10300,6 +10860,7 @@ dots = 31.1669
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10316,6 +10877,7 @@ dots = 37.2094
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10332,6 +10894,7 @@ dots = 38.7729
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10348,6 +10911,7 @@ dots = 40.3492
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10364,6 +10928,7 @@ dots = 41.3342
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10380,6 +10945,7 @@ dots = 34.5252
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10396,6 +10962,7 @@ dots = 39.9068
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10412,6 +10979,7 @@ dots = 31.9775
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10428,6 +10996,7 @@ dots = 34.8631
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10529,6 +11098,7 @@ dots = 45.9127
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10545,6 +11115,7 @@ dots = 39.7989
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10561,6 +11132,7 @@ dots = 48.06
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10577,6 +11149,7 @@ dots = 41.8845
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10593,6 +11166,7 @@ dots = 50.6026
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10609,6 +11183,7 @@ dots = 51.7254
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10625,6 +11200,7 @@ dots = 52.9039
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10641,6 +11217,7 @@ dots = 48.0839
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10742,6 +11319,7 @@ dots = 59.3893
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10758,6 +11336,7 @@ dots = 70.0987
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10774,6 +11353,7 @@ dots = 58.8007
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10790,6 +11370,7 @@ dots = 72.6544
 pivot_y = 0.0
 mirror = true
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10806,6 +11387,7 @@ dots = 57.8095
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -10822,6 +11404,7 @@ dots = 62.5717
 pivot_y = 0.0
 mirror = false
 lit = 0.95
+color = [1.0, 1.0, 1.0]
 
 [entity.Back]
 land = "hall"
@@ -11205,7 +11788,7 @@ at = [326.0, -1.2, 22.0]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk1"
+image = "back/root_trunk3"
 dots = 41.3333
 pivot_y = 0.0
 mirror = false
@@ -11221,7 +11804,7 @@ at = [339.0, -1.6, 26.0]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk4"
 dots = 36.4706
 pivot_y = 0.0
 mirror = true
@@ -11253,10 +11836,10 @@ at = [366.0, -1.5, 25.0]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk3"
 dots = 38.75
 pivot_y = 0.0
-mirror = true
+mirror = false
 color = [1.0, 0.86, 0.72]
 
 [entity.Back]
@@ -11269,7 +11852,7 @@ at = [333.0, -0.2, 12.0]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk2"
+image = "back/root_trunk4"
 dots = 62.0
 pivot_y = 0.0
 mirror = true
@@ -11285,10 +11868,10 @@ at = [358.0, -0.1, 11.0]
 
 [entity.Sprite]
 order = -20
-image = "back/root_trunk1"
+image = "back/root_trunk2"
 dots = 59.0476
 pivot_y = 0.0
-mirror = false
+mirror = true
 color = [1.0, 0.86, 0.72]
 
 [entity.Back]
@@ -11678,6 +12261,126 @@ at = [344.0, 11.7, 0.0]
 wide = 36.0
 tall = 16.6
 away = 0.0
+
+[[entity]]
+id = "relic-25"
+name = "relic-25"
+at = [287.6918, 5.7781, -0.017]
+turn = [0.0, 0.0, 10.7586]
+
+[entity.Sprite]
+image = "ground/root_relic2"
+dots = 154.5215
+mirror = false
+order = 1
+
+[[entity]]
+id = "relic-26"
+name = "relic-26"
+at = [297.57, 6.0179, -0.017]
+turn = [0.0, 0.0, -15.7722]
+
+[entity.Sprite]
+image = "ground/root_relic4"
+dots = 135.6268
+mirror = true
+order = 1
+
+[[entity]]
+id = "relic-27"
+name = "relic-27"
+at = [304.4699, 5.8643, -0.017]
+turn = [0.0, 0.0, -5.4447]
+
+[entity.Sprite]
+image = "ground/root_relic3"
+dots = 161.3949
+mirror = false
+order = 1
+
+[[entity]]
+id = "relic-28"
+name = "relic-28"
+at = [313.2695, 5.7519, -0.017]
+turn = [0.0, 0.0, -23.7365]
+
+[entity.Sprite]
+image = "ground/root_relic2"
+dots = 143.6695
+mirror = false
+order = 1
+
+[[entity]]
+id = "relic-29"
+name = "relic-29"
+at = [320.7115, 5.9107, -0.017]
+turn = [0.0, 0.0, 20.9068]
+
+[entity.Sprite]
+image = "ground/root_relic2"
+dots = 158.6776
+mirror = false
+order = 1
+
+[[entity]]
+id = "relic-30"
+name = "relic-30"
+at = [329.2222, 5.5878, -0.017]
+turn = [0.0, 0.0, -14.7228]
+
+[entity.Sprite]
+image = "ground/root_relic4"
+dots = 160.1291
+mirror = true
+order = 1
+
+[[entity]]
+id = "relic-31"
+name = "relic-31"
+at = [339.0215, 6.1355, -0.017]
+turn = [0.0, 0.0, 6.9601]
+
+[entity.Sprite]
+image = "ground/root_relic1"
+dots = 156.2929
+mirror = true
+order = 1
+
+[[entity]]
+id = "relic-32"
+name = "relic-32"
+at = [348.8315, 6.759, -0.017]
+turn = [0.0, 0.0, -15.2791]
+
+[entity.Sprite]
+image = "ground/root_relic4"
+dots = 156.2955
+mirror = true
+order = 1
+
+[[entity]]
+id = "relic-33"
+name = "relic-33"
+at = [356.5887, 7.3637, -0.017]
+turn = [0.0, 0.0, 23.3558]
+
+[entity.Sprite]
+image = "ground/root_relic3"
+dots = 143.6134
+mirror = true
+order = 1
+
+[[entity]]
+id = "relic-34"
+name = "relic-34"
+at = [363.8263, 7.7016, -0.017]
+turn = [0.0, 0.0, 6.6921]
+
+[entity.Sprite]
+image = "ground/root_relic3"
+dots = 131.437
+mirror = false
+order = 1
 
 [[entity]]
 id = "hallfloor"
