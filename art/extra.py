@@ -218,7 +218,7 @@ def lava():
     top = 12 + 5 * np.sin(np.arange(w) / w * 2 * np.pi * 5) + 3 * np.sin(np.arange(w) / w * 2 * np.pi * 11 + 1)
     s.a = smooth(-1.5, 1.5, np.arange(h)[:, None] - top[None]) * smooth(h - 3, h - 14, np.arange(h))[:, None]
     skin = np.exp(-((np.arange(h)[:, None] - top[None] - 5) / 6.0) ** 2)[..., None]
-    s.rgb = np.clip(s.rgb * (1 - skin) + hexc("#fff3b0") * skin, 0, 1)
+    s.rgb = np.clip(s.rgb * (1 - skin) + hexc("#ffc45c") * skin, 0, 1)
     s.save("fx/lava", normal=False, glow=False)
 
 
@@ -295,6 +295,67 @@ def stacks():
     s.save("back/kiln_crag", glow=True)
 
 
+def niche():
+    """A hollow cut in the rock by someone patient, with a candle left in it."""
+    from props import candle
+    for kind in ("root", "drown"):
+        rock = [hexc(c) for c in KINDS[kind]["rock"]]
+        s = Sheet(250, 320)
+        s.solid(curve([(125, 10), (206, 66), (232, 180), (226, 300), (24, 300), (18, 180), (44, 66)]), rock, round_=26, grain=30, rough=0.3, seed=3, brush=3, up=0.3, tone=0.03)
+        hole = curve([(125, 40), (182, 86), (200, 180), (196, 268), (54, 268), (50, 180), (68, 86)])
+        m = fill(s.h, s.w, hole)
+        yy, xx = np.mgrid[0:s.h, 0:s.w]
+        warm = np.exp(-(((xx - 125) / 74) ** 2 + ((yy - 170) / 92) ** 2))
+        s.lay(m, ramp(warm, [rock[0] * 0.6, mix(rock[1], hexc("#6a3418"), 0.6), hexc("#c0702c"), hexc("#ffc070")]), 3.0)
+        s.glow = m * warm * 0.7
+        s.solid(np.array([(30, 262), (220, 262), (228, 296), (22, 296)], float), rock, round_=9, brush=2, rough=0.2, tone=0.1)
+        candle(s, 104, 262, 24, 60, 1)
+        candle(s, 148, 262, 20, 36, 2)
+        for x, y, t in ((104, 196, 30), (148, 220, 24)):
+            o = curve([(x + 2, y - t), (x + t * 0.27, y - t * 0.3), (x + t * 0.2, y + 3), (x - t * 0.2, y + 3), (x - t * 0.27, y - t * 0.3)])
+            s.lay(fill(s.h, s.w, o), hexc("#fff0b4"), 4.0)
+            s.glow = np.maximum(s.glow, fill(s.h, s.w, o))
+        s.save(f"props/{kind}_niche", glow=True)
+
+
+def shock():
+    """The blow of the great bell on stone: a crown of hard light that leaps and tears."""
+    frames, w, h = 7, 640, 330
+    out = Sheet(w * frames, h)
+    r = rng(611)
+    teeth = [(-1.45 + 2.9 * (k + r.uniform(-0.3, 0.3)) / 16, r.uniform(0.45, 1.0) * (0.7 + 0.3 * abs(math.sin(k * 1.7))), r.uniform(0.05, 0.10)) for k in range(17)]
+    yy, xx = np.mgrid[0:h, 0:w]
+    grain = noise(h, w, 26, 612, 3)
+    for f in range(frames):
+        t = f / (frames - 1)
+        grow = 1 - (1 - t) ** 2.6
+        light, body = np.zeros((h, w)), np.zeros((h, w))
+        for a, tall, wide in teeth:
+            inner = 30 + 210 * grow ** 1.4
+            outer = 60 + (90 + 190 * tall) * (0.35 + 0.65 * grow)
+            if inner > outer - 6:
+                continue
+            c, d = math.sin(a) * 1.12, -math.cos(a) * 0.92
+            n_ = (-d, c)
+            def p(u, v):
+                return (w / 2 + c * u + n_[0] * v, h - 14 + d * u + n_[1] * v)
+            ww = wide * (inner + outer) * (1.1 - 0.8 * t)
+            body = np.maximum(body, fill(h, w, np.array([p(inner, -ww * 0.4), p(mix(inner, outer, 0.4), -ww), p(outer, 0), p(mix(inner, outer, 0.4), ww), p(inner, ww * 0.4)], float)))
+            light = np.maximum(light, fill(h, w, np.array([p(inner + 8, 0), p(mix(inner, outer, 0.5), -ww * 0.55), p(outer - 4, 0), p(mix(inner, outer, 0.6), ww * 0.2)], float)))
+        ring = 60 + 240 * grow
+        dd = np.sqrt(((xx - w / 2) / 1.0) ** 2 + ((yy - h + 14) * 4.4) ** 2)
+        band = smooth(ring + 5, ring - 3, dd) * smooth(ring - 60 * (1 - t) - 10, ring - 6, dd) * (yy < h - 8)
+        a = np.clip(np.maximum(body * np.clip(1.15 - t * 0.9 + grain * 0.8 * t, 0, 1), band * (1 - t)), 0, 1) * (1 - smooth(0.62, 1.0, np.full((h, w), t)))
+        heat = np.clip(0.32 * body + 0.68 * light * (1 - t * 0.6) + band * 0.8, 0, 1)
+        s_ = (slice(None), slice(f * w, (f + 1) * w))
+        out.rgb[s_] = ramp(heat, [hexc("#3a1470"), hexc("#7a34d0"), hexc("#c08cff"), hexc("#fff6ff")])
+        out.a[s_] = a
+        out.glow[s_] = np.clip(light * 0.8 + band * 0.6, 0, 1)
+    out.save("fx/shock", normal=False, glow=True)
+    lines = ["format = 1", f"cells = [{frames}, 1]", "dots = 96", "pivot = [0.5, 0.04]", "", "[[clip]]", 'name = "burst"', f"frames = {list(range(frames))}", "time = 0.045", "loop = false", ""]
+    open(os.path.join(OUT, "fx/shock.sheet"), "w").write("\n".join(lines))
+
+
 def relics():
     """What the ground has swallowed: a shell, ribs, a stone candle with its face, a bell."""
     for kind in ("root", "drown", "kiln"):
@@ -363,7 +424,7 @@ def isles():
             island(kind, f"{kind}_isle{k + 1}", 600 + n * 40 + k * 7, w, h)
 
 
-ALL = dict(isles=isles, masonry=masonry, cracks=cracks, lava=lava, wave=wave, shade=shade, stacks=stacks, relics=relics)
+ALL = dict(isles=isles, masonry=masonry, cracks=cracks, lava=lava, wave=wave, shade=shade, stacks=stacks, relics=relics, niche=niche, shock=shock)
 if __name__ == "__main__":
     for n, f in ALL.items():
         if len(sys.argv) < 2 or n in sys.argv[1:]:

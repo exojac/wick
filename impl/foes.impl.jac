@@ -401,7 +401,9 @@ impl Foes.tick(stage: Stage) {
                     (0.0 if one.way > 0.0 else 180.0, 0.0, 0.0),
                     (swell, 2.0 - swell, 1.0),
                 );
-                stage.dye(one.id, Dye(wash=(1.0, 0.82, 0.6), washed=0.72));
+                stage.dye(
+                    one.id, Dye(tint=(3.0, 2.5, 1.9), wash=(1.0, 0.8, 0.5), washed=0.2)
+                );
             }
             continue;
         }
@@ -438,7 +440,7 @@ impl Foes.tick(stage: Stage) {
         );
         stage.dye(
             one.id,
-            Dye(wash=(1.0, 0.95, 0.9), washed=min(0.66, one.flash * 7.0))
+            Dye(tint=(2.7, 2.4, 2.0), wash=(1.0, 0.9, 0.7), washed=0.18)
                 if one.flash > 0.0
                 else None,
         );

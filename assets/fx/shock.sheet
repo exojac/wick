@@ -1,0 +1,10 @@
+format = 1
+cells = [7, 1]
+dots = 96
+pivot = [0.5, 0.04]
+
+[[clip]]
+name = "burst"
+frames = [0, 1, 2, 3, 4, 5, 6]
+time = 0.045
+loop = false

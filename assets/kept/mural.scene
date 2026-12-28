@@ -1,10 +1,10 @@
-# made of 1b50a9a51699330e02efd2458a30f32352531d822ed15e229c38ffa644df03ad
+# made of 799e54537c5711085e91dee34a5c0aea7e7e76c507a77300691c98614f77cb61
 format = 1
 
 [[entity]]
 id = "slab"
 name = "Slab"
-at = [0, -0.035, 2]
+at = [0.02, -0.005, 2]
 
 [entity.Sprite]
 image = "kept/mural/slab"

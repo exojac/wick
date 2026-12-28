@@ -118,23 +118,49 @@ def brim(kind, seed, w=1536, h=224):
     out.save(f"ground/{kind}_top")
 
 
-def flank(kind, seed, w=1024, h=176):
-    """The brim of what faces sideways or down: bare stone."""
+def flank(kind, seed, w=2048, h=288):
+    """The brim of what faces sideways or down: sheared rock, in ledges and deep steps."""
     k = KINDS[kind]
     rock = [hexc(c) for c in k["rock"]]
+    dark = [rock[0] * 0.7, rock[0], rock[1], rock[2], rock[3]]
     s = Sheet(w * 3, h)
+    line = int(h * 0.3)
     for turn in range(3):
         rr = rng(seed + 21)
-        x = 0
-        while x < w:
-            wide, hh = rr.uniform(60, 150), rr.uniform(46, 90)
-            cx, cy = turn * w + x + wide / 2, 74 + rr.uniform(-10, 8)
-            pts = [(cx + math.cos(a) * wide * 0.62 * rr.uniform(0.78, 1.12), cy + math.sin(a) * hh * 0.58 * rr.uniform(0.8, 1.14)) for a in np.linspace(0, 2 * math.pi, 8, endpoint=False)]
-            s.solid(curve(pts, steps=6), rock, light=(-0.45, -0.8), round_=24, seed=int(rr.integers(1e6)), brush=4, up=0.45, tone=-0.05 + rr.uniform(-0.07, 0.07))
-            x += wide * 0.62
-    fade = 1 - smooth(h * 0.5, h * 0.96, np.arange(h))[:, None]
-    n = noise(h, w * 3, 30, seed + 5, 3, wrap=True)
-    s.a = np.clip(s.a * np.clip(fade * 1.25 + n * 0.25 * (fade < 0.98), 0, 1), 0, 1)
+        for layer in range(3):
+            x = 0
+            while x < w:
+                wide = rr.uniform(*((150, 340), (90, 260), (46, 130))[layer])
+                rise = rr.uniform(*((-8, 14), (-10, 26), (0, 20))[layer])
+                deep = rr.uniform(*((130, 190), (70, 130), (30, 62))[layer])
+                if layer == 2 and rr.random() < 0.45:
+                    x += wide
+                    continue
+                a = turn * w + x
+                b = a + wide * rr.uniform(0.84, 1.02)
+                slope = rr.uniform(-15, 15)
+                bite = rr.uniform(0.25, 0.75)
+                pts = np.array([
+                    (a, line - rise * 0.2 + 12),
+                    (a + rr.uniform(6, 22), line - rise - slope),
+                    (a + (b - a) * bite, line - rise + rr.uniform(-6, 7)),
+                    (b - rr.uniform(4, 18), line - rise + slope),
+                    (b, line + rr.uniform(6, 30)),
+                    (b - rr.uniform(0, 34), line + deep * rr.uniform(0.5, 0.8)),
+                    (a + (b - a) * rr.uniform(0.3, 0.7), line + deep),
+                    (a + rr.uniform(0, 26), line + deep * rr.uniform(0.4, 0.7)),
+                ], float)
+                s.solid(pts, dark if layer == 0 else rock, light=(-0.35, -0.85), round_=(40, 24, 13)[layer], seed=int(rr.integers(1e6)), brush=4, up=0.4, rough=0.5, grain=26, ragged=3, tone=(-0.12, -0.02, 0.05)[layer] + rr.uniform(-0.09, 0.09))
+                if layer == 1:
+                    for q in range(int(rr.integers(1, 4))):
+                        cx = a + (b - a) * rr.uniform(0.15, 0.85)
+                        strokes(s, [stroke([(cx, line - rise + 6), (cx + rr.normal() * 12, line + deep * 0.3), (cx + rr.normal() * 20, line + deep * 0.72)], rr.uniform(3, 7), (1, 0.2))], [rock[0] * 0.7], 2)
+                x += wide * (0.80, 1.0, 1.5)[layer]
+    fade = 1 - smooth(h * 0.52, h * 0.97, np.arange(h))[:, None]
+    n = noise(h, w * 3, 44, seed + 5, 4, wrap=True)
+    s.a = np.clip(s.a * np.clip(fade * 1.35 + n * 0.5 * (fade < 0.98), 0, 1), 0, 1)
+    long = noise(1, w * 3, 520, seed + 9, 3, wrap=True)[0]
+    s.rgb = np.clip(s.rgb * (1.0 + 0.42 * long)[None, :, None], 0, 1)
     out = Sheet(w, h)
     for f in ("rgb", "a", "z", "glow"):
         setattr(out, f, getattr(s, f)[:, w:2 * w].copy())

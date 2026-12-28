@@ -58,6 +58,21 @@ impl Boss._wave(stage: Stage, x: float) {
     for name in ["fx/slam", "fx/heave", "fx/turf"] {
         stage.puff(stage.effect(name), (x, self.ground + 0.1, -0.1));
     }
+    stage.picture(
+        "shock",
+        {
+            "Sprite": Sprite(
+                sheet=SheetRef("fx/shock"),
+                clip="burst",
+                lit=0.0,
+                haze=0.0,
+                shine=1.4,
+                order=7,
+            ),
+            "Animator": Animator(clip="burst"),
+        },
+        (x, self.ground - 0.1, -0.04),
+    );
     stage.ripple((x, self.ground + 0.3, 0.0), 5.0, 0.11, 0.4);
     stage.sound("sfx/slam", volume=0.95);
     self.tale.shake = 0.7;
@@ -168,7 +183,7 @@ impl Boss.tick(stage: Stage) {
         stage.sound("sfx/whoosh", volume=0.8, pitch=0.7);
     } elif self.mood == "slam" {
         if stage.happened(self.id, "land") {
-            self._wave(stage, x + self.way * 3.2);
+            self._wave(stage, x + self.way * 4.7);
         }
         if self.spell <= 0.0 {
             (self.mood, self.spell) = ("rest", 0.5 if self.angry() else 0.95);

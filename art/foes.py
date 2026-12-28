@@ -297,7 +297,7 @@ def snuffer():
     s = Sheet(560, 660)
     r = rng(77)
     hem = [(18, 612)] + [(18 + 524 * q / 26 + r.normal() * 5, (650 + r.uniform(-8, 9)) if q % 2 else (598 + r.uniform(-30, 26))) for q in range(1, 26)] + [(544, 610)]
-    o = np.concatenate([curve([(228, 14), (176, 110), (120, 300), (60, 520), hem[0]], False), np.array(hem[1:-1], float), curve([hem[-1], (490, 500), (430, 290), (380, 110), (334, 14)], False)])
+    o = np.concatenate([curve([(228, 14), (176, 110), (120, 300), (60, 520), hem[0]], False), np.array(hem[1:-1], float), curve([hem[-1], (516, 500), (462, 330), (424, 200), (372, 96), (334, 14)], False)])
     s.solid(o, ROBE, light=(-0.6, -0.6), round_=120, rough=0.12, grain=90, seed=19, brush=4, up=0.35)
     for (x0, x1, w) in [(240, 110, 22), (262, 190, 18), (284, 276, 24), (304, 360, 18), (322, 450, 22), (250, 60, 14), (326, 510, 14)]:
         f = lambda v: math.sin(math.pi * min(1, v + 0.04))
@@ -310,9 +310,13 @@ def snuffer():
         strokes(s, [stroke([(x - 11, y - 4), (x - 7, y + 28)], 3, (0.6, 0.6))], [ROBE[3]], 2)
     for y, a in ((210, 1.0), (236, 0.7)):
         strokes(s, [stroke([(150, y), (280, y + 34), (408, y)], 15 * a, (1, 1))], [BRASS[2] * a], 10)
+    flap = curve([(296, 70), (396, 150), (452, 300), (478, 470), (470, 560), (436, 520), (404, 556), (392, 430), (352, 260)], steps=6)
+    s.solid(flap, ROBE, light=(-0.6, -0.6), round_=40, rough=0.12, grain=60, seed=21, brush=4, up=0.4, tone=0.05)
+    strokes(s, [stroke([(330, 130), (404, 300), (432, 510)], 12, (0.4, 1))], [ROBE[0]], 5)
     s.solid(circle(280, 246, 26), BRASS, round_=16, brush=1, rough=0)
     eye(s, 280, 246, 10)
-    s.light_rim(ROBE[4], 0.6, (-0.7, -0.7), 3)
+    s.light_rim(ROBE[4], 0.8, (-0.7, -0.7), 4)
+    s.light_rim(ROBE[4], 0.45, (0.9, -0.3), 3)
     s.save("boss/robe", glow=True)
     s = Sheet(420, 470)
     s.lay(fill(s.h, s.w, curve([(110, 330), (210, 300), (310, 330), (290, 430), (210, 452), (130, 430)])), SOOT[0])
@@ -331,10 +335,15 @@ def snuffer():
         eye(s, x, 428, rr, ry=rr * 0.7)
     s.save("boss/head", glow=True)
     s = Sheet(120, 330)
-    s.solid(stroke([(58, 14), (66, 150), (56, 270)], 92, lambda v: (0.42 + 0.62 * min(1, v * 3.4)) * (1 - 0.42 * v)), ROBE, round_=34, brush=3, rough=0.1, tone=0.03, up=0.3)
-    s.solid(circle(56, 280, 30, 26), SOOT[1:], round_=14, brush=1, rough=0)
+    s.solid(stroke([(58, 200), (56, 270)], 26, (0.9, 0.8)), SOOT[1:], round_=11, brush=1, rough=0)
+    s.solid(circle(56, 280, 27, 25), SOOT[1:], round_=12, brush=1, rough=0)
     for k in range(4):
-        s.solid(stroke([(36 + k * 13, 288), (33 + k * 14, 308), (38 + k * 12, 327)], 13, (1, 0.45)), SOOT[1:], round_=6, brush=0, rough=0, tone=0.12)
+        s.solid(stroke([(30, 268 + k * 11), (56, 264 + k * 11), (82, 270 + k * 11)], 13, (0.7, 0.8)), SOOT[1:], round_=6, brush=0, rough=0, tone=0.10 + 0.03 * k)
+    cuff = [(56, 8), (86, 40), (92, 110), (104, 196), (114, 262), (96, 238), (88, 262), (70, 236), (58, 258), (42, 234), (26, 256), (8, 246), (18, 180), (26, 100), (30, 36)]
+    s.solid(np.concatenate([curve([cuff[0], cuff[1], cuff[2], cuff[3], cuff[4]], False), np.array(cuff[5:12], float), curve(cuff[11:] + cuff[:1], False)]), ROBE, round_=36, brush=3, rough=0.14, tone=0.04, up=0.35)
+    for a, b_, c in [((58, 40), (74, 140), (92, 236)), ((52, 50), (52, 150), (56, 238)), ((46, 60), (34, 150), (26, 236))]:
+        strokes(s, [stroke([a, b_, c], 8, (0.3, 1))], [ROBE[0]], 3)
+        strokes(s, [stroke([(a[0] - 6, a[1]), (b_[0] - 6, b_[1]), (c[0] - 7, c[1])], 3.5, (0.3, 1))], [ROBE[3]], 4)
     s.light_rim(ROBE[4], 0.6, (-0.8, -0.4), 2.5)
     s.save("boss/arm")
     s = Sheet(980, 230)

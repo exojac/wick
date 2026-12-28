@@ -16,7 +16,7 @@ def aseprite():
     frames = []
     for f in range(n):
         t = f / 6
-        open_ = abs(math.cos(math.pi * t)) if f < 6 else (0.25, 0.16)[f - 6]
+        open_ = 0.42 + 0.58 * abs(math.cos(math.pi * t)) if f < 6 else (0.52, 0.46)[f - 6]
         wing = Sheet(w, h)
         blue = [hexc(c) for c in ("#173a78", "#3f93d8", "#a4e6fb", "#f4ffff")]
         for sd in (-1, 1):
@@ -106,13 +106,27 @@ def psd():
             figures.lay(fill(h, w, curve([(x + lean + d * 9 * s_ + 4 * math.cos(q), head + 3 + 7 * s_ * math.sin(q)) for q in np.linspace(0, 6.28, 8)[:-1]])), pal[0])
     for (x, s_, lit), (x2, s2, _) in zip(crowd, crowd[1:]):
         y, y2 = 540 - 120 * s_, 540 - 120 * s2
-        strokes(figures, [stroke([(x + 24 * s_, y), ((x + x2) / 2, max(y, y2) + 30), (x2 - 24 * s2, y2)], 7, (1, 1))], [gold[1]], 6)
+        figures.solid(stroke([(x + 24 * s_, y), (x + 42 * s_, y + 24), ((x + x2) / 2, max(y, y2) + 30)], 17, (1, 0.6)), [pal[0], pal[1], pal[2]], round_=7, brush=1, rough=0.1)
+        figures.solid(stroke([(x2 - 24 * s2, y2), (x2 - 42 * s2, y2 + 24), ((x + x2) / 2, max(y, y2) + 30)], 17, (1, 0.6)), [pal[0], pal[1], pal[2]], round_=7, brush=1, rough=0.1)
     flames = Sheet(w, h)
     for k, (x, s_, lit) in enumerate(crowd):
         if lit:
             x += 10 * math.sin(k * 2.1)
             y = 540 - 236 * s_ - 30 * s_
             flames.solid(curve([(x + 5, y - 74 * s_), (x + 20 * s_, y - 22 * s_), (x + 15 * s_, y + 6), (x - 15 * s_, y + 6), (x - 20 * s_, y - 22 * s_)]), [hexc(c) for c in ("#c8480c", "#ff9a34", "#ffd878", "#fffbe0")], round_=14, brush=1, rough=0)
+    for k, (x, s_, lit) in enumerate(crowd):
+        for d in (-0.5, 0.0, 0.5):
+            strokes(figures, [stroke([(x + d * 20 * s_, 540 - 160 * s_), (x + d * 60 * s_, 540 - 70 * s_), (x + d * 84 * s_, 538)], 5, (0.3, 1))], [pal[0]], 3)
+            strokes(figures, [stroke([(x + d * 20 * s_ - 5, 540 - 150 * s_), (x + d * 60 * s_ - 6, 540 - 70 * s_), (x + d * 84 * s_ - 7, 536)], 2.4, (0.3, 1))], [pal[3]], 4)
+    worn = noise(h, w, 90, 41, 4) + 0.7 * noise(h, w, 16, 42, 3)
+    chips = smooth(0.46, 0.40, worn)
+    edge_ = np.minimum(np.minimum(np.arange(w)[None, :], w - np.arange(w)[None, :]), np.minimum(np.arange(h)[:, None], h - np.arange(h)[:, None]))
+    frame_.a = frame_.a * smooth(0.22, 0.12, worn)
+    figures.a = figures.a * (0.35 + 0.65 * chips)
+    slab.a = slab.a * smooth(-4, 4, edge_ - 26 - 50 * np.maximum(0, worn))
+    for c in ([(880, 90), (760, 150), (700, 250), (560, 300), (520, 430)], [(20, 420), (120, 400), (180, 480), (300, 520)], [(700, 250), (740, 360), (700, 470), (760, 600)]):
+        strokes(slab, [stroke(c, 7, (1, 0.3))], [pal[0] * 0.5], 2)
+        strokes(slab, [stroke([(x + 4, y + 4) for x, y in c], 2.5, (1, 0.3))], [pal[3]], 2)
     light = Sheet(w, h)
     yy, xx = np.mgrid[0:h, 0:w]
     g = np.zeros((h, w))

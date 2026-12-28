@@ -48,10 +48,15 @@ def trunk(kind, name, seed, w=640, h=1500, strands=7, hollow=False):
         sd = r.choice([-1, 1])
         x = w / 2 + lean * (1 - a / h)
         lg = r.uniform(120, 250)
-        strand(s, [(x + sd * 30, a), (x + sd * lg * 0.55, a - r.uniform(10, 60)), (x + sd * lg, a + r.uniform(-90, 130))], r.uniform(16, 34), pal, seed + 30 + n, taper=(1, 0.15), tone=-0.04)
-        for q in range(int(r.integers(1, 4))):
-            u = r.uniform(0.4, 0.85)
-            strand(s, [(x + sd * lg * u, a - 14), (x + sd * lg * (u + 0.12), a + r.uniform(-50, 40)), (x + sd * lg * (u + 0.30), a + r.uniform(-120, 90))], r.uniform(7, 14), pal, seed + 90 + n * 4 + q, taper=(1, 0.1), tone=-0.04)
+        limb = [(x, a + 30), (x + sd * lg * 0.4, a - r.uniform(0, 40)), (x + sd * lg * 0.75, a - r.uniform(10, 90)), (x + sd * lg * 1.15, a + r.uniform(-150, 60))]
+        strand(s, limb, r.uniform(26, 46), pal, seed + 30 + n, taper=(1, 0.05), tone=-0.04)
+        line = curve(limb, False, 12)
+        for q in range(int(r.integers(2, 5))):
+            u = r.uniform(0.35, 0.85)
+            (bx, by) = line[int(u * (len(line) - 1))]
+            t = lg * (1.0 - u) * r.uniform(0.7, 1.3)
+            up = r.choice([-1, -1, 1])
+            strand(s, [(bx, by), (bx + sd * t * 0.45, by + up * t * 0.22), (bx + sd * t * 0.85, by + up * t * 0.62)], 15 * (1.1 - u), pal, seed + 90 + n * 4 + q, taper=(1, 0.05), tone=-0.04)
     for n in range(30):
         ys, xs = np.where(s.a > 0.9)
         k = r.integers(len(ys))
@@ -134,6 +139,86 @@ def crag(kind, name, seed, w=1200, h=760):
         if kind == "kiln":
             continue
         s.solid(curve([(x - wide * 0.42, h - tall * 0.9), (x, h - tall * 1.02), (x + wide * 0.44, h - tall * 0.87), (x + wide * 0.2, h - tall * 0.78), (x - wide * 0.12, h - tall * 0.8)]), moss, round_=14, ragged=7, seed=seed + 50 + n, brush=3, tone=-0.1, up=0.8)
+    faded(s)
+    s.save(f"back/{name}")
+
+
+def stump(name, seed, w=900, h=640):
+    """What is left of a felled giant: a torn stump on its roots, with shelves of fungus."""
+    pal = [hexc(c) for c in KINDS["root"]["rock"]]
+    moss = [hexc(c) for c in KINDS["root"]["moss"]]
+    shelf = [hexc(c) for c in ("#123a4a", "#2a7a8c", "#6cc6cc", "#c6f4ea")]
+    r = rng(seed)
+    s = Sheet(w, h)
+    for n in range(8):
+        t = n / 7 - 0.5
+        foot = w / 2 + t * w * 0.92
+        strand(s, [(foot, h + 20), (w / 2 + t * w * 0.5, h * 0.80), (w / 2 + t * 260, h * 0.52), (w / 2 + t * 280 + r.normal() * 14, h * (0.30 - 0.18 * abs(math.sin(n * 2.3))))], r.uniform(74, 120), pal, seed + n, taper=(0.95, 0.04), tone=-0.05 - 0.1 * abs(t) + r.uniform(-0.04, 0.05))
+    for n in range(40):
+        t = r.uniform(-0.45, 0.45)
+        y = r.uniform(0.32, 0.8) * h
+        x = w / 2 + t * 270 * (1 + max(0, y / h - 0.5) * 2)
+        strokes(s, [stroke([(x, y), (x + t * 18, y + 50), (x + t * 60, y + 105)], r.uniform(3, 8), (0.2, 0.2))], [pal[0] if n % 3 else pal[3]], 3)
+    for n, (x, y, ww) in enumerate([(330, 330, 70), (352, 392, 92), (322, 452, 60), (572, 300, 64), (556, 366, 84)]):
+        o = curve([(x - ww, y), (x - ww * 0.4, y - 20), (x + ww * 0.5, y - 18), (x + ww, y + 2), (x + ww * 0.3, y + 17), (x - ww * 0.5, y + 16)])
+        s.solid(o, shelf, round_=12, brush=2, rough=0.1, up=0.7, seed=n)
+        s.glow = np.maximum(s.glow, fill(h, w, o) * 0.18)
+    for n in range(12):
+        x, y = w / 2 + r.uniform(-210, 210), h * r.uniform(0.60, 0.84)
+        s.solid(curve([(x - 40, y), (x, y - 18), (x + 44, y + 2), (x + 20, y + 34), (x - 24, y + 28)]), moss, round_=12, ragged=6, seed=seed + 40 + n, brush=2, up=0.8, tone=-0.1)
+    faded(s)
+    s.save(f"back/{name}", glow=True)
+
+
+def statue(name, seed, kind="root", w=640, h=1100):
+    """One who carried the light before: a hooded candle of stone, tall as a tree, its lantern dark."""
+    pal = [hexc(c) for c in KINDS[kind]["rock"]]
+    moss = [hexc(c) for c in KINDS[kind]["moss"]]
+    r = rng(seed)
+    s = Sheet(w, h)
+    s.solid(curve([(320, 250), (420, 330), (470, 560), (520, 860), (560, h + 20), (90, h + 20), (130, 860), (170, 560), (224, 330)]), pal, round_=120, grain=80, rough=0.25, seed=seed, brush=5, up=0.3)
+    for k, (x0, x1) in enumerate([(250, 150), (284, 240), (330, 330), (370, 420), (400, 505)]):
+        strokes(s, [stroke([(x0, 380), ((x0 + x1) / 2 + 8, 680), (x1, h)], 20, (0.3, 1))], [pal[0]], 5)
+        strokes(s, [stroke([(x0 - 14, 390), ((x0 + x1) / 2 - 8, 680), (x1 - 20, h)], 8, (0.3, 1))], [pal[3]], 6)
+    s.solid(curve([(320, 70), (410, 130), (436, 250), (400, 350), (320, 382), (240, 350), (204, 250), (230, 130)]), pal, round_=80, grain=50, rough=0.2, seed=seed + 1, brush=4, up=0.35, tone=0.03)
+    s.lay(fill(h, w, curve([(320, 150), (382, 196), (394, 268), (364, 336), (320, 352), (276, 336), (246, 268), (258, 196)])), pal[0] * 0.8, 6.0)
+    for x in (292, 350):
+        s.solid(curve([(x + 15 * math.cos(a), 262 + 27 * math.sin(a)) for a in np.linspace(0, 6.28, 12)[:-1]]), [pal[2], pal[3], pal[4]], round_=8, brush=1, rough=0, tone=-0.06)
+    s.solid(curve([(320, 4), (346, 58), (338, 92), (302, 92), (294, 58)]), pal, round_=16, seed=seed + 2, brush=2, tone=0.05)
+    s.solid(stroke([(400, 420), (500, 520), (470, 640)], 64, (1, 0.7)), pal, round_=26, seed=seed + 3, brush=3, tone=0.05)
+    s.solid(stroke([(236, 420), (170, 540), (300, 640), (440, 650)], 60, (1, 0.7)), pal, round_=26, seed=seed + 4, brush=3, tone=0.02)
+    iron = [hexc(c) for c in ("#0b0c12", "#1c1f2a", "#383c4a", "#6a6f80")]
+    s.solid(curve([(456, 660), (516, 690), (520, 800), (456, 826), (392, 800), (396, 690)]), iron, round_=20, brush=2, rough=0.1)
+    for x in (418, 456, 494):
+        s.lay(fill(h, w, np.array([(x - 12, 704), (x + 12, 704), (x + 12, 790), (x - 12, 790)], float)), iron[0] * 0.6)
+    for a, b_, c in [((250, 420), (300, 560), (270, 760)), ((420, 700), (380, 860), (440, 1010)), ((372, 130), (352, 190), (376, 240))]:
+        strokes(s, [stroke([a, b_, c], 9, (0.4, 0.3))], [pal[0] * 0.7], 2)
+    for x, y, ww in [(320, 92, 70), (246, 120, 40), (182, 556, 46), (232, 404, 50), (420, 412, 56), (478, 590, 44), (150, 860, 54), (510, 850, 50)]:
+        s.solid(curve([(x - ww, y + 6), (x - ww * 0.3, y - 14), (x + ww * 0.6, y - 10), (x + ww, y + 8), (x + ww * 0.5, y + 34), (x + ww * 0.1, y + 62), (x - ww * 0.5, y + 28)]), moss, round_=13, ragged=6, seed=int(x + y), brush=2, up=0.8, tone=-0.06)
+    faded(s)
+    s.save(f"back/{name}")
+
+
+def greatbell(name, seed, w=1100, h=820):
+    """The bell that called the choir, fallen and half sunk, split from lip to crown."""
+    pal = [hexc(c) for c in ("#0a1024", "#1c2f50", "#3a5a78", "#7a94a0", "#d0dcc8")]
+    moss = [hexc(c) for c in KINDS["drown"]["moss"]]
+    s = Sheet(w, h)
+    t = -0.36
+    def at(x, y):
+        return (w * 0.5 + x * math.cos(t) - y * math.sin(t), h * 0.60 + x * math.sin(t) + y * math.cos(t))
+    s.solid(curve([at(*p) for p in [(0, -420), (110, -390), (180, -280), (210, -90), (270, 90), (390, 220), (0, 270), (-390, 220), (-270, 90), (-210, -90), (-180, -280), (-110, -390)]]), pal, round_=150, grain=90, rough=0.15, seed=seed, brush=5, up=0.3)
+    s.solid(curve([at(48 * math.cos(a), -446 + 44 * math.sin(a)) for a in np.linspace(0, 6.28, 14)[:-1]]), pal, round_=18, brush=2, tone=0.05)
+    for y, d, ww in ((-250, 188, 18), (-216, 194, 9), (60, 262, 16), (96, 276, 9), (196, 372, 22)):
+        strokes(s, [stroke([at(-d, y), at(0, y + 40), at(d, y)], ww, (1, 1))], [pal[3]], 8)
+        strokes(s, [stroke([at(-d, y + ww), at(0, y + 40 + ww), at(d, y + ww)], ww * 0.6, (1, 1))], [pal[0]], 4)
+    for k in range(5):
+        x = (k - 2) * 84
+        s.solid(curve([at(x + 22 * math.cos(a), -60 + 34 - abs(x) * 0.08 + 40 * math.sin(a)) for a in np.linspace(0, 6.28, 12)[:-1]]), pal, round_=9, brush=1, rough=0.1, tone=0.06)
+    s.lay(fill(h, w, np.array([at(60, 262), at(92, 150), at(58, 60), at(110, -40), at(84, -120), at(122, -40), at(84, 64), at(130, 160), at(128, 256)], float)), pal[0] * 0.6, 2.0)
+    for x, y, ww in [(-120, -380, 60), (40, -420, 50), (-210, -110, 60), (-300, 140, 70), (200, -60, 44)]:
+        (px, py) = at(x, y)
+        s.solid(curve([(px - ww, py + 6), (px - ww * 0.3, py - 14), (px + ww * 0.6, py - 10), (px + ww, py + 8), (px + ww * 0.4, py + 38), (px, py + 74), (px - ww * 0.5, py + 30)]), moss, round_=13, ragged=6, seed=int(x + y + 900), brush=2, up=0.8, tone=-0.06)
     faded(s)
     s.save(f"back/{name}")
 
@@ -224,6 +309,8 @@ if __name__ == "__main__":
         hang(kind, f"{kind}_hang", b + 8)
         if kind == "root":
             crag(kind, f"{kind}_crag", b + 10)
+            stump("root_crag2", b + 13)
+            statue("root_statue", b + 15)
         if kind == "root":
             far(kind, b)
             trunk(kind, f"{kind}_trunk1", b + 3)
@@ -297,7 +384,7 @@ def nave(name, seed, w=1400, h=960):
     s.save(f"back/{name}")
 
 
-def pipes(name, seed, w=1200, h=1000):
+def pipes(name, seed, w=1200, h=1000, ruin=False):
     """The pipes of a great organ, sunk in the silt."""
     pal = [hexc(c) for c in ("#0a1226", "#17294a", "#2c4d78", "#5b8cae", "#a8dce0")]
     s = Sheet(w, h)
@@ -307,13 +394,30 @@ def pipes(name, seed, w=1200, h=1000):
         x = 60 + k * (w - 120) / (n - 1)
         tall = h * (0.42 + 0.5 * abs(math.sin((k + 0.5) / n * math.pi * 1.5))) * r.uniform(0.92, 1.04)
         wd = 34
-        s.solid(np.array([(x - wd, h + 10), (x - wd, h - tall + 30), (x + wd, h - tall + 30), (x + wd, h + 10)], float), pal, light=(-0.9, -0.2), round_=33, grain=50, rough=0.05, seed=k, brush=3, up=0.2, tone=r.uniform(-0.06, 0.05))
-        s.solid(curve([(x + (wd + 5) * math.cos(a), h - tall + 30 + 13 * math.sin(a)) for a in np.linspace(0, 6.28, 12)[:-1]]), pal, round_=8, brush=1, rough=0, tone=0.12)
-        s.lay(fill(h, w, curve([(x + wd * 0.8 * math.cos(a), h - tall + 30 + 8 * math.sin(a)) for a in np.linspace(0, 6.28, 12)[:-1]])), pal[0])
-        m = curve([(x - 17, h - 170), (x, h - 214), (x + 17, h - 170), (x + 12, h - 150), (x - 12, h - 150)])
-        s.lay(fill(h, w, m), pal[0])
-    for y in (h - 120, h - 380):
-        s.solid(np.array([(10, y), (w - 10, y), (w - 10, y + 34), (10, y + 34)], float), pal, round_=14, brush=3, rough=0.1, tone=-0.02)
+        lean = 0.0
+        if ruin:
+            if k in (3, 4, 9):
+                continue
+            wd = r.uniform(24, 58)
+            tall *= r.uniform(0.35, 1.05)
+            lean = r.normal() * 70 if k % 3 == 2 else r.normal() * 8
+        top = h - tall + 30
+        tone = r.uniform(-0.06, 0.05)
+        snapped = ruin and k % 2 == 0
+        crown = [(x - wd + lean, top), (x + wd + lean, top)] if not snapped else [(x - wd + lean, top + 20), (x - wd * 0.5 + lean, top - 34), (x - wd * 0.1 + lean, top + 14), (x + wd * 0.4 + lean, top - 12), (x + wd + lean, top + 46)]
+        s.solid(np.array([(x - wd, h + 10)] + crown + [(x + wd, h + 10)], float), pal, light=(-0.9, -0.2), round_=33, grain=50, rough=0.05, seed=k, brush=3, up=0.2, tone=tone)
+        if not snapped:
+            s.solid(curve([(x + lean + (wd + 5) * math.cos(a), top + 13 * math.sin(a)) for a in np.linspace(0, 6.28, 12)[:-1]]), pal, round_=8, brush=1, rough=0, tone=0.12)
+            s.lay(fill(h, w, curve([(x + lean + wd * 0.8 * math.cos(a), top + 8 * math.sin(a)) for a in np.linspace(0, 6.28, 12)[:-1]])), pal[0])
+        for y in (0.45, 0.7):
+            if ruin:
+                yy = top + tall * y
+                s.solid(np.array([(x - wd - 5 + lean * (1 - y), yy), (x + wd + 5 + lean * (1 - y), yy), (x + wd + 5 + lean * (1 - y), yy + 17), (x - wd - 5 + lean * (1 - y), yy + 17)], float), pal, round_=7, brush=1, rough=0, tone=0.08)
+    if ruin:
+        s.solid(np.array([(180, h - 210), (640, h - 120), (632, h - 84), (172, h - 172)], float), pal, round_=14, brush=3, rough=0.2, tone=-0.02)
+    else:
+        for y in (h - 120, h - 380):
+            s.solid(np.array([(10, y), (w - 10, y), (w - 10, y + 34), (10, y + 34)], float), pal, round_=14, brush=3, rough=0.1, tone=-0.02)
     faded(s)
     s.save(f"back/{name}")
 
@@ -498,7 +602,7 @@ def dawn(w=2048, h=1152):
 def own():
     dawn()
     pillar("drown_trunk1", 501); pillar("drown_trunk2", 502, 460, 1300)
-    nave("drown_arch", 505); pipes("drown_crag", 507); farther("drown", 509)
+    nave("drown_arch", 505); pipes("drown_crag", 507); pipes("drown_crag2", 517, ruin=True); greatbell("drown_bell", 519); statue("drown_statue", 523, "drown"); farther("drown", 509)
     chimney("kiln_trunk1", 521); chimney("kiln_trunk2", 522, 440, 1350)
     furnace("kiln_arch", 525); wheel("kiln_wheel", 527); farther("kiln", 529)
 

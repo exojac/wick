@@ -1,8 +1,10 @@
 """The Snuffer, who put the kingdom's lights out."""
 import math;
 import from jacgame.game { Stage }
-import from jacgame.painted { Dye }
+import from jacgame.motion { Animator }
+import from jacgame.painted { Dye, Sprite }
 import from jacgame.objects { Lamp }
+import from jacgame.scene { SheetRef }
 
 glob LIFE: int = 38;
 

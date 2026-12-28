@@ -1592,7 +1592,7 @@ at = [-28.0082, -3.4, 5.6693]
 [entity.Sprite]
 order = -20
 image = "back/root_crag"
-dots = 89.882
+dots = 85.9792
 pivot_y = 0.0
 mirror = true
 
@@ -1602,12 +1602,12 @@ land = "root"
 [[entity]]
 id = "root-crag-2"
 name = "root-crag-2"
-at = [-9.8484, -3.4, 5.4518]
+at = [-13.4068, -3.4, 6.0261]
 
 [entity.Sprite]
 order = -20
 image = "back/root_crag"
-dots = 85.8261
+dots = 88.3765
 pivot_y = 0.0
 mirror = true
 
@@ -1617,12 +1617,12 @@ land = "root"
 [[entity]]
 id = "root-crag-3"
 name = "root-crag-3"
-at = [15.4958, -3.4, 6.8586]
+at = [17.0446, -3.4, 6.6795]
 
 [entity.Sprite]
 order = -20
 image = "back/root_crag"
-dots = 96.7259
+dots = 88.4759
 pivot_y = 0.0
 mirror = true
 
@@ -1632,14 +1632,14 @@ land = "root"
 [[entity]]
 id = "root-crag-4"
 name = "root-crag-4"
-at = [36.7579, -3.4, 6.2381]
+at = [33.1945, -3.4, 5.4665]
 
 [entity.Sprite]
 order = -20
 image = "back/root_crag"
-dots = 85.9463
+dots = 82.9204
 pivot_y = 0.0
-mirror = true
+mirror = false
 
 [entity.Back]
 land = "root"
@@ -1647,12 +1647,12 @@ land = "root"
 [[entity]]
 id = "root-crag-5"
 name = "root-crag-5"
-at = [54.1426, -3.4, 5.7936]
+at = [55.2357, -3.4, 6.0977]
 
 [entity.Sprite]
 order = -20
-image = "back/root_crag"
-dots = 78.5868
+image = "back/root_crag2"
+dots = 91.1705
 pivot_y = 0.0
 mirror = false
 
@@ -1662,14 +1662,14 @@ land = "root"
 [[entity]]
 id = "root-crag-6"
 name = "root-crag-6"
-at = [73.788, -3.4, 6.0977]
+at = [67.7879, -3.4, 6.3479]
 
 [entity.Sprite]
 order = -20
 image = "back/root_crag"
-dots = 85.2827
+dots = 95.3164
 pivot_y = 0.0
-mirror = true
+mirror = false
 
 [entity.Back]
 land = "root"
@@ -1677,14 +1677,14 @@ land = "root"
 [[entity]]
 id = "root-crag-7"
 name = "root-crag-7"
-at = [86.3403, -3.4, 6.3479]
+at = [91.4747, -3.4, 5.4436]
 
 [entity.Sprite]
 order = -20
 image = "back/root_crag"
-dots = 88.609
+dots = 82.5248
 pivot_y = 0.0
-mirror = true
+mirror = false
 
 [entity.Back]
 land = "root"
@@ -1692,16 +1692,16 @@ land = "root"
 [[entity]]
 id = "root-ray"
 name = "root-ray"
-at = [-27.9206, 14.0, 10.8612]
+at = [-29.3613, 14.0, 6.7474]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 4.0717
-tall = 14.1091
+wide = 5.3485
+tall = 16.2552
 pivot_y = 1.0
 color = [0.62, 1.0, 0.85]
-alpha = 0.3156
+alpha = 0.3908
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -1712,16 +1712,16 @@ land = "root"
 [[entity]]
 id = "root-ray-2"
 name = "root-ray-2"
-at = [-23.3062, 14.0, 4.2775]
+at = [-21.8852, 14.0, 8.7803]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 5.499
-tall = 15.3485
+wide = 4.0086
+tall = 15.5393
 pivot_y = 1.0
 color = [0.62, 1.0, 0.85]
-alpha = 0.3066
+alpha = 0.2425
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -1732,16 +1732,16 @@ land = "root"
 [[entity]]
 id = "root-ray-3"
 name = "root-ray-3"
-at = [-11.4886, 14.0, 4.8416]
+at = [-15.2276, 14.0, 8.5422]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 6.3121
-tall = 14.0086
+wide = 6.4967
+tall = 16.9979
 pivot_y = 1.0
 color = [0.62, 1.0, 0.85]
-alpha = 0.2601
+alpha = 0.4089
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -1752,16 +1752,16 @@ land = "root"
 [[entity]]
 id = "root-ray-4"
 name = "root-ray-4"
-at = [-4.4766, 14.0, 3.508]
+at = [-5.0717, 14.0, 7.4204]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 6.2169
-tall = 16.4967
+wide = 4.8602
+tall = 17.5572
 pivot_y = 1.0
 color = [0.62, 1.0, 0.85]
-alpha = 0.3549
+alpha = 0.3539
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -1772,16 +1772,16 @@ land = "root"
 [[entity]]
 id = "root-ray-5"
 name = "root-ray-5"
-at = [6.1049, 14.0, 9.5629]
+at = [6.4113, 14.0, 12.1747]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 5.7682
-tall = 14.8602
+wide = 4.5122
+tall = 14.0629
 pivot_y = 1.0
 color = [0.62, 1.0, 0.85]
-alpha = 0.3912
+alpha = 0.2116
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -1792,16 +1792,16 @@ land = "root"
 [[entity]]
 id = "root-ray-6"
 name = "root-ray-6"
-at = [18.5205, 14.0, 11.2154]
+at = [13.2146, 14.0, 7.3846]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 7.6699
-tall = 14.5122
+wide = 6.0534
+tall = 17.044
 pivot_y = 1.0
 color = [0.62, 1.0, 0.85]
-alpha = 0.1641
+alpha = 0.1784
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -1812,16 +1812,16 @@ land = "root"
 [[entity]]
 id = "root-ray-7"
 name = "root-ray-7"
-at = [22.0587, 14.0, 9.8764]
+at = [19.0898, 14.0, 5.4865]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 5.7538
-tall = 16.0534
+wide = 6.8891
+tall = 16.7323
 pivot_y = 1.0
 color = [0.62, 1.0, 0.85]
-alpha = 0.3579
+alpha = 0.2654
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -1832,16 +1832,16 @@ land = "root"
 [[entity]]
 id = "root-ray-8"
 name = "root-ray-8"
-at = [28.8132, 14.0, 3.4873]
+at = [29.754, 14.0, 5.7475]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 4.9946
-tall = 16.8891
+wide = 4.1248
+tall = 14.9891
 pivot_y = 1.0
 color = [0.62, 1.0, 0.85]
-alpha = 0.3376
+alpha = 0.1655
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -1852,16 +1852,16 @@ land = "root"
 [[entity]]
 id = "root-ray-9"
 name = "root-ray-9"
-at = [34.3262, 14.0, 11.2811]
+at = [36.089, 14.0, 12.7397]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 5.099
-tall = 14.1248
+wide = 4.8519
+tall = 15.2243
 pivot_y = 1.0
 color = [0.62, 1.0, 0.85]
-alpha = 0.2243
+alpha = 0.3121
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -1872,16 +1872,16 @@ land = "root"
 [[entity]]
 id = "root-ray-10"
 name = "root-ray-10"
-at = [42.0341, 14.0, 4.2227]
+at = [44.2234, 14.0, 4.0421]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 7.8959
-tall = 14.8519
+wide = 5.5563
+tall = 14.1009
 pivot_y = 1.0
 color = [0.62, 1.0, 0.85]
-alpha = 0.2396
+alpha = 0.2182
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -1892,16 +1892,16 @@ land = "root"
 [[entity]]
 id = "root-ray-11"
 name = "root-ray-11"
-at = [48.0328, 14.0, 6.7929]
+at = [54.1876, 14.0, 5.709]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 4.4168
-tall = 15.5563
+wide = 6.717
+tall = 17.5316
 pivot_y = 1.0
 color = [0.62, 1.0, 0.85]
-alpha = 0.1666
+alpha = 0.2369
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -1912,16 +1912,16 @@ land = "root"
 [[entity]]
 id = "root-ray-12"
 name = "root-ray-12"
-at = [57.3829, 14.0, 5.8078]
+at = [63.6151, 14.0, 10.9215]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 5.0836
-tall = 16.717
+wide = 6.4552
+tall = 14.716
 pivot_y = 1.0
 color = [0.62, 1.0, 0.85]
-alpha = 0.3896
+alpha = 0.207
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -1932,16 +1932,16 @@ land = "root"
 [[entity]]
 id = "root-ray-13"
 name = "root-ray-13"
-at = [61.4923, 14.0, 10.1467]
+at = [73.1236, 14.0, 11.9628]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 7.1686
-tall = 16.4552
+wide = 7.1192
+tall = 15.6849
 pivot_y = 1.0
 color = [0.62, 1.0, 0.85]
-alpha = 0.2065
+alpha = 0.1947
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -1952,16 +1952,16 @@ land = "root"
 [[entity]]
 id = "root-ray-14"
 name = "root-ray-14"
-at = [69.4848, 14.0, 10.0683]
+at = [83.41, 14.0, 8.7638]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 7.5851
-tall = 17.1192
+wide = 6.7275
+tall = 15.5406
 pivot_y = 1.0
 color = [0.62, 1.0, 0.85]
-alpha = 0.2695
+alpha = 0.2493
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -1972,16 +1972,16 @@ land = "root"
 [[entity]]
 id = "root-ray-15"
 name = "root-ray-15"
-at = [75.9471, 14.0, 9.9554]
+at = [90.7986, 14.0, 10.0897]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 6.3055
-tall = 16.7275
+wide = 7.7444
+tall = 17.3892
 pivot_y = 1.0
 color = [0.62, 1.0, 0.85]
-alpha = 0.2601
+alpha = 0.2607
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -1992,16 +1992,16 @@ land = "root"
 [[entity]]
 id = "root-ray-16"
 name = "root-ray-16"
-at = [81.4316, 14.0, 7.8275]
+at = [100.2539, 14.0, 6.9462]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 6.8359
-tall = 17.7444
+wide = 7.201
+tall = 14.371
 pivot_y = 1.0
 color = [0.62, 1.0, 0.85]
-alpha = 0.3803
+alpha = 0.2773
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -2012,56 +2012,16 @@ land = "root"
 [[entity]]
 id = "root-ray-17"
 name = "root-ray-17"
-at = [87.7416, 14.0, 12.2683]
+at = [107.7614, 14.0, 11.7761]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 5.5785
-tall = 17.201
+wide = 4.6106
+tall = 16.4686
 pivot_y = 1.0
 color = [0.62, 1.0, 0.85]
-alpha = 0.1841
-add = 1.0
-lit = 0.0
-haze = 0.15
-
-[entity.Back]
-land = "root"
-
-[[entity]]
-id = "root-ray-18"
-name = "root-ray-18"
-at = [96.167, 14.0, 11.0884]
-
-[entity.Sprite]
-order = -20
-image = "fx/ray"
-wide = 7.5104
-tall = 14.6106
-pivot_y = 1.0
-color = [0.62, 1.0, 0.85]
-alpha = 0.3205
-add = 1.0
-lit = 0.0
-haze = 0.15
-
-[entity.Back]
-land = "root"
-
-[[entity]]
-id = "root-ray-19"
-name = "root-ray-19"
-at = [103.1184, 14.0, 11.3357]
-
-[entity.Sprite]
-order = -20
-image = "fx/ray"
-wide = 6.2139
-tall = 17.8469
-pivot_y = 1.0
-color = [0.62, 1.0, 0.85]
-alpha = 0.2084
+alpha = 0.3236
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -5419,23 +5379,8 @@ at = [105.1372, -27.4, 6.5947]
 
 [entity.Sprite]
 order = -20
-image = "back/drown_crag"
-dots = 79.1823
-pivot_y = 0.0
-mirror = false
-
-[entity.Back]
-land = "drown"
-
-[[entity]]
-id = "drown-crag-2"
-name = "drown-crag-2"
-at = [121.8502, -27.4, 5.7626]
-
-[entity.Sprite]
-order = -20
-image = "back/drown_crag"
-dots = 82.1178
+image = "back/drown_crag2"
+dots = 89.8858
 pivot_y = 0.0
 mirror = true
 
@@ -5443,14 +5388,29 @@ mirror = true
 land = "drown"
 
 [[entity]]
-id = "drown-crag-3"
-name = "drown-crag-3"
-at = [139.0964, -27.4, 6.845]
+id = "drown-crag-2"
+name = "drown-crag-2"
+at = [125.4686, -27.4, 5.7294]
 
 [entity.Sprite]
 order = -20
-image = "back/drown_crag"
-dots = 81.5722
+image = "back/drown_crag2"
+dots = 89.0229
+pivot_y = 0.0
+mirror = false
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-crag-3"
+name = "drown-crag-3"
+at = [150.1147, -27.4, 6.7445]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_crag2"
+dots = 97.8804
 pivot_y = 0.0
 mirror = false
 
@@ -5460,12 +5420,12 @@ land = "drown"
 [[entity]]
 id = "drown-crag-4"
 name = "drown-crag-4"
-at = [161.3838, -27.4, 6.4178]
+at = [169.5253, -27.4, 6.5872]
 
 [entity.Sprite]
 order = -20
 image = "back/drown_crag"
-dots = 82.4229
+dots = 87.3426
 pivot_y = 0.0
 mirror = true
 
@@ -5475,14 +5435,14 @@ land = "drown"
 [[entity]]
 id = "drown-crag-5"
 name = "drown-crag-5"
-at = [180.4626, -27.4, 6.7299]
+at = [190.0474, -27.4, 5.5626]
 
 [entity.Sprite]
 order = -20
 image = "back/drown_crag"
-dots = 87.3426
+dots = 85.9175
 pivot_y = 0.0
-mirror = false
+mirror = true
 
 [entity.Back]
 land = "drown"
@@ -5490,16 +5450,16 @@ land = "drown"
 [[entity]]
 id = "drown-ray"
 name = "drown-ray"
-at = [100.508, -10.0, 10.0576]
+at = [101.2619, -10.0, 5.8827]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 5.5835
-tall = 16.7795
+wide = 5.2172
+tall = 17.8699
 pivot_y = 1.0
 color = [0.55, 0.72, 1.0]
-alpha = 0.1827
+alpha = 0.382
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -5510,16 +5470,16 @@ land = "drown"
 [[entity]]
 id = "drown-ray-2"
 name = "drown-ray-2"
-at = [107.9556, -10.0, 6.0431]
+at = [108.406, -10.0, 12.5084]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 7.8699
-tall = 17.416
+wide = 7.2424
+tall = 14.1991
 pivot_y = 1.0
 color = [0.55, 0.72, 1.0]
-alpha = 0.1825
+alpha = 0.3524
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -5530,16 +5490,16 @@ land = "drown"
 [[entity]]
 id = "drown-ray-3"
 name = "drown-ray-3"
-at = [119.7315, -10.0, 11.106]
+at = [119.7148, -10.0, 8.8152]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 4.1991
-tall = 16.9606
+wide = 5.7487
+tall = 14.7344
 pivot_y = 1.0
 color = [0.55, 0.72, 1.0]
-alpha = 0.363
+alpha = 0.3146
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -5550,16 +5510,16 @@ land = "drown"
 [[entity]]
 id = "drown-ray-4"
 name = "drown-ray-4"
-at = [128.298, -10.0, 7.3719]
+at = [123.3246, -10.0, 8.3035]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 4.7344
-tall = 16.3781
+wide = 4.2938
+tall = 15.9475
 pivot_y = 1.0
 color = [0.55, 0.72, 1.0]
-alpha = 0.2328
+alpha = 0.2254
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -5570,16 +5530,16 @@ land = "drown"
 [[entity]]
 id = "drown-ray-5"
 name = "drown-ray-5"
-at = [134.7707, -10.0, 3.7346]
+at = [130.5969, -10.0, 10.4586]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 5.9475
-tall = 15.0069
+wide = 7.455
+tall = 16.7689
 pivot_y = 1.0
 color = [0.55, 0.72, 1.0]
-alpha = 0.2802
+alpha = 0.3925
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -5590,16 +5550,16 @@ land = "drown"
 [[entity]]
 id = "drown-ray-6"
 name = "drown-ray-6"
-at = [141.9757, -10.0, 11.6375]
+at = [142.9101, -10.0, 10.5146]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 6.7689
-tall = 17.5776
+wide = 4.5713
+tall = 16.2231
 pivot_y = 1.0
 color = [0.55, 0.72, 1.0]
-alpha = 0.3899
+alpha = 0.4113
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -5610,16 +5570,16 @@ land = "drown"
 [[entity]]
 id = "drown-ray-7"
 name = "drown-ray-7"
-at = [150.5391, -10.0, 4.4282]
+at = [154.2808, -10.0, 6.1298]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 6.2231
-tall = 17.8669
+wide = 4.5907
+tall = 14.2534
 pivot_y = 1.0
 color = [0.55, 0.72, 1.0]
-alpha = 0.3537
+alpha = 0.1653
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -5630,16 +5590,16 @@ land = "drown"
 [[entity]]
 id = "drown-ray-8"
 name = "drown-ray-8"
-at = [159.1635, -10.0, 4.4766]
+at = [161.5128, -10.0, 4.7216]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 4.2534
-tall = 14.0817
+wide = 7.8082
+tall = 15.1223
 pivot_y = 1.0
 color = [0.55, 0.72, 1.0]
-alpha = 0.314
+alpha = 0.2215
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -5650,16 +5610,16 @@ land = "drown"
 [[entity]]
 id = "drown-ray-9"
 name = "drown-ray-9"
-at = [167.6902, -10.0, 12.5205]
+at = [167.3523, -10.0, 7.6512]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 5.1223
-tall = 14.9456
+wide = 6.6755
+tall = 16.2412
 pivot_y = 1.0
 color = [0.55, 0.72, 1.0]
-alpha = 0.3435
+alpha = 0.2205
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -5670,16 +5630,16 @@ land = "drown"
 [[entity]]
 id = "drown-ray-10"
 name = "drown-ray-10"
-at = [174.3117, -10.0, 9.6887]
+at = [179.8406, -10.0, 8.7281]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 6.2412
-tall = 14.9306
+wide = 5.546
+tall = 17.9114
 pivot_y = 1.0
 color = [0.55, 0.72, 1.0]
-alpha = 0.37
+alpha = 0.175
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -5690,36 +5650,16 @@ land = "drown"
 [[entity]]
 id = "drown-ray-11"
 name = "drown-ray-11"
-at = [183.1787, -10.0, 6.865]
+at = [187.165, -10.0, 6.0505]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 7.9114
-tall = 14.2309
+wide = 7.0177
+tall = 16.9878
 pivot_y = 1.0
 color = [0.55, 0.72, 1.0]
-alpha = 0.2259
-add = 1.0
-lit = 0.0
-haze = 0.15
-
-[entity.Back]
-land = "drown"
-
-[[entity]]
-id = "drown-ray-12"
-name = "drown-ray-12"
-at = [191.1325, -10.0, 10.5442]
-
-[entity.Sprite]
-order = -20
-image = "fx/ray"
-wide = 6.9878
-tall = 15.6536
-pivot_y = 1.0
-color = [0.55, 0.72, 1.0]
-alpha = 0.3789
+alpha = 0.2675
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -5911,7 +5851,7 @@ color = [0.035, 0.15, 0.36]
 low = [0.006, 0.02, 0.09]
 alpha = 0.34
 gleam = [0.45, 0.75, 1.0]
-bend = 0.022
+bend = 0.012
 
 [[entity]]
 id = "pool-2"
@@ -5925,7 +5865,7 @@ color = [0.05, 0.13, 0.38]
 low = [0.008, 0.015, 0.08]
 alpha = 0.34
 gleam = [0.55, 0.68, 1.0]
-bend = 0.022
+bend = 0.012
 
 [[entity]]
 id = "shaft"
@@ -6512,6 +6452,140 @@ sway = 0.09
 spread = 0.35
 
 [entity.Body]
+
+[[entity]]
+id = "niche"
+name = "niche"
+at = [190.0, -6.4, -0.02]
+
+[entity.Sprite]
+image = "props/drown_niche"
+dots = 150.0
+pivot_y = 0.0
+order = 11
+
+[[entity]]
+id = "nichelight"
+name = "nichelight"
+at = [190.0, -5.6, -0.8]
+
+[entity.Light]
+color = [1.0, 0.62, 0.3]
+power = 7.0
+reach = 4.2
+
+[[entity]]
+id = "niche-2"
+name = "niche-2"
+at = [190.6, -12.6, -0.02]
+
+[entity.Sprite]
+image = "props/drown_niche"
+dots = 150.0
+pivot_y = 0.0
+order = 11
+
+[[entity]]
+id = "nichelight-2"
+name = "nichelight-2"
+at = [190.6, -11.8, -0.8]
+
+[entity.Light]
+color = [1.0, 0.62, 0.3]
+power = 7.0
+reach = 4.2
+
+[[entity]]
+id = "niche-3"
+name = "niche-3"
+at = [189.6, -18.6, -0.02]
+
+[entity.Sprite]
+image = "props/drown_niche"
+dots = 150.0
+pivot_y = 0.0
+order = 11
+
+[[entity]]
+id = "nichelight-3"
+name = "nichelight-3"
+at = [189.6, -17.8, -0.8]
+
+[entity.Light]
+color = [1.0, 0.62, 0.3]
+power = 7.0
+reach = 4.2
+
+[[entity]]
+id = "niche-4"
+name = "niche-4"
+at = [178.9, -9.6, -0.02]
+
+[entity.Sprite]
+image = "props/drown_niche"
+dots = 150.0
+pivot_y = 0.0
+order = 11
+
+[[entity]]
+id = "nichelight-4"
+name = "nichelight-4"
+at = [178.9, -8.8, -0.8]
+
+[entity.Light]
+color = [1.0, 0.62, 0.3]
+power = 7.0
+reach = 4.2
+
+[[entity]]
+id = "niche-5"
+name = "niche-5"
+at = [178.6, -3.0, -0.02]
+
+[entity.Sprite]
+image = "props/drown_niche"
+dots = 150.0
+pivot_y = 0.0
+order = 11
+
+[[entity]]
+id = "nichelight-5"
+name = "nichelight-5"
+at = [178.6, -2.2, -0.8]
+
+[entity.Light]
+color = [1.0, 0.62, 0.3]
+power = 7.0
+reach = 4.2
+
+[[entity]]
+id = "drown-landmark"
+name = "drown-landmark"
+at = [152.0, -26.4, 5.0]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_bell"
+dots = 118.0
+pivot_y = 0.0
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-landmark-2"
+name = "drown-landmark-2"
+at = [128.0, -25.4, 5.4]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_statue"
+dots = 112.0
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "drown"
 
 [[entity]]
 id = "sign-7"
@@ -7361,6 +7435,36 @@ alpha = 0.22
 add = 1.0
 lit = 0.0
 haze = 0.0
+
+[[entity]]
+id = "root-landmark"
+name = "root-landmark"
+at = [55.0, -1.8, 5.2]
+
+[entity.Sprite]
+order = -20
+image = "back/root_statue"
+dots = 112.0
+pivot_y = 0.0
+mirror = false
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-landmark-2"
+name = "root-landmark-2"
+at = [93.6, -1.6, 5.2]
+
+[entity.Sprite]
+order = -20
+image = "back/root_statue"
+dots = 112.0
+pivot_y = 0.0
+mirror = true
+
+[entity.Back]
+land = "root"
 
 [[entity]]
 id = "crack"
@@ -9400,7 +9504,7 @@ at = [216.0, 3.4, -0.3]
 [entity.Sprite]
 wide = 14.0
 tall = 7.0
-warp = 0.05
+warp = 0.018
 order = 40
 
 [[entity]]
@@ -10012,7 +10116,7 @@ at = [266.4, 3.8, -0.3]
 [entity.Sprite]
 wide = 9.4
 tall = 7.0
-warp = 0.05
+warp = 0.018
 order = 40
 
 [[entity]]
@@ -11531,10 +11635,10 @@ at = [280.7217, 3.6, 5.781]
 
 [entity.Sprite]
 order = -20
-image = "back/drown_crag"
-dots = 86.0514
+image = "back/drown_crag2"
+dots = 89.6601
 pivot_y = 0.0
-mirror = true
+mirror = false
 
 [entity.Back]
 land = "hall"
@@ -11542,12 +11646,12 @@ land = "hall"
 [[entity]]
 id = "hall-crag-2"
 name = "hall-crag-2"
-at = [303.7004, 3.6, 6.769]
+at = [306.2044, 3.6, 5.6973]
 
 [entity.Sprite]
 order = -20
 image = "back/drown_crag"
-dots = 81.7163
+dots = 92.2153
 pivot_y = 0.0
 mirror = true
 
@@ -11557,12 +11661,12 @@ land = "hall"
 [[entity]]
 id = "hall-crag-3"
 name = "hall-crag-3"
-at = [326.738, 3.6, 5.4606]
+at = [322.1099, 3.6, 5.9609]
 
 [entity.Sprite]
 order = -20
 image = "back/drown_crag"
-dots = 91.0327
+dots = 85.8498
 pivot_y = 0.0
 mirror = true
 
@@ -11572,16 +11676,16 @@ land = "hall"
 [[entity]]
 id = "hall-ray"
 name = "hall-ray"
-at = [277.9624, 21.0, 9.4821]
+at = [278.2259, 21.0, 4.0127]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 5.9789
-tall = 15.7807
+wide = 4.3665
+tall = 14.8069
 pivot_y = 1.0
 color = [0.72, 0.55, 1.0]
-alpha = 0.1863
+alpha = 0.2224
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -11592,16 +11696,16 @@ land = "hall"
 [[entity]]
 id = "hall-ray-2"
 name = "hall-ray-2"
-at = [282.5585, 21.0, 5.4014]
+at = [282.0409, 21.0, 7.2248]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 4.5294
-tall = 14.1975
+wide = 5.7285
+tall = 14.0132
 pivot_y = 1.0
 color = [0.72, 0.55, 1.0]
-alpha = 0.2698
+alpha = 0.275
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -11612,16 +11716,16 @@ land = "hall"
 [[entity]]
 id = "hall-ray-3"
 name = "hall-ray-3"
-at = [289.1591, 21.0, 7.4236]
+at = [290.8373, 21.0, 8.5456]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 5.4437
-tall = 15.5022
+wide = 7.9478
+tall = 16.9893
 pivot_y = 1.0
 color = [0.72, 0.55, 1.0]
-alpha = 0.3042
+alpha = 0.1739
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -11632,16 +11736,16 @@ land = "hall"
 [[entity]]
 id = "hall-ray-4"
 name = "hall-ray-4"
-at = [303.801, 21.0, 3.5347]
+at = [297.3353, 21.0, 9.1166]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 5.9681
-tall = 14.3388
+wide = 7.1037
+tall = 14.7093
 pivot_y = 1.0
 color = [0.72, 0.55, 1.0]
-alpha = 0.319
+alpha = 0.2456
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -11652,16 +11756,16 @@ land = "hall"
 [[entity]]
 id = "hall-ray-5"
 name = "hall-ray-5"
-at = [310.6065, 21.0, 6.2906]
+at = [305.7637, 21.0, 10.1452]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 5.0252
-tall = 15.8513
+wide = 4.0021
+tall = 14.2257
 pivot_y = 1.0
 color = [0.72, 0.55, 1.0]
-alpha = 0.3458
+alpha = 0.1796
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -11672,16 +11776,16 @@ land = "hall"
 [[entity]]
 id = "hall-ray-6"
 name = "hall-ray-6"
-at = [315.0052, 21.0, 3.7522]
+at = [314.8482, 21.0, 8.1484]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 7.0604
-tall = 15.4464
+wide = 7.2103
+tall = 16.5794
 pivot_y = 1.0
 color = [0.72, 0.55, 1.0]
-alpha = 0.2939
+alpha = 0.4044
 add = 1.0
 lit = 0.0
 haze = 0.15
@@ -11692,16 +11796,16 @@ land = "hall"
 [[entity]]
 id = "hall-ray-7"
 name = "hall-ray-7"
-at = [327.7628, 21.0, 12.3985]
+at = [325.2139, 21.0, 11.2549]
 
 [entity.Sprite]
 order = -20
 image = "fx/ray"
-wide = 6.8444
-tall = 16.3257
+wide = 7.8039
+tall = 14.4998
 pivot_y = 1.0
 color = [0.72, 0.55, 1.0]
-alpha = 0.3746
+alpha = 0.1823
 add = 1.0
 lit = 0.0
 haze = 0.15

@@ -26,4 +26,5 @@ graph import {
     foes --> kept { eye }
     paint --> extra { * }
     ground --> extra { KINDS }
+    props --> extra { candle }
 }
