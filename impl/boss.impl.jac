@@ -254,7 +254,9 @@ impl Boss._pose(stage: Stage) {
     if self.gone >= 0.98 {
         stage.hide(self.id);
     } else {
-        stage.place(self.id, (x, y, 0.0), (0.0 if self.way > 0.0 else 180.0, 0.0, 0.0));
+        stage.place(
+            self.id, (x, y, 0.12), (0.0 if self.way > 0.0 else 180.0, 0.0, 0.0)
+        );
     }
     burn = max(self.gone, max(0.0, self.fallen - 1.6) / 1.8);
     if burn > 0.0 {

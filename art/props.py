@@ -177,31 +177,68 @@ def bricks():
 
 
 def arc():
-    """The sweep of the needle: a crescent that opens and thins, for a sheet."""
-    w, h, frames = 440, 330, 7
+    """The sweep of a blade: a crescent that is thick in its middle and sharp at its ends."""
+    frames, w, h = 7, 340, 330
     out = Sheet(w * frames, h)
     yy, xx = np.mgrid[0:h, 0:w]
-    cx, cy = 74.0, h / 2
-    dx, dy = xx - cx, (yy - cy) * 2.05
+    dx, dy = xx - 74.0, (yy - h / 2) * 1.55
     d = np.sqrt(dx * dx + dy * dy)
     a = np.arctan2(dy, dx)
-    n = noise(h, w, 16, 5, 3, stretch=(5, 1))
+    n = noise(h, w, 22, 5, 3)
+    streak = 0.5 + 0.5 * np.sin(d * 0.34 + 3.2 * noise(h, w, 60, 9, 2) + a * 1.4)
     for f in range(frames):
         t = f / (frames - 1)
-        first = -2.2 + 2.0 * t ** 1.1
-        last = min(1.9, -0.9 + 5.2 * (t * 1.3) ** 0.8)
-        inside = smooth(first, first + 0.9, a) * smooth(last, last - 0.3, a)
-        rim = 292.0 + 18 * t
-        thick = (190 * (1 - t) ** 0.7 + 7) * np.clip(np.cos((a - 0.1) * 0.78), 0, 1) ** 0.9 + 1
-        body = smooth(rim, rim - 5, d) * smooth(rim - thick, rim - thick * 0.10, d)
-        edge = smooth(rim, rim - 3, d) * smooth(rim - 26, rim - 8, d)
-        m = np.clip(inside * np.maximum(body * (0.62 + 0.34 * n), edge), 0, 1) * (1 - 0.6 * t ** 1.5)
+        first, last = -1.75 + 2.3 * t ** 1.6, min(1.62, -1.0 + 5.4 * (t + 0.10))
+        u = np.clip((a - first) / max(0.05, last - first), 0, 1)
+        shape = np.sin(np.pi * u) ** 0.75 * ((a > first) & (a < last))
+        rim = 232.0 + 14 * t - 12 * (1 - shape)
+        thick = (104 * (1 - t) ** 0.8 + 10) * shape + 0.5
+        body = smooth(rim + 2, rim - 4, d) * smooth(rim - thick, rim - thick * 0.25, d) * (shape > 0.02)
+        edge = smooth(rim + 2, rim - 2, d) * smooth(rim - 0.22 * thick - 3, rim - 0.06 * thick - 2, d) * shape
+        torn = np.clip(0.42 + 0.7 * streak * (0.6 + 0.6 * n) - 0.5 * t, 0, 1)
+        m = np.clip(np.maximum(body * torn * 0.85, edge), 0, 1) * (1 - 0.72 * t ** 1.6)
+        heat = np.clip(edge * 1.0 + body * 0.45 * (1 - t), 0, 1)
         s_ = (slice(None), slice(f * w, (f + 1) * w))
-        out.rgb[s_] = ramp(np.clip(body, 0, 1), [hexc("#ffcf8a"), hexc("#fff2d8"), hexc("#ffffff")])
+        out.rgb[s_] = ramp(heat, [hexc("#ff7a24"), hexc("#ffb04a"), hexc("#ffe39a"), hexc("#fffdf2")])
         out.a[s_] = m
     out.save("fx/arc", normal=False)
     lines = ["format = 1", f"cells = [{frames}, 1]", "dots = 175", "pivot = [0.17, 0.5]", "", "[[clip]]", 'name = "cut"', f"frames = {list(range(frames))}", "time = 0.026", "loop = false", ""]
     open(os.path.join(OUT, "fx/arc.sheet"), "w").write("\n".join(lines))
+
+
+def wave():
+    """A wave of the Snuffer's dark that runs along the ground: a curling crest and a torn tail."""
+    frames, w, h = 6, 360, 210
+    out = Sheet(w * frames, h)
+    for f in range(frames):
+        s = Sheet(w, h)
+        p = f / frames * 2 * math.pi
+        r = rng(60 + f)
+        base = h - 6
+        tail = [hexc(c) for c in ("#1a0a2c", "#46206e", "#8a46c8", "#cf9cff")]
+        for k in range(8):
+            x0 = 30 + k * 26
+            tall = (26 + k * 13) * (0.8 + 0.25 * math.sin(p + k * 1.3))
+            lean = 34 + k * 5
+            o = stroke([(x0 - 22, base), (x0 + lean * 0.35, base - tall * 0.62), (x0 + lean + 10 * math.sin(p + k), base - tall)], 30 + k * 4, (1.1, 0.04))
+            s.solid(o, tail, round_=14, rough=0.2, seed=k + f * 9, brush=1, up=0.6, tone=-0.16 + 0.03 * k, ragged=3)
+        crest = curve([(190, base), (214, base - 60), (236, base - 116 + 6 * math.sin(p)), (276, base - 158 + 8 * math.sin(p)), (326, base - 150 + 7 * math.sin(p + 0.6)), (346, base - 116), (330, base - 100), (308, base - 116), (292, base - 104), (288, base - 60), (306, base)])
+        s.solid(crest, tail, round_=26, rough=0.15, grain=26, seed=4, brush=2, up=0.7, tone=0.04)
+        rim = stroke([(196, base - 8), (222, base - 76), (246, base - 128), (282, base - 160 + 8 * math.sin(p)), (326, base - 152 + 7 * math.sin(p + 0.6)), (346, base - 118)], 9, (0.4, 0.5))
+        s.lay(fill(h, w, rim), hexc("#f6e6ff"), None, 1.0)
+        for k in range(12):
+            x, y = r.uniform(60, 340), base - r.uniform(20, 175)
+            q = r.uniform(1.6, 4.4)
+            s.lay(fill(h, w, curve([(x + q * math.cos(v), y + q * math.sin(v)) for v in np.linspace(0, 6.28, 7)[:-1]])), hexc("#e8c4ff"), None, 1.0)
+        s.a *= 1 - smooth(base - 10, base + 4, np.arange(h))[:, None] * 0.9
+        halo = nd.gaussian_filter(s.a, 9) * 0.5
+        s.rgb = np.where((s.a < 0.05)[..., None], hexc("#8a3ad0"), s.rgb)
+        s.a = np.maximum(s.a, halo * (s.a < 0.6))
+        s.glow = np.maximum(s.glow, s.a * 0.25)
+        out.put(s, f * w, 0)
+    out.save("fx/wave", normal=False, glow=True)
+    lines = ["format = 1", f"cells = [{frames}, 1]", "dots = 135", "pivot = [0.72, 0.03]", "", "[[clip]]", 'name = "run"', f"frames = {list(range(frames))}", "time = 0.06", ""]
+    open(os.path.join(OUT, "fx/wave.sheet"), "w").write("\n".join(lines))
 
 
 def plain():
@@ -222,7 +259,7 @@ def shown():
     s.save("ui/spent", normal=False, glow=False)
 
 
-ALL = dict(perch=perch, lantern=lantern, jar=jar, ember=ember, gift=gift, gate=gate, thorns=thorns, lift=lift, bricks=bricks, arc=arc, shown=shown)
+ALL = dict(wave=wave, perch=perch, lantern=lantern, jar=jar, ember=ember, gift=gift, gate=gate, thorns=thorns, lift=lift, bricks=bricks, arc=arc, shown=shown)
 if __name__ == "__main__":
     for n, f in ALL.items():
         if len(sys.argv) < 2 or n in sys.argv[1:]:

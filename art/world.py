@@ -49,7 +49,7 @@ def pts(*xy):
 
 
 def bank(s, id, kind, points, z=0.0, solid=True, grows=True, **more):
-    fields = dict(points=pts(*points), fill=f"ground/{kind}_in", top=f"ground/{kind}_top", side=f"ground/{kind}_side", dots=110.0, lip=0.3, inside=[0.5, 0.55, 0.62])
+    fields = dict(points=pts(*points), fill=f"ground/{kind}_in", top=f"ground/{kind}_top", side=f"ground/{kind}_side", dots=110.0, lip=0.3, inside=[0.62, 0.68, 0.76], fade=2.4)
     if grows:
         fields.update(grows=[f"flora/{kind}_grass{k}" for k in (1, 2, 3, 4, 1, 2)] + [f"flora/{kind}_fern2"], every=0.42, vary=0.45, sway=0.09, spread=0.35)
     fields.update(more)
@@ -74,13 +74,13 @@ class World(Scene):
     def back(self, land, id, at, **sprite):
         self.add(id, at, Sprite=dict(order=-20, **sprite), Back=dict(land=land))
 
-    def deep(self, land, x0, x1, y, seed, art=None, far_y=None, tall=64.0, density=1.0):
+    def deep(self, land, x0, x1, y, seed, art=None, far_y=None, tall=92.0, density=1.0):
         """Everything behind the play, from far to near, over a stretch of a kingdom."""
         art = art or land
         air = KIND_AIR[land]
         r = rng(seed)
         mid = (x0 + x1) / 2
-        half = (x1 - x0) / 2 * 0.19 + 56
+        half = (x1 - x0) / 2 * 0.19 + 60
         wide = tall * 2048 / 1152
         n = int(math.ceil(half * 2 / wide)) + 1
         for k in range(n):
@@ -103,7 +103,7 @@ class World(Scene):
                 x += r.uniform(16, 28)
         x = x0
         while x < x1:
-            self.back(land, f"{land}-arch", (x + r.uniform(0, 6), y - 3.0, 9 + r.uniform(-1, 1)), image=f"back/{art}_arch", dots=82.0 / r.uniform(0.85, 1.15), pivot_y=0.0, mirror=bool(r.integers(0, 2)))
+            self.back(land, f"{land}-arch", (x + r.uniform(0, 6), y - 4.6, 9 + r.uniform(-1, 1)), image=f"back/{art}_arch", dots=70.0 / r.uniform(0.85, 1.15), pivot_y=0.0, mirror=bool(r.integers(0, 2)))
             x += r.uniform(24, 38) / density
         x = x0 - 4
         while x < x1:
@@ -131,8 +131,12 @@ class World(Scene):
         return bank(self, id, kind, p, **more)
 
     def plant(self, kind, x, y, what, size=1.0, z=0.3, lamp=None):
+        if what == "shroom1":
+            what = ("shroom1", "shroom3", "shroom4")[int(abs(x) * 1.7) % 3]
+        if what == "bloom1":
+            what = ("bloom1", "bloom3")[int(abs(x) * 1.3) % 2]
         glow = "bloom" in what or "shroom" in what
-        self.add(what, (x, y, z), Sprite=dict(image=f"flora/{kind}_{what}", dots=110.0 / size, pivot_y=0.03, sway=0.0 if "shroom" in what else 0.05, shine=2.2 if glow else 0.0, order=-1, mirror=bool(int(x * 10) % 2)))
+        self.add(what, (x, y, z), Sprite=dict(image=f"flora/{kind}_{what}", dots=110.0 / size, pivot_y=0.03, sway=0.0 if "shroom" in what else 0.05, shine=(1.3 if kind == "kiln" else 2.2) if glow else 0.0, order=-1, mirror=bool(int(x * 10) % 2)))
         if glow:
             self.add("glow", (x, y + 1.2 * size, z - 0.8), Light=dict(color=lamp or KIND_AIR.get(kind, KIND_AIR["root"])["lamp"], power=9.0 * size, reach=5.0))
 
@@ -245,7 +249,7 @@ def root(s):
         x = -20 + n * 7.4 + r.uniform(-2, 2)
         s.add("vines", (x, 11.4, 0.7), Sprite=dict(image=f"flora/{k}_vines{1 + n % 2}", dots=r.uniform(105, 140), pivot_y=1.0))
         if n % 2 == 0:
-            s.add("hang", (x + 2.5, 12.2, 3.4 + r.uniform(0, 3)), Sprite=dict(image=f"back/{k}_hang", dots=r.uniform(84, 110), pivot_y=1.0, order=-10))
+            s.add("hang", (x + 2.5, 16.4, 3.4 + r.uniform(0, 3)), Sprite=dict(image=f"back/{k}_hang", dots=r.uniform(56, 72), pivot_y=1.0, order=-10))
         if n % 3 == 0:
             s.near(k, x + 3, 8.3, mirror=bool(n % 2))
         if n % 3 == 1:
@@ -294,8 +298,8 @@ def drown(s):
     for n in range(11):
         x = 112 + n * 7.2 + r.uniform(-2, 2)
         s.add("vines", (x, -13.6, 0.7), Sprite=dict(image=f"flora/{k}_vines{1 + n % 2}", dots=r.uniform(110, 150), pivot_y=1.0))
-        if n % 2 == 0:
-            s.add("hang", (x + 2.5, -13.0, 3.4 + r.uniform(0, 3)), Sprite=dict(image=f"back/{k}_hang", dots=r.uniform(88, 112), pivot_y=1.0, order=-10))
+        if n % 2 == 0 and 120 < x < 172:
+            s.add("hang", (x + 2.5, -8.6, 3.4 + r.uniform(0, 3)), Sprite=dict(image=f"back/{k}_hang", dots=r.uniform(58, 74), pivot_y=1.0, order=-10))
         if n % 3 == 0:
             s.near(k, x + 2, -16.4, mirror=bool(n % 2))
         s.motes(k, x, -20.0)
@@ -378,7 +382,7 @@ def kiln(s):
     for n in range(13):
         x = 191 + n * 7.4 + r.uniform(-2, 2)
         if n % 2 == 0:
-            s.add("hang", (x, 17.6, 3.4 + r.uniform(0, 3)), Sprite=dict(image=f"back/{k}_hang", dots=r.uniform(86, 112), pivot_y=1.0, order=-10))
+            s.add("hang", (x, 22.4, 3.4 + r.uniform(0, 3)), Sprite=dict(image=f"back/{k}_hang", dots=r.uniform(56, 72), pivot_y=1.0, order=-10))
         if n % 3 == 0:
             s.near(k, x + 2, 14.2, mirror=bool(n % 2))
         s.motes(k, x, 8.0)
@@ -411,17 +415,15 @@ def hall(s):
     s.gate("gate-in", 299.4, 7.35, "arena", 4.6)
     s.gate("gate-out", 325.6, 7.35, "won", 4.6)
     s.roof("hallroof", "root", [(281, 18.4), (290, 17.6), (298.4, 17.0), (299.2, 12.6), (300.4, 12.4), (301.6, 17.4), (312, 18.6), (323.4, 17.6), (324.6, 12.4), (326.4, 12.4), (327.2, 14.0), (328.4, 22.0)], high=8.0)
-    s.add("snuffer", (318.0, 7.4, 0.0), Puppet=dict(puppet="boss/snuffer", lit=0.95, shine=1.5, order=1), Animator=dict(moves="boss/snuffer"), Tyrant=dict(left=-17.4, right=6.4, gates="gate-in"))
+    s.add("snuffer", (318.0, 7.4, 0.12), Puppet=dict(puppet="boss/snuffer", lit=0.95, shine=1.5, order=1), Animator=dict(moves="boss/snuffer"), Tyrant=dict(left=-17.4, right=6.4, gates="gate-in"))
     s.add("gloom", (318.0, 12.0, -1.2), Light=dict(color=[0.72, 0.4, 1.0], power=0.1, reach=11.0))
     for x in (303.4, 308.4, 316.6, 321.6):
         s.add("pillar", (x, 6.4, 2.2), Sprite=dict(image="back/drown_trunk2", dots=104.0, pivot_y=0.0, color=[0.62, 0.56, 0.8], order=-10))
     for x in (287.0, 295.0, 305.8, 312.5, 319.2):
         s.add("chain", (x, 17.4, 0.6), Sprite=dict(wide=0.05, tall=3.2, pivot_y=1.0, color=[0.06, 0.05, 0.1], lit=0.3, order=-3))
         s.lantern(x, 14.4, power=11.0)
-    # the great lantern, past the arena
-    s.add("great", (346.0, 13.4, 1.6), Sprite=dict(image="props/lantern", dots=42.0, shine=2.4, order=-6))
-    s.add("greatlight", (346.0, 12.4, -1.4), Light=dict(color=[1.0, 0.74, 0.4], power=120.0, reach=20.0))
-    s.add("greathalo", (346.0, 12.4, 1.8), Sprite=dict(image="fx/glow", wide=20.0, tall=20.0, color=[1.0, 0.62, 0.28], alpha=0.6, add=1.0, lit=0.0, haze=0.0, order=-7))
+    # the morning, past the arena
+    s.add("greatlight", (346.0, 13.4, -2.4), Light=dict(color=[1.0, 0.78, 0.5], power=60.0, reach=22.0))
     for x, y, what, size in [(331.0, 7.4, "bloom1", 1.0), (335.4, 7.55, "shroom1", 1.2), (339.0, 7.8, "bloom2", 1.1), (343.0, 8.1, "bloom1", 1.2), (349.4, 8.55, "shroom1", 1.3), (353.0, 8.75, "bloom1", 1.2), (287.4, 7.4, "shroom2", 1.2)]:
         s.plant("root", x, y, what, size)
     for n in range(10):

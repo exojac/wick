@@ -17,6 +17,14 @@ impl Screen.draw(panel: Panel, near: str, ask: bool, boss: float, begun: float) 
         self.counted += gap * 0.14 if abs(gap) > 0.6 else gap;
     }
     self.fresh += 1.0 / 60.0;
+    panel.picture(
+        "fx/glow",
+        -230.0 * s,
+        -190.0 * s,
+        760.0 * s,
+        440.0 * s,
+        tone(0x03050aff, seen * 0.85),
+    );
     pop = max(0.0, 1.0 - self.since * 3.2);
     (x0, y0) = (34.0 * s, 26.0 * s);
     for k in range(6) {
@@ -62,9 +70,9 @@ impl Screen.draw(panel: Panel, near: str, ask: bool, boss: float, begun: float) 
     );
     panel.text(
         str(int(self.counted + 0.5)),
-        x0 + 106.0 * s,
-        y0 + 50.0 * s,
-        20.0 * s,
+        x0 + 107.0 * s,
+        y0 + 48.0 * s,
+        25.0 * s,
         tone(0xfff0d0ff, seen * glow),
     );
     if boss > 0.0 {
@@ -121,22 +129,22 @@ impl Screen._title(panel: Panel, s: float) {
         return;
     }
     a = min(1.0, tale.shown * 1.1) * min(1.0, max(0.0, (5.0 - tale.shown) * 0.9));
-    x = panel.width / 2.0;
-    y = panel.height * 0.15;
-    panel.text(tale.title, x, y, 50.0 * s, tone(0xfff3dcff, a), "center");
-    (w, _) = panel.measure(tale.title, 50.0 * s);
-    line = (w * 0.5 + 40.0 * s) * min(1.0, tale.shown * 0.9);
+    (x, y) = (72.0 * s, panel.height * 0.745);
+    (w, _) = panel.measure(tale.title, 58.0 * s);
+    panel.picture(
+        "fx/glow",
+        x - 0.55 * w - 120.0 * s,
+        y - 150.0 * s,
+        w * 2.1 + 240.0 * s,
+        380.0 * s,
+        tone(0x04060cff, a * 0.92),
+    );
+    panel.text(tale.title, x, y, 58.0 * s, tone(0xfff3dcff, a));
+    line = (w + 60.0 * s) * min(1.0, tale.shown * 0.9);
     panel.canvas.line(
-        x - line,
-        y + 66.0 * s,
-        x + line,
-        y + 66.0 * s,
-        1.6 * s,
-        tone(0xffc878ff, a * 0.9),
+        x, y + 72.0 * s, x + line, y + 72.0 * s, 1.6 * s, tone(0xffc878ff, a * 0.9)
     );
     if tale.under {
-        panel.text(
-            tale.under, x, y + 80.0 * s, 25.0 * s, tone(0xe6d8c4ff, a), "center"
-        );
+        panel.text(tale.under, x, y + 84.0 * s, 25.0 * s, tone(0xe6d8c4ff, a));
     }
 }

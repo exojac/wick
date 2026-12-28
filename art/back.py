@@ -69,6 +69,7 @@ def arch(kind, name, seed, w=1400, h=900):
         t = r.uniform(80, 300)
         y0 = h * 0.2
         strokes(s, [stroke([(x, y0), (x + r.normal() * 12, y0 + t * 0.5), (x + r.normal() * 10, y0 + t)], 5, (1, 0.3))], [moss[1]], 3)
+    faded(s, 0.22)
     s.save(f"back/{name}")
 
 
@@ -130,6 +131,8 @@ def far(kind, seed, w=2048, h=1152):
         m = nd.gaussian_filter(m, 7 - depth * 1.1)
         haze = np.clip(0.55 + 0.45 * t + (yy - 0.6) * 0.35, 0.2, 1)
         base = base * (1 - (m * haze)[..., None]) + col * (m * haze)[..., None]
+    low_ = smooth(0.50, 0.86, yy)[..., None] if np.ndim(yy) == 2 else 0
+    base = base * (1 - low_) + mix(f["mid"], f["deep"], 0.38) * low_
     glow = np.exp(-(((xx - 0.52) / 0.2) ** 2 + ((yy - 0.3) / 0.22) ** 2))
     base = np.clip(base + (f["warm"] * 0.22) * glow[..., None], 0, 1)
     s = Sheet(w, h)
@@ -413,6 +416,9 @@ def farther(kind, seed, w=2048, h=1152):
         m = nd.gaussian_filter(m, 6.5 - depth * 1.3)
         haze = np.clip(0.55 + 0.42 * t + (0.35 * (0.6 - yy) if low else 0.35 * (yy - 0.6)), 0.2, 1)
         base = base * (1 - (m * haze)[..., None]) + col * (m * haze)[..., None]
+    if not low:
+        low_ = smooth(0.50, 0.86, yy)[..., None] if np.ndim(yy) == 2 else 0
+        base = base * (1 - low_) + mix(f["mid"], f["deep"], 0.45) * low_
     glow = np.exp(-(((xx - 0.5) / 0.3) ** 2 + ((yy - cy_) / 0.24) ** 2))
     base = np.clip(base + (f["warm"] * 0.20) * glow[..., None], 0, 1)
     s = Sheet(w, h)

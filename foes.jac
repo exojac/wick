@@ -1,10 +1,11 @@
 """The Dimmed: what they do, how they are hurt, and what they leave."""
 import math;
 import from jacgame.game { Stage }
+import from jacgame.motion { Animator }
 import from jacgame.objects { Lamp }
 import from jacgame.painted { Dye, Ribbon, Sprite }
 import from jacgame.runner { Runner }
-import from jacgame.scene { ImageRef }
+import from jacgame.scene { ImageRef, SheetRef }
 
 type Box = tuple[float, float, float, float];
 

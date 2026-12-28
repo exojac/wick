@@ -124,6 +124,11 @@ impl Hero.tick(stage: Stage, pad: Pad) {
         self._strike(stage, pad);
         self._heal(stage, pad);
     }
+    if "cut" in stage.actors
+        and (self.since > 0.2 or self.dead > 0.0 or self.falling > 0.0)
+    {
+        stage.erase("cut");
+    }
     self._pose(stage);
     self._burn(stage);
 }
@@ -319,9 +324,7 @@ impl Hero._strike(stage: Stage, pad: Pad) {
         );
     }
     if "cut" in stage.actors {
-        if self.since > 0.2 {
-            stage.erase("cut");
-        } else {
+        if self.since <= 0.2 {
             (dx, dy, turn) = REACHES[self.side];
             flip = -1.0 if self.turn and self.side == "side" else 1.0;
             stage.place(
@@ -398,7 +401,9 @@ impl Hero._pose(stage: Stage) {
     if stage.happened("hero", "step") and run.grounded {
         stage.sound(f"sfx/step{1 + int(self.tale.clock * 9.0) % 3}", volume=0.3);
     }
-    stage.place("hero", run.at, (0.0 if self.way > 0.0 else 180.0, 0.0, 0.0));
+    (x, y, _) = run.at;
+    near = -0.06 if self.clinging else 0.0;
+    stage.place("hero", (x, y, near), (0.0 if self.way > 0.0 else 180.0, 0.0, 0.0));
     hot = 0.6 if self.healing > 0.0 else 0.0;
     if self.dead > 0.0 or self.falling > 0.0 {
         gone = min(1.0, self.dead / 0.9) if self.dead > 0.0 else 1.0;

@@ -31,11 +31,13 @@ def grass(kind, name, seed, w=150, h=150, count=46, tall=(50, 128), lean=0.32):
 def fern(kind, name, seed, w=300, h=240, fronds=7):
     pal = [hexc(c) for c in KINDS[kind]["moss"]]
     r = rng(seed)
+    long_of, w, h = h, int(w * 1.9), int(h * 1.5)
     s = Sheet(w, h)
+    foot = int(h * 0.74)
     angles = sorted(np.linspace(-1.12, 1.12, fronds) + r.normal(size=fronds) * 0.1, key=lambda a: -abs(a))
     for n, a in enumerate(angles):
-        long = r.uniform(0.72, 1.0) * h * 0.92
-        base = np.array([w / 2 + a * 8, h - 3])
+        long = r.uniform(0.72, 1.0) * long_of * 0.92
+        base = np.array([w / 2 + a * 8, foot])
         spine = []
         for t in np.linspace(0, 1, 16):
             q = a * (0.55 + 1.0 * t)
@@ -56,9 +58,11 @@ def fern(kind, name, seed, w=300, h=240, fronds=7):
         outs.append(stroke(spine, 5, (1, 0.2)))
         cols.append(ramp(np.array([level - 0.15]), pal)[0])
         strokes(s, outs, cols, 4 + n)
-    yy = np.arange(h)[:, None] / h
+    yy = np.arange(h)[:, None] / foot
     s.times(0.5 + 0.6 * (1 - smooth(0.35, 1.0, yy)) * np.ones((h, w)))
     s.light_rim(pal[-1], 0.45, (-0.5, -0.9), 1.2)
+    s.a[foot + 6:] = 0
+    s.a *= 1 - smooth(foot - 16, foot + 5, np.arange(h))[:, None]
     s.cropped().save(f"flora/{name}")
 
 
@@ -97,10 +101,11 @@ def mushroom(kind, name, seed, w=260, h=240, caps=3):
     cap = [hexc(k["moss"][0]) * 0.8, mix(hexc(k["moss"][1]), a_, 0.25), mix(hexc(k["moss"][2]), a_, 0.5), a_, b_]
     stem = [hexc(k["rock"][1]), hexc(k["rock"][3]), mix(hexc(k["rock"][4]), b_, 0.45), b_]
     r = rng(seed)
+    span, w, h, tall_ = w, int(w * 1.6), int(h * 1.12), h
     s = Sheet(w, h)
     for n in range(caps):
-        x = w / 2 + (n - (caps - 1) / 2) * w * 0.27 + r.normal() * 6
-        t = h * [0.62, 0.86, 0.5, 0.7][n % 4] * r.uniform(0.92, 1.05)
+        x = w / 2 + (n - (caps - 1) / 2) * span * 0.27 + r.normal() * 6
+        t = tall_ * [0.62, 0.86, 0.5, 0.7][n % 4] * r.uniform(0.92, 1.05)
         wide = t * r.uniform(0.62, 0.78)
         tip = (x + r.normal() * 10, h - t + wide * 0.22)
         s.solid(stroke([(x + r.normal() * 5, h - 1), (x + r.normal() * 6, h - t * 0.5), tip], wide * 0.17, (1.25, 0.8)), stem, round_=9, seed=seed + n, brush=2)
@@ -197,6 +202,9 @@ def make(kind, n):
     bloom(kind, f"{kind}_bloom2", n + 15, 90, 150, 2)
     mushroom(kind, f"{kind}_shroom1", n + 17)
     mushroom(kind, f"{kind}_shroom2", n + 18, 150, 140, 2)
+    mushroom(kind, f"{kind}_shroom3", n + 31, 210, 300, 2)
+    mushroom(kind, f"{kind}_shroom4", n + 32, 340, 210, 4)
+    bloom(kind, f"{kind}_bloom3", n + 33, 150, 170, 4)
     bough(kind, f"{kind}_bough1", n + 20)
     bough(kind, f"{kind}_near1", n + 21, dark=True)
     vines(kind, f"{kind}_vines1", n + 24)

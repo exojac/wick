@@ -47,31 +47,45 @@ impl Foes.shoot(
     self.count += 1;
     id = f"shot {self.count}";
     self.shots[id] = Shot(id, at, speed, fall, life, size, clings);
-    stage.picture(
-        id,
-        {
-            "Sprite": Sprite(
-                image=ImageRef("fx/spark"),
-                wide=size * 5.0,
-                tall=size * 5.0,
-                color=(0.85, 0.42, 1.0),
-                lit=0.0,
-                haze=0.0,
-                add=0.6,
-                shine=1.6,
-                order=5,
-            ),
-            "Ribbon": Ribbon(
-                life=0.28,
-                wide=size * 2.0,
-                color=(0.75, 0.3, 1.0),
-                alpha=0.8,
-                shine=0.8,
-                order=4,
-            ),
-        },
-        (at[0], at[1], 0.0),
-    );
+    if clings {
+        stage.picture(
+            id,
+            {
+                "Sprite": Sprite(
+                    sheet=SheetRef("fx/wave"), lit=0.25, haze=0.0, shine=1.5, order=5
+                ),
+                "Animator": Animator(clip="run"),
+            },
+            (at[0], at[1], -0.03),
+            size=(1.0 if speed[0] > 0.0 else -1.0, 1.0, 1.0),
+        );
+    } else {
+        stage.picture(
+            id,
+            {
+                "Sprite": Sprite(
+                    image=ImageRef("fx/spark"),
+                    wide=size * 5.0,
+                    tall=size * 5.0,
+                    color=(0.85, 0.42, 1.0),
+                    lit=0.0,
+                    haze=0.0,
+                    add=0.6,
+                    shine=1.6,
+                    order=5,
+                ),
+                "Ribbon": Ribbon(
+                    life=0.28,
+                    wide=size * 2.0,
+                    color=(0.75, 0.3, 1.0),
+                    alpha=0.8,
+                    shine=0.8,
+                    order=4,
+                ),
+            },
+            (at[0], at[1], 0.0),
+        );
+    }
     stage.light(id, Lamp(at[0], at[1], -0.6, 3.5, 4.0, 1.6, 6.0));
 }
 
@@ -459,9 +473,23 @@ impl Foes._fly(stage: Stage) {
             del self.shots[shot.id];
             continue;
         }
-        stage.place(
-            shot.id, (shot.at[0], shot.at[1] + (0.35 if shot.clings else 0.0), 0.0)
-        );
+        if shot.clings {
+            age = 2.4 - shot.left;
+            grown = min(1.0, 0.35 + age * 3.0) * min(1.0, shot.left * 4.0 + 0.2);
+            stage.place(
+                shot.id,
+                (shot.at[0], shot.at[1] - 0.04, -0.03),
+                (0.0, 0.0, 0.0),
+                (grown if vx > 0.0 else -grown, grown, 1.0),
+            );
+            if int(shot.left * 60.0) % 5 == 0 {
+                stage.puff(
+                    stage.effect("fx/kicked"), (shot.at[0], shot.at[1] + 0.1, -0.05)
+                );
+            }
+        } else {
+            stage.place(shot.id, (shot.at[0], shot.at[1], 0.0));
+        }
         stage.light(
             shot.id, Lamp(shot.at[0], shot.at[1] + 0.2, -0.6, 3.5, 4.0, 1.6, 6.0)
         );

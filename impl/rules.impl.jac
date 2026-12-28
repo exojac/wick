@@ -7,6 +7,7 @@ impl Wick.begin(stage: Stage) {
     self.chart = Chart(self.tale);
     self.chart.begin(stage);
     self._start(stage);
+    self.camera.rise = 2.0;
     self.camera.rooms = [];
     for actor in stage.having("Frame") {
         part: any = actor.parts["Frame"];
