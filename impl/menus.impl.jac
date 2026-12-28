@@ -98,9 +98,9 @@ impl Opening.draw(panel: Panel) {
     panel.text(
         "A D  walk      Space  leap      J  strike      E  rest      M  map",
         x,
-        h * 0.92,
-        18.0 * s,
-        tone(0xc8c0b4ff, seen * 0.75),
+        h * 0.915,
+        20.0 * s,
+        tone(0xf4ecdcff, seen),
         "center",
     );
 }

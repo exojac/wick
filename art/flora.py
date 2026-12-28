@@ -71,10 +71,11 @@ def bloom(kind, name, seed, w=120, h=210, heads=3):
     pal = [hexc(c) for c in KINDS[kind]["moss"]]
     a_, b_ = [hexc(c) for c in FLOWER[kind]]
     r = rng(seed)
+    w, h, low = int(w * 1.7) + 40, int(h * 1.16), h
     s = Sheet(w, h)
     for n in range(heads):
         x = w / 2 + (n - (heads - 1) / 2) * 24 + r.normal() * 4
-        t = r.uniform(0.6, 0.92) * h
+        t = r.uniform(0.6, 0.92) * low
         tip = (x + r.normal() * 14, h - t)
         strokes(s, [stroke([(w / 2 + (x - w / 2) * 0.3, h - 2), (x + r.normal() * 8, h - t * 0.5), tip], 5, (1, 0.55))], [pal[2]], 4)
         for q in range(2):
@@ -114,9 +115,9 @@ def mushroom(kind, name, seed, w=260, h=240, caps=3):
         m = s.solid(under, [mix(a_, [0, 0, 0], 0.5), a_, b_], round_=8, seed=seed + 9, brush=1)
         s.glow = np.maximum(s.glow, m * 0.9)
         top = curve([(cx - wide * 0.52, cy + 5), (cx - wide * 0.4, cy - wide * 0.2), (cx, cy - wide * 0.40), (cx + wide * 0.4, cy - wide * 0.2), (cx + wide * 0.52, cy + 5), (cx, cy - wide * 0.02)])
-        s.solid(top, cap, round_=wide * 0.3, seed=seed + 20 + n, brush=3, up=0.7)
+        s.solid(top, cap, round_=wide * 0.3, seed=seed + 20 + n, brush=3, up=0.55, tone=0.10)
         for q in range(7):
-            px, py = cx + r.uniform(-0.38, 0.38) * wide, cy - r.uniform(0.06, 0.28) * wide
+            px, py = cx + r.uniform(-0.38, 0.38) * wide, cy - r.uniform(0.17, 0.33) * wide
             rr = r.uniform(2.5, 6.5)
             m = fill(h, w, curve([(px + rr * 1.2 * math.cos(v), py + rr * 0.8 * math.sin(v)) for v in np.linspace(0, 6.28, 8)[:-1]])) * fill(h, w, top)
             s.lay(m, b_, s.z + 1, 0.8)

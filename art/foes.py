@@ -7,6 +7,7 @@ ASH = [hexc(c) for c in ("#2a2735", "#5a5468", "#9c94a6", "#dcd3dc", "#fffaf4")]
 BRASS = [hexc(c) for c in ("#1f1518", "#4d3524", "#8f6a35", "#d2a958", "#fff0b8")]
 ROBE = [hexc(c) for c in ("#0a0713", "#1a1029", "#331a45", "#5a2c66", "#9a5a98")]
 EYE = hexc("#d07cff")
+RIM = hexc("#a9b8ff")
 HOT = hexc("#ff9a3a")
 
 
@@ -75,19 +76,19 @@ def mite():
         strokes(s, [stroke([a, ((a[0] + b[0]) / 2 + (a[0] - 112) * 0.16, 80), b], 5, (0.6, 0.4))], [SOOT[0]], 2)
     for (x, y, r) in [(84, 60, 9), (136, 66, 11), (92, 98, 7), (150, 100, 8), (60, 84, 6)]:
         s.solid(circle(x, y, r, r * 0.8), SOOT[1:], round_=6, brush=1, rough=0, tone=0.12)
-    s.light_rim(SOOT[4], 0.7, (-0.5, -0.9), 2.2)
+    s.light_rim(RIM, 0.95, (-0.5, -0.9), 2.8)
     s.save("foes/mite_shell")
     s = Sheet(96, 84)
     s.solid(circle(46, 44, 38, 33), SOOT, round_=26, brush=1, rough=0.05, up=0.5, tone=0.04)
     s.solid(stroke([(66, 60), (84, 66), (90, 78)], 9, (1, 0.2)), SOOT[1:], round_=4, brush=0, rough=0)
     s.solid(stroke([(52, 66), (66, 76), (66, 83)], 8, (1, 0.2)), SOOT[1:], round_=4, brush=0, rough=0)
-    s.light_rim(SOOT[4], 0.7, (-0.4, -0.9), 1.8)
+    s.light_rim(RIM, 0.95, (-0.4, -0.9), 2.4)
     eye(s, 60, 38, 8.5, ry=10)
     eye(s, 40, 36, 5, ry=6.5)
     s.save("foes/mite_head", glow=True)
     s = Sheet(34, 74)
     s.solid(stroke([(16, 5), (22, 34), (12, 68)], 13, (1, 0.35)), SOOT, round_=6, brush=0, rough=0, tone=0.08)
-    s.light_rim(SOOT[4], 0.5, (-0.8, -0.4), 1.2)
+    s.light_rim(RIM, 0.75, (-0.8, -0.4), 1.8)
     s.save("foes/mite_leg")
     d = Doll("foes/mite", 190)
     d.bone("root", "", 0, 0).bone("body", "root", 0, 40).bone("head", "body", 78, 4)
@@ -251,30 +252,30 @@ def chime():
 
 
 def cinder():
-    """A coal that rolls, and bursts."""
-    s = Sheet(170, 170)
-    pal = [hexc(c) for c in ("#0c0708", "#1e1212", "#3a2320", "#6a4438")]
-    s.solid(circle(85, 85, 76, 74, 11), pal, round_=54, rough=0.5, grain=26, brush=3, seed=5, up=0.4, ragged=5)
-    cr = []
+    """A coal that rolls and bursts: a crust with fire between its plates, and quills of flame."""
+    s = Sheet(210, 210)
+    pal = [hexc(c) for c in ("#140a10", "#2c1720", "#503038", "#8a6470")]
     r = rng(8)
-    for k in range(9):
-        a = k / 9 * 6.28 + r.normal() * 0.2
-        p = [(85 + math.cos(a) * 14, 85 + math.sin(a) * 14)]
-        for q in range(3):
-            a += r.normal() * 0.4
-            p.append((p[-1][0] + math.cos(a) * 21, p[-1][1] + math.sin(a) * 21))
-        cr.append(stroke(p, 9, (1, 0.25)))
-    m = fill(s.h, s.w, cr) * s.a
-    s.lay(m, HOT, s.z * 0.5, None)
-    soft = nd.gaussian_filter(m, 5)
-    s.tint(hexc("#ff5a1c"), 0.55, soft)
-    s.lay(fill(s.h, s.w, [stroke([(85 + math.cos(k) * 10, 85 + math.sin(k) * 10), (85 + math.cos(k) * 30, 85 + math.sin(k) * 30)], 4) for k in range(6)]) * s.a, hexc("#fff0b0"))
-    s.glow = np.clip(m + soft * 0.8, 0, 1)
+    for k in range(15):
+        a = k / 15 * 2 * math.pi + r.normal() * 0.08
+        t = r.uniform(22, 36)
+        p = [(105 + math.cos(a) * 62, 105 + math.sin(a) * 62), (105 + math.cos(a + 0.05) * (72 + t * 0.4), 105 + math.sin(a + 0.05) * (72 + t * 0.4)), (105 + math.cos(a + 0.16) * (72 + t), 105 + math.sin(a + 0.16) * (72 + t))]
+        s.solid(stroke(p, 22, (1, 0.05)), [hexc(c) for c in ("#a82408", "#ff5a14", "#ffa83a", "#fff0b0")], round_=8, rough=0, brush=0, glow=0.9, tone=0.1)
+    s.lay(fill(s.h, s.w, circle(105, 105, 73)), hexc("#ff6a1c"), 10, 0.9)
+    for k in range(13):
+        a, q = (k / 9 * 2 * math.pi, 49) if k < 9 else ((k - 9) / 4 * 2 * math.pi + 0.4, 18)
+        x, y, b = 105 + math.cos(a) * q, 105 + math.sin(a) * q, 25 if k < 9 else 19
+        o = curve([(x + math.cos(v) * b * r.uniform(0.86, 1.04), y + math.sin(v) * b * r.uniform(0.86, 1.04)) for v in np.linspace(0, 6.28, 7)[:-1]], steps=2)
+        s.solid(o, pal, round_=14, rough=0.4, grain=14, brush=2, seed=k, up=0.4, glow=0.0, tone=0.04)
+    s.light_rim(RIM, 0.7, (-0.5, -0.9), 2.2)
     s.save("foes/cinder", glow=True)
-    s = Sheet(110, 60)
-    eye(s.lay(np.zeros((60, 110)), [0, 0, 0]), 76, 30, 12, hexc("#ffe08a"), 15)
-    m = fill(60, 110, circle(38, 30, 10, 14))
-    s.lay(m, hexc("#fff0c0"), None, 1.0)
+    s = Sheet(130, 90)
+    for x, w in ((84, 17), (40, 14)):
+        s.lay(fill(90, 130, circle(x, 44, w + 7, w + 10)), hexc("#1a0a0c"), 6, 0.0)
+        s.lay(fill(90, 130, circle(x, 46, w, w + 3)), hexc("#ffd060"), None, 1.0)
+        s.lay(fill(90, 130, circle(x + 3, 47, w * 0.42, w * 0.6)), hexc("#3a0c06"), None, 0.0)
+    for a, b in (((20, 18), (58, 34)), ((108, 16), (68, 34))):
+        s.solid(stroke([a, b], 13, (0.7, 1)), pal, round_=6, rough=0, brush=0, tone=0.1)
     s.save("foes/cinder_eyes", normal=False, glow=True)
     d = Doll("foes/cinder", 175)
     d.bone("root", "", 0, 0).bone("ball", "root", 0, 76).bone("face", "root", 10, 84)
@@ -321,10 +322,10 @@ def snuffer():
         eye(s, x, 428, rr, ry=rr * 0.7)
     s.save("boss/head", glow=True)
     s = Sheet(120, 330)
-    s.solid(stroke([(58, 14), (66, 150), (56, 270)], 86, (1, 0.55)), ROBE, round_=34, brush=3, rough=0.1, tone=0.03, up=0.3)
-    s.solid(circle(56, 282, 22), SOOT[1:], round_=14, brush=1, rough=0)
+    s.solid(stroke([(58, 14), (66, 150), (56, 270)], 92, lambda v: (0.42 + 0.62 * min(1, v * 3.4)) * (1 - 0.42 * v)), ROBE, round_=34, brush=3, rough=0.1, tone=0.03, up=0.3)
+    s.solid(circle(56, 280, 30, 26), SOOT[1:], round_=14, brush=1, rough=0)
     for k in range(4):
-        strokes(s, [stroke([(44 + k * 8, 290), (42 + k * 9, 308), (44 + k * 9, 324)], 9, (1, 0.4))], [SOOT[2]], 4)
+        s.solid(stroke([(36 + k * 13, 288), (33 + k * 14, 308), (38 + k * 12, 327)], 13, (1, 0.45)), SOOT[1:], round_=6, brush=0, rough=0, tone=0.12)
     s.light_rim(ROBE[4], 0.6, (-0.8, -0.4), 2.5)
     s.save("boss/arm")
     s = Sheet(980, 230)

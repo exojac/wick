@@ -125,26 +125,35 @@ impl Screen._words(panel: Panel, s: float, said: str) {
 
 impl Screen._title(panel: Panel, s: float) {
     tale = self.tale;
-    if tale.shown > 5.0 or not tale.title {
+    if tale.shown > 3.6 or not tale.title {
         return;
     }
-    a = min(1.0, tale.shown * 1.1) * min(1.0, max(0.0, (5.0 - tale.shown) * 0.9));
-    (x, y) = (72.0 * s, panel.height * 0.745);
-    (w, _) = panel.measure(tale.title, 58.0 * s);
+    a = min(1.0, tale.shown * 1.1) * min(1.0, max(0.0, (3.6 - tale.shown) * 0.9));
+    (x, y) = (panel.width / 2.0, 34.0 * s);
+    (w, _) = panel.measure(tale.title, 46.0 * s);
+    (under, _) = panel.measure(tale.under, 22.0 * s) if tale.under else (0.0, 0.0);
+    wide = max(w, under) * 1.5 + 420.0 * s;
     panel.picture(
         "fx/glow",
-        x - 0.55 * w - 120.0 * s,
-        y - 150.0 * s,
-        w * 2.1 + 240.0 * s,
-        380.0 * s,
-        tone(0x04060cff, a * 0.92),
+        x - wide * 0.7,
+        y - 190.0 * s,
+        wide * 1.4,
+        470.0 * s,
+        tone(0x04060cff, a * 0.97),
     );
-    panel.text(tale.title, x, y, 58.0 * s, tone(0xfff3dcff, a));
-    line = (w + 60.0 * s) * min(1.0, tale.shown * 0.9);
+    panel.text(tale.title, x, y, 46.0 * s, tone(0xfff3dcff, a), "center");
+    line = (w * 0.5 + 34.0 * s) * min(1.0, tale.shown * 0.9);
     panel.canvas.line(
-        x, y + 72.0 * s, x + line, y + 72.0 * s, 1.6 * s, tone(0xffc878ff, a * 0.9)
+        x - line,
+        y + 58.0 * s,
+        x + line,
+        y + 58.0 * s,
+        1.5 * s,
+        tone(0xffc878ff, a * 0.9),
     );
     if tale.under {
-        panel.text(tale.under, x, y + 84.0 * s, 25.0 * s, tone(0xe6d8c4ff, a));
+        panel.text(
+            tale.under, x, y + 67.0 * s, 22.0 * s, tone(0xe6d8c4ff, a), "center"
+        );
     }
 }

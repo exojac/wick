@@ -24,4 +24,6 @@ graph import {
     paint --> sound { * }
     paint --> kept { * }
     foes --> kept { eye }
+    paint --> extra { * }
+    ground --> extra { KINDS }
 }

@@ -113,7 +113,7 @@ impl Boss.tick(stage: Stage) {
         if self.left + 1.5 < hx < self.right - 1.5 and abs(hy - self.ground) < 6.0 {
             self.awake = True;
             (self.mood, self.spell) = ("rest", 2.0);
-            self.tale.announce("The Snuffer", "who put the lights out");
+            self.tale.shown = 99.0;
             stage.music("music/boss", 0.6, 0.6);
             stage.sound("sfx/toll");
             stage.sound("sfx/gate", volume=0.8);

@@ -1,0 +1,273 @@
+"""Islands, masonry, molten rock and the dark that runs along the ground."""
+import sys
+from paint import *
+from ground import KINDS
+
+
+def island(kind, name, seed, w, h):
+    """A whole island: moss over stones that taper to a point, with roots that hang."""
+    k = KINDS[kind]
+    rock, moss = [hexc(c) for c in k["rock"]], [hexc(c) for c in k["moss"]]
+    r = rng(seed)
+    W, H, top = w + 200, h + 130, 58
+    s = Sheet(W, H)
+    x0, x1 = 100, 100 + w
+    lean = r.uniform(-0.18, 0.18)
+    def under(u):
+        return top + 26 + (h - 26) * (1 - abs(2 * u - 1 - lean) ** 1.7) * (0.82 + 0.18 * math.sin(u * 19 + seed))
+    for n in range(int(w / 26)):
+        x = r.uniform(x0 + w * 0.16, x1 - w * 0.16)
+        u = (x - x0) / w
+        y = under(u) - 22
+        t = r.uniform(24, 86)
+        strokes(s, [stroke([(x, y), (x + r.normal() * 9, y + t * 0.5), (x + r.normal() * 16, y + t)], r.uniform(3, 7), (1, 0.15))], [mix(rock[1], rock[2], r.random())], 3)
+    stones = []
+    for n in range(int(w * h / 1500) + 8):
+        u = r.uniform(0.03, 0.97)
+        y = top + 14 + (under(u) - top - 30) * r.uniform(0, 1) ** 0.8
+        stones.append((y, x0 + u * w, r.uniform(26, 58) * (0.8 + w / 1400)))
+    stones.sort(key=lambda v: -v[0])
+    for n, (y, x, q) in enumerate(stones):
+        u = (x - x0) / w
+        q = min(q, 16 + (under(u) - top) * 0.62)
+        y = max(y, top + 8 + q * 0.95)
+        pts = [(x + math.cos(a) * q * r.uniform(0.95, 1.3), y + math.sin(a) * q * r.uniform(0.62, 0.95)) for a in np.linspace(0, 2 * math.pi, 7, endpoint=False)]
+        pts = [(px, max(py, top + 2)) for px, py in pts]
+        deep = (y - top) / max(1, h)
+        s.solid(curve(pts, steps=4), rock, light=(-0.45, -0.85), round_=q * 0.5, grain=20, rough=0.3, seed=int(r.integers(1e6)), brush=3, up=0.45, tone=0.12 - 0.20 * deep + r.uniform(-0.06, 0.06))
+    s.light_rim(rock[4], 0.35, (-0.5, -0.8), 1.8)
+    blobs, x = [], x0 - 12
+    while x < x1:
+        wide = r.uniform(44, 96)
+        blobs.append((x + wide / 2, wide, r.uniform(20, 52) if r.random() < 0.8 else r.uniform(56, 84)))
+        x += wide * r.uniform(0.4, 0.6)
+    r.shuffle(blobs)
+    for cx, wide, drop in blobs:
+        edge = min(cx - x0, x1 - cx) / w
+        y = top + 16 * max(0, 0.10 - edge) / 0.10
+        cx = min(max(cx, x0 + wide * 0.3), x1 - wide * 0.3)
+        pts = [(cx - wide * 0.6, y + 10), (cx - wide * 0.3, y - 9), (cx + wide * 0.1, y - 12), (cx + wide * 0.6, y + 8), (cx + wide * 0.42, y + drop * 0.45), (cx + wide * 0.14, y + drop), (cx - wide * 0.1, y + drop * 0.7), (cx - wide * 0.4, y + drop * 0.5)]
+        s.solid(curve(pts), moss, round_=16, seed=int(r.integers(1e6)), brush=2, up=0.95, ragged=5, grain=8, rough=0.6, tone=-0.04 + r.uniform(-0.05, 0.05))
+    outs, cols = [], []
+    for q in range(int(w / 5)):
+        x = r.uniform(x0 + 6, x1 - 6)
+        t, a = r.uniform(7, 24), r.uniform(-9, 9)
+        outs.append(stroke([(x, top + 6), (x + a * 0.4, top - t * 0.5), (x + a, top - t)], 4.6))
+        cols.append(ramp(np.array([r.uniform(0.45, 0.98)]), moss)[0])
+    strokes(s, outs, cols, 6)
+    s.light_rim(moss[-1], 0.5, (-0.2, -1), 1.6)
+    s.save(f"ground/{name}")
+
+
+BW, BH = 48, 32
+
+
+def slab(s, x, y, w, h, pal, r, tone, ragged=1.6):
+    j = lambda: r.uniform(-ragged, ragged)
+    o = np.array([(x + 2 + j(), y + 2 + j()), (x + w * 0.5, y + 2 + j() * 0.6), (x + w - 2 + j(), y + 2 + j()), (x + w - 2 + j(), y + h - 2 + j()), (x + w * 0.4, y + h - 2 + j() * 0.6), (x + 2 + j(), y + h - 2 + j())], float)
+    s.solid(o, pal, light=(-0.4, -0.9), round_=9, rough=0.35, grain=11, seed=int(r.integers(1e6)), brush=2, up=0.2, tone=tone)
+
+
+def masonry():
+    pal = [hexc(c) for c in KINDS["kiln"]["rock"]]
+    soot = [hexc(c) for c in KINDS["kiln"]["moss"]]
+    n = 768
+    r = rng(211)
+    s = Sheet(n * 3, n)
+    s.rgb[:] = pal[0] * 0.8
+    s.a[:] = 1
+    taken = set()
+    for (cx, ry, cw, rh) in [(3, 2, 2, 2), (10, 8, 3, 2), (6, 15, 2, 3), (13, 18, 2, 2), (1, 11, 2, 2)]:
+        for turn in range(3):
+            slab(s, turn * n + cx * BW, ry * BH, cw * BW, rh * BH, pal, rng(cx * 31 + ry), 0.08, 3.0)
+        for a in range(cx - 1, cx + cw + 1):
+            for b in range(ry, ry + rh):
+                off = (b % 2) * 0.5
+                if cx - 0.01 < a + off + 0.99 and a + off < cx + cw - 0.01:
+                    taken.add((a % 16, b))
+    for row in range(n // BH):
+        for col in range(16):
+            if (col, row) in taken:
+                continue
+            q = rng(row * 97 + col * 13)
+            tone = q.uniform(-0.12, 0.10)
+            if q.random() < 0.07:
+                continue
+            for turn in range(-1, 3):
+                x = turn * n + col * BW + (row % 2) * BW / 2
+                slab(s, x, row * BH, BW, BH, pal, rng(row * 97 + col * 13 + 5), tone)
+    out = Sheet(n, n)
+    for f in ("rgb", "a", "z", "glow"):
+        setattr(out, f, getattr(s, f)[:, n:2 * n].copy())
+    out.save("ground/brick_in")
+    # the top: capstones, worn and broken, with soot and ash drifted over them
+    w, h, top = 1152, 170, 52
+    s = Sheet(w * 3, h)
+    for turn in range(3):
+        r = rng(311)
+        x = 0
+        while x < w - 1:
+            wide = min(r.uniform(66, 128), w - x)
+            if w - x - wide < 50:
+                wide = w - x
+            sink = r.uniform(-5, 7)
+            for row in (1, 2):
+                yb = top + 34 + row * 30 - 30
+                slab(s, turn * w + x + (row % 2) * 20, yb + 8, wide * 0.94, 30, pal, r, -0.12 - 0.07 * row, 3)
+            slab(s, turn * w + x, top + sink, wide, 40 - sink * 0.5, pal, r, 0.10, 4)
+            x += wide
+    for turn in range(3):
+        r = rng(313)
+        x = 0
+        while x < w:
+            wide = r.uniform(50, 150)
+            if r.random() < 0.62:
+                hh = r.uniform(7, 17)
+                pts = [(turn * w + x - wide * 0.55, top + 7), (turn * w + x - wide * 0.2, top + 3 - hh), (turn * w + x + wide * 0.2, top + 2 - hh * 0.8), (turn * w + x + wide * 0.55, top + 7), (turn * w + x + wide * 0.2, top + 15), (turn * w + x - wide * 0.1, top + 19)]
+                s.solid(curve(pts), soot, round_=9, seed=int(r.integers(1e6)), brush=2, up=0.8, ragged=4, rough=0.6, grain=7, tone=-0.06)
+            x += wide * 0.8
+    fade = 1 - smooth(h * 0.62, h * 0.98, np.arange(h))[:, None]
+    s.a = s.a * fade
+    s.light_rim(pal[4], 0.5, (-0.2, -1), 1.8)
+    out = Sheet(w, h)
+    for f in ("rgb", "a", "z", "glow"):
+        setattr(out, f, getattr(s, f)[:, w:2 * w].copy())
+    out.save("ground/brick_top")
+    # the side: the ends of bricks, some of them standing out and some gone
+    w, h = 768, 130
+    s = Sheet(w * 3, h)
+    for turn in range(3):
+        for k in range(w // BH):
+            r = rng(411 + k)
+            out_ = r.uniform(2, 34) if k % 2 else r.uniform(14, 44)
+            deep = r.uniform(34, 52)
+            x = turn * w + k * BH
+            o = np.array([(x + 2, 46 - out_ * 0.5 + r.uniform(-3, 3)), (x + BH - 2, 46 - out_ * 0.5 + r.uniform(-3, 3)), (x + BH - 2, 46 + deep), (x + 2, 46 + deep)], float)
+            s.solid(o, pal, light=(-0.6, -0.7), round_=9, rough=0.35, grain=11, seed=k, brush=2, up=0.2, tone=r.uniform(-0.10, 0.08))
+    fade = 1 - smooth(h * 0.42, h * 0.76, np.arange(h))[:, None]
+    s.a = s.a * fade
+    s.light_rim(pal[4], 0.45, (-0.3, -1), 1.6)
+    out = Sheet(w, h)
+    for f in ("rgb", "a", "z", "glow"):
+        setattr(out, f, getattr(s, f)[:, w:2 * w].copy())
+    out.save("ground/brick_side")
+
+
+def cracks():
+    """Fire in the joints of the masonry: it runs where the mortar does."""
+    for n in range(3):
+        w, h = 8 * BW, 8 * BH
+        c = Sheet(w, h)
+        r = rng(500 + n)
+        ways = []
+        for branch in range(3):
+            row, x = 4, 4 * BW
+            way = 1 if branch % 2 else -1
+            pts = [(x, row * BH)]
+            for q in range([7, 6, 4][branch]):
+                x += way * BW / 2
+                pts.append((x + r.uniform(-2.5, 2.5), row * BH + r.uniform(-3, 3)))
+                if q in ((1, 4) if branch != 1 else (0, 3, 5)):
+                    down = r.choice([-1, 1]) if branch < 2 else 1
+                    if 1 < row + down < 7:
+                        row += down
+                        pts.append((x + r.uniform(-4, 4), (row - down * 0.5) * BH))
+                        pts.append((x + r.uniform(-2.5, 2.5), row * BH + r.uniform(-3, 3)))
+                if not BW * 0.5 < x < w - BW * 0.5:
+                    break
+            ways.append((pts, branch, [pts[len(pts) // 2]]))
+        thick, thin = np.zeros((h, w)), np.zeros((h, w))
+        for pts, branch, _ in ways:
+            line = np.array(pts, float)
+            for (m, size) in ((thick, 9), (thin, 3.8)):
+                many = len(line) - 1
+                for q in range(many):
+                    t0, t1 = 1 - q / many, 1 - (q + 1) / many
+                    a, b = line[q], line[q + 1]
+                    d = (b - a) / max(1e-6, np.linalg.norm(b - a))
+                    e = np.array([-d[1], d[0]])
+                    p = np.array([a + e * size * t0 / 2 - d, b + e * size * t1 / 2 + d, b - e * size * t1 / 2 + d, a - e * size * t0 / 2 - d])
+                    np.maximum(m, fill(h, w, p), out=m)
+        halo = nd.gaussian_filter(thick, 11) * 1.3
+        lip = nd.gaussian_filter(thick, 1.2)
+        core = nd.gaussian_filter(thin, 0.7)
+        rgb = np.zeros((h, w, 3)) + hexc("#ff4a10")
+        a = np.clip(halo, 0, 0.24)
+        k = np.clip(lip, 0, 1)[..., None]
+        rgb = rgb * (1 - k) + hexc("#c8300a") * k
+        a = np.maximum(a, lip * 0.95)
+        heat = ramp(np.clip(nd.gaussian_filter(thin, 1.6) * 1.4, 0, 1), [hexc("#ff5a14"), hexc("#ff9a30"), hexc("#ffdf7a"), hexc("#fffbe0")])
+        k = np.clip(core, 0, 1)[..., None]
+        c.rgb, c.a = rgb * (1 - k) + heat * k, np.clip(np.maximum(a, core), 0, 1)
+        c.save(f"props/crack{n + 1}", normal=False, glow=False)
+
+
+def lava():
+    """Molten rock: a bright skin, plates of crust that drift on it, and red below."""
+    w, h = 1024, 300
+    s = Sheet(w, h)
+    yy = np.arange(h)[:, None] / h * np.ones((1, w))
+    n = noise(h, w, 70, 71, 4, wrap=True, stretch=(2.6, 1))
+    fine = noise(h, w, 22, 72, 3, wrap=True, stretch=(2.2, 1))
+    crust = smooth(0.10, 0.26, n + fine * 0.25) * smooth(0.02, 0.10, yy)
+    heat = np.clip(0.92 - yy * 0.85 + fine * 0.10 - n * 0.16, 0, 1)
+    rgb = ramp(heat, [hexc("#3a0703"), hexc("#a81f06"), hexc("#ff5a12"), hexc("#ffb23c"), hexc("#fff0a8")])
+    dark = ramp(np.clip(0.35 + fine * 0.4 - yy * 0.3, 0, 1), [hexc("#120405"), hexc("#2a0c0a"), hexc("#5a1c12")])
+    k = (crust * 0.86)[..., None]
+    s.rgb = kuwahara(rgb * (1 - k) + dark * k, 2)
+    top = 12 + 5 * np.sin(np.arange(w) / w * 2 * np.pi * 5) + 3 * np.sin(np.arange(w) / w * 2 * np.pi * 11 + 1)
+    s.a = smooth(-1.5, 1.5, np.arange(h)[:, None] - top[None])
+    skin = np.exp(-((np.arange(h)[:, None] - top[None] - 5) / 6.0) ** 2)[..., None]
+    s.rgb = np.clip(s.rgb * (1 - skin) + hexc("#fff3b0") * skin, 0, 1)
+    s.save("fx/lava", normal=False, glow=False)
+
+
+def wave():
+    """The dark the Snuffer strikes out of the ground: smoke that breaks like a wave."""
+    frames, w, h = 8, 420, 250
+    out = Sheet(w * frames, h)
+    big = noise(h * 2, w * 2, 84, 91, 5, wrap=True)
+    small = noise(h * 2, w * 2, 26, 92, 4, wrap=True)
+    yy, xx = np.mgrid[0:h, 0:w]
+    v = 1 - yy / h
+    for f in range(frames):
+        p = f / frames
+        bent = xx / w - 0.20 * v ** 2.2 + 0.018 * np.sin(v * 9 + p * 2 * math.pi)
+        roll = lambda m, a, b: np.roll(np.roll(m, int(a * w * 2), 1), -int(b * h * 2), 0)[:h, :w]
+        b = roll(big, -p, p)
+        q = roll(small, -p, p)
+        tall = 0.10 + 0.74 * smooth(0.16, 0.74, bent) ** 1.5
+        front = smooth(0.775, 0.745, bent + 0.02 * q)
+        body = smooth(tall * (1.02 + 0.16 * b), tall * 0.55, v) * front
+        torn = np.clip(1.25 * smooth(0.02, 0.62, bent) + 0.75 * b + 0.45 * q, 0, 1)
+        a = body * torn
+        lead = (0.45 + 0.55 * smooth(-0.35, 0.25, q)) * np.exp(-((bent - 0.744 + 0.012 * b) / 0.014) ** 2) * smooth(tall * 1.04, tall * 0.8, v) * front
+        crest = np.exp(-((v - tall * 0.93) / 0.035) ** 2) * smooth(0.30, 0.72, bent) * front * torn
+        heat = np.clip(lead * 0.95 + crest * 0.75 + 0.42 * a * (0.55 + 0.9 * q) + 0.16 * bent, 0, 1)
+        rgb = ramp(heat, [hexc("#4a1f86"), hexc("#7434c4"), hexc("#a964f0"), hexc("#dcb4ff"), hexc("#fffaff")])
+        r = rng(70 + f)
+        for k in range(16):
+            x, y = r.uniform(0.25, 0.86) * w, h * (1 - r.uniform(0.15, 0.95))
+            z = r.uniform(1.2, 3.4)
+            m = np.exp(-(((xx - x) / z) ** 2 + ((yy - y) / z) ** 2))
+            a = np.maximum(a, m * 0.9)
+            rgb = rgb * (1 - m[..., None]) + hexc("#f0d8ff") * m[..., None]
+        s_ = (slice(None), slice(f * w, (f + 1) * w))
+        out.rgb[s_], out.a[s_] = rgb, np.clip(np.maximum(a * 0.92, lead * 0.95), 0, 1)
+        out.glow[s_] = np.clip(lead + crest * 0.8, 0, 1)
+    out.save("fx/wave", normal=False, glow=True)
+    lines = ["format = 1", f"cells = [{frames}, 1]", "dots = 140", "pivot = [0.72, 0.04]", "", "[[clip]]", 'name = "run"', f"frames = {list(range(frames))}", "time = 0.055", ""]
+    open(os.path.join(OUT, "fx/wave.sheet"), "w").write("\n".join(lines))
+
+
+def isles():
+    for n, kind in enumerate(("root", "drown")):
+        for k, (w, h) in enumerate([(330, 170), (330, 200), (330, 150), (480, 190), (480, 170), (760, 210)]):
+            island(kind, f"{kind}_isle{k + 1}", 600 + n * 40 + k * 7, w, h)
+
+
+ALL = dict(isles=isles, masonry=masonry, cracks=cracks, lava=lava, wave=wave)
+if __name__ == "__main__":
+    for n, f in ALL.items():
+        if len(sys.argv) < 2 or n in sys.argv[1:]:
+            f()

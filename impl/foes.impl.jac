@@ -52,11 +52,16 @@ impl Foes.shoot(
             id,
             {
                 "Sprite": Sprite(
-                    sheet=SheetRef("fx/wave"), lit=0.25, haze=0.0, shine=1.5, order=5
+                    sheet=SheetRef("fx/wave"),
+                    lit=0.0,
+                    haze=0.0,
+                    add=0.3,
+                    shine=0.9,
+                    order=5,
                 ),
                 "Animator": Animator(clip="run"),
             },
-            (at[0], at[1], -0.03),
+            (at[0], at[1], 0.03),
             size=(1.0 if speed[0] > 0.0 else -1.0, 1.0, 1.0),
         );
     } else {
@@ -421,7 +426,7 @@ impl Foes.tick(stage: Stage) {
         }
         stage.place(
             one.id,
-            (one.at[0], one.at[1], 0.0),
+            (one.at[0], one.at[1], 0.04),
             (0.0 if one.way > 0.0 else 180.0, 0.0, 0.0),
         );
         stage.dye(
@@ -478,7 +483,7 @@ impl Foes._fly(stage: Stage) {
             grown = min(1.0, 0.35 + age * 3.0) * min(1.0, shot.left * 4.0 + 0.2);
             stage.place(
                 shot.id,
-                (shot.at[0], shot.at[1] - 0.04, -0.03),
+                (shot.at[0], shot.at[1] - 0.12, 0.03),
                 (0.0, 0.0, 0.0),
                 (grown if vx > 0.0 else -grown, grown, 1.0),
             );
@@ -491,7 +496,7 @@ impl Foes._fly(stage: Stage) {
             stage.place(shot.id, (shot.at[0], shot.at[1], 0.0));
         }
         stage.light(
-            shot.id, Lamp(shot.at[0], shot.at[1] + 0.2, -0.6, 3.5, 4.0, 1.6, 6.0)
+            shot.id, Lamp(shot.at[0], shot.at[1] + 0.5, -0.6, 4.4, 5.0, 2.4, 8.0)
         );
     }
     rings: list[tuple[float, float, float]] = [];

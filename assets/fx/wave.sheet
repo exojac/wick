@@ -1,9 +1,9 @@
 format = 1
-cells = [6, 1]
-dots = 135
-pivot = [0.72, 0.03]
+cells = [8, 1]
+dots = 140
+pivot = [0.72, 0.04]
 
 [[clip]]
 name = "run"
-frames = [0, 1, 2, 3, 4, 5]
-time = 0.06
+frames = [0, 1, 2, 3, 4, 5, 6, 7]
+time = 0.055

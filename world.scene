@@ -267,14 +267,15 @@ roam = 2.2
 [[entity]]
 id = "root-far"
 name = "root-far"
-at = [-42.7778, 4.0, 60.0]
+at = [-96.1111, 4.0, 60.0]
 
 [entity.Sprite]
 order = -20
 image = "back/root_far"
-wide = 163.8827
+wide = 135.3813
 lit = 0.0
 haze = 0.0
+blur = 2.5
 mirror = false
 
 [entity.Back]
@@ -283,15 +284,33 @@ land = "root"
 [[entity]]
 id = "root-far-2"
 name = "root-far-2"
-at = [120.7778, 4.0, 60.0]
+at = [39.0, 4.0, 60.0]
 
 [entity.Sprite]
 order = -20
 image = "back/root_far"
-wide = 163.8827
+wide = 135.3813
 lit = 0.0
 haze = 0.0
+blur = 2.5
 mirror = true
+
+[entity.Back]
+land = "root"
+
+[[entity]]
+id = "root-far-3"
+name = "root-far-3"
+at = [174.1111, 4.0, 60.0]
+
+[entity.Sprite]
+order = -20
+image = "back/root_far"
+wide = 135.3813
+lit = 0.0
+haze = 0.0
+blur = 2.5
+mirror = false
 
 [entity.Back]
 land = "root"
@@ -2037,15 +2056,24 @@ fade = 2.4
 [entity.Body]
 
 [[entity]]
+id = "isleart"
+name = "isleart"
+at = [-5.4, 3.0, 0.01]
+
+[entity.Sprite]
+image = "ground/root_isle6"
+dots = 146.1538
+pivot_y = 0.8235
+order = 0
+mirror = true
+
+[[entity]]
 id = "shelf"
 name = "shelf"
 at = [0.0, 0.0, 0.0]
 
 [entity.Bank]
-points = [-10.8, 2.9, -9.5, 3.06, -6.9, 3.06, -5.6, 2.9, -5.964, 1.9891, -7.68, 1.603, -9.24, 1.8289, -10.54, 2.1418]
-fill = "ground/root_in"
-top = "ground/root_top"
-side = "ground/root_side"
+points = [-8.0, 2.9, -6.7, 3.06, -4.1, 3.06, -2.8, 2.9, -3.164, 2.0957, -4.88, 1.5208, -6.44, 1.9708, -7.74, 2.0585]
 dots = 110.0
 lip = 0.3
 inside = [0.62, 0.68, 0.76]
@@ -2059,15 +2087,24 @@ spread = 0.35
 [entity.Body]
 
 [[entity]]
+id = "isleart-2"
+name = "isleart-2"
+at = [3.2, 3.7, 0.01]
+
+[entity.Sprite]
+image = "ground/root_isle5"
+dots = 126.3158
+pivot_y = 0.8
+order = 0
+mirror = false
+
+[[entity]]
 id = "ledge"
 name = "ledge"
 at = [0.0, 0.0, 0.0]
 
 [entity.Bank]
 points = [1.3, 3.6, 2.25, 3.76, 4.15, 3.76, 5.1, 3.6, 4.834, 2.9144, 3.58, 2.4313, 2.44, 2.6782, 1.49, 2.8315]
-fill = "ground/root_in"
-top = "ground/root_top"
-side = "ground/root_side"
 dots = 110.0
 lip = 0.3
 inside = [0.62, 0.68, 0.76]
@@ -2094,7 +2131,7 @@ reach = 4.5
 [[entity]]
 id = "jar"
 name = "jar"
-at = [-8.8, 3.0, 0.1]
+at = [-5.6, 3.0, 0.1]
 
 [entity.Sprite]
 image = "props/jar2"
@@ -2108,7 +2145,7 @@ embers = 4
 [[entity]]
 id = "jar-2"
 name = "jar-2"
-at = [-7.6, 3.0, 0.1]
+at = [-4.4, 3.0, 0.1]
 
 [entity.Sprite]
 image = "props/jar1"
@@ -2161,7 +2198,7 @@ reach = 3.4
 [[entity]]
 id = "mite"
 name = "mite"
-at = [18.0, 1.7, 0.0]
+at = [18.0, 1.7, 0.04]
 
 [entity.Puppet]
 puppet = "foes/mite"
@@ -2236,7 +2273,7 @@ fade = 2.4
 [[entity]]
 id = "mite-2"
 name = "mite-2"
-at = [32.5, 0.8, 0.0]
+at = [32.5, 0.8, 0.04]
 
 [entity.Puppet]
 puppet = "foes/mite"
@@ -2254,7 +2291,7 @@ roam = 3.4
 [[entity]]
 id = "moth"
 name = "moth"
-at = [38.0, 4.6, 0.0]
+at = [38.0, 4.6, 0.04]
 
 [entity.Puppet]
 puppet = "foes/moth"
@@ -2270,15 +2307,24 @@ kind = "moth"
 roam = 5.0
 
 [[entity]]
+id = "isleart-3"
+name = "isleart-3"
+at = [36.5, 3.6, 0.01]
+
+[entity.Sprite]
+image = "ground/root_isle5"
+dots = 141.1765
+pivot_y = 0.8
+order = 0
+mirror = true
+
+[[entity]]
 id = "ledge2"
 name = "ledge2"
 at = [0.0, 0.0, 0.0]
 
 [entity.Bank]
 points = [34.8, 3.5, 35.65, 3.66, 37.35, 3.66, 38.2, 3.5, 37.962, 2.7721, 36.84, 2.4529, 35.82, 2.4007, 34.97, 2.9331]
-fill = "ground/root_in"
-top = "ground/root_top"
-side = "ground/root_side"
 dots = 110.0
 lip = 0.3
 inside = [0.62, 0.68, 0.76]
@@ -2341,15 +2387,24 @@ wide = 12.7
 tall = 0.95
 
 [[entity]]
+id = "isleart-4"
+name = "isleart-4"
+at = [46.2, 1.7, 0.01]
+
+[entity.Sprite]
+image = "ground/root_isle1"
+dots = 150.0
+pivot_y = 0.8
+order = 0
+mirror = true
+
+[[entity]]
 id = "stone1"
 name = "stone1"
 at = [0.0, 0.0, 0.0]
 
 [entity.Bank]
 points = [45.1, 1.6, 45.65, 1.76, 46.75, 1.76, 47.3, 1.6, 47.146, 0.8259, 46.42, 0.5577, 45.76, 0.4683, 45.21, 1.0897]
-fill = "ground/root_in"
-top = "ground/root_top"
-side = "ground/root_side"
 dots = 110.0
 lip = 0.3
 inside = [0.62, 0.68, 0.76]
@@ -2361,6 +2416,18 @@ sway = 0.09
 spread = 0.35
 
 [entity.Body]
+
+[[entity]]
+id = "isleart-5"
+name = "isleart-5"
+at = [49.8, 3.0, 0.01]
+
+[entity.Sprite]
+image = "ground/root_isle3"
+dots = 150.0
+pivot_y = 0.7857
+order = 0
+mirror = false
 
 [[entity]]
 id = "stone2"
@@ -2369,9 +2436,6 @@ at = [0.0, 0.0, 0.0]
 
 [entity.Bank]
 points = [48.7, 2.9, 49.25, 3.06, 50.35, 3.06, 50.9, 2.9, 50.746, 2.2228, 50.02, 1.8672, 49.36, 1.92, 48.81, 2.1738]
-fill = "ground/root_in"
-top = "ground/root_top"
-side = "ground/root_side"
 dots = 110.0
 lip = 0.3
 inside = [0.62, 0.68, 0.76]
@@ -2385,15 +2449,24 @@ spread = 0.35
 [entity.Body]
 
 [[entity]]
+id = "isleart-6"
+name = "isleart-6"
+at = [53.3, 1.9, 0.01]
+
+[entity.Sprite]
+image = "ground/root_isle1"
+dots = 150.0
+pivot_y = 0.8
+order = 0
+mirror = true
+
+[[entity]]
 id = "stone3"
 name = "stone3"
 at = [0.0, 0.0, 0.0]
 
 [entity.Bank]
 points = [52.2, 1.8, 52.75, 1.96, 53.85, 1.96, 54.4, 1.8, 54.246, 1.0985, 53.52, 0.6045, 52.86, 0.7855, 52.31, 1.25]
-fill = "ground/root_in"
-top = "ground/root_top"
-side = "ground/root_side"
 dots = 110.0
 lip = 0.3
 inside = [0.62, 0.68, 0.76]
@@ -2409,7 +2482,7 @@ spread = 0.35
 [[entity]]
 id = "moth-2"
 name = "moth-2"
-at = [50.0, 6.2, 0.0]
+at = [50.0, 6.2, 0.04]
 
 [entity.Puppet]
 puppet = "foes/moth"
@@ -2531,7 +2604,7 @@ reach = 0.1
 [[entity]]
 id = "bulb"
 name = "bulb"
-at = [71.0, 0.95, 0.0]
+at = [71.0, 0.95, 0.04]
 
 [entity.Puppet]
 puppet = "foes/bulb"
@@ -2577,7 +2650,7 @@ embers = 3
 [[entity]]
 id = "guard1"
 name = "guard1"
-at = [80.0, 0.7, 0.0]
+at = [80.0, 0.7, 0.04]
 
 [entity.Puppet]
 puppet = "foes/mite"
@@ -2595,7 +2668,7 @@ roam = 4.0
 [[entity]]
 id = "guard2"
 name = "guard2"
-at = [84.5, 0.7, 0.0]
+at = [84.5, 0.7, 0.04]
 
 [entity.Puppet]
 puppet = "foes/acolyte"
@@ -2613,7 +2686,7 @@ roam = 4.0
 [[entity]]
 id = "guard3"
 name = "guard3"
-at = [82.0, 5.0, 0.0]
+at = [82.0, 5.0, 0.04]
 
 [entity.Puppet]
 puppet = "foes/moth"
@@ -2635,8 +2708,8 @@ at = [88.6, 0.6, 0.05]
 
 [entity.Sprite]
 image = "props/gate"
-tall = 3.4
-pivot_y = 0.0
+tall = 4.3
+pivot_y = 0.06
 shine = 1.6
 order = -1
 
@@ -2794,6 +2867,7 @@ at = [-3.4, 0.0, 0.3]
 image = "flora/root_shroom4"
 dots = 110.0
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.0
 shine = 2.2
 order = -1
@@ -2818,6 +2892,7 @@ at = [2.6, -0.02, 0.3]
 image = "flora/root_bloom3"
 dots = 110.0
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 2.2
 order = -1
@@ -2836,16 +2911,17 @@ reach = 5.0
 [[entity]]
 id = "fern1"
 name = "fern1"
-at = [-11.5, 0.15, 0.3]
+at = [-19.2, 1.0, 0.3]
 
 [entity.Sprite]
 image = "flora/root_fern1"
 dots = 91.6667
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 0.0
 order = -1
-mirror = true
+mirror = false
 
 [[entity]]
 id = "fern1-2"
@@ -2856,6 +2932,7 @@ at = [6.6, 0.25, 0.3]
 image = "flora/root_fern1"
 dots = 91.6667
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 0.0
 order = -1
@@ -2870,6 +2947,7 @@ at = [-17.0, 0.6, 0.3]
 image = "flora/root_shroom3"
 dots = 73.3333
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.0
 shine = 2.2
 order = -1
@@ -2894,6 +2972,7 @@ at = [15.4, 1.68, 0.3]
 image = "flora/root_bloom1"
 dots = 110.0
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 2.2
 order = -1
@@ -2918,6 +2997,7 @@ at = [20.6, 1.1, 0.3]
 image = "flora/root_shroom2"
 dots = 91.6667
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.0
 shine = 2.2
 order = -1
@@ -2942,6 +3022,7 @@ at = [29.2, 0.75, 0.3]
 image = "flora/root_bloom2"
 dots = 100.0
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 2.2
 order = -1
@@ -2966,6 +3047,7 @@ at = [34.4, 0.65, 0.3]
 image = "flora/root_shroom3"
 dots = 100.0
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.0
 shine = 2.2
 order = -1
@@ -2990,6 +3072,7 @@ at = [41.4, 1.08, 0.3]
 image = "flora/root_fern1"
 dots = 91.6667
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 0.0
 order = -1
@@ -3004,6 +3087,7 @@ at = [57.4, 1.28, 0.3]
 image = "flora/root_bloom1"
 dots = 100.0
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 2.2
 order = -1
@@ -3028,6 +3112,7 @@ at = [64.4, 1.12, 0.3]
 image = "flora/root_shroom3"
 dots = 84.6154
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.0
 shine = 2.2
 order = -1
@@ -3052,6 +3137,7 @@ at = [69.6, 1.12, 0.3]
 image = "flora/root_fern1"
 dots = 84.6154
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 0.0
 order = -1
@@ -3066,6 +3152,7 @@ at = [75.6, 0.65, 0.3]
 image = "flora/root_bloom1"
 dots = 91.6667
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 2.2
 order = -1
@@ -3090,6 +3177,7 @@ at = [77.8, 0.62, 0.3]
 image = "flora/root_shroom2"
 dots = 78.5714
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.0
 shine = 2.2
 order = -1
@@ -3114,6 +3202,7 @@ at = [86.0, 0.68, 0.3]
 image = "flora/root_bloom2"
 dots = 100.0
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 2.2
 order = -1
@@ -3138,6 +3227,7 @@ at = [102.0, 1.0, 0.3]
 image = "flora/root_shroom4"
 dots = 91.6667
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.0
 shine = 2.2
 order = -1
@@ -3182,7 +3272,7 @@ at = [-15.3873, 8.3, -2.7]
 [entity.Sprite]
 image = "flora/root_near1"
 dots = 88.0
-blur = 7.0
+blur = 3.5
 lit = 0.0
 haze = 0.0
 sway = 0.06
@@ -3300,7 +3390,7 @@ at = [5.5611, 8.3, -2.7]
 [entity.Sprite]
 image = "flora/root_near1"
 dots = 88.0
-blur = 7.0
+blur = 3.5
 lit = 0.0
 haze = 0.0
 sway = 0.06
@@ -3429,7 +3519,7 @@ at = [25.4773, 8.3, -2.7]
 [entity.Sprite]
 image = "flora/root_near1"
 dots = 88.0
-blur = 7.0
+blur = 3.5
 lit = 0.0
 haze = 0.0
 sway = 0.06
@@ -3547,7 +3637,7 @@ at = [50.3713, 8.3, -2.7]
 [entity.Sprite]
 image = "flora/root_near1"
 dots = 88.0
-blur = 7.0
+blur = 3.5
 lit = 0.0
 haze = 0.0
 sway = 0.06
@@ -3676,7 +3766,7 @@ at = [72.7366, 8.3, -2.7]
 [entity.Sprite]
 image = "flora/root_near1"
 dots = 88.0
-blur = 7.0
+blur = 3.5
 lit = 0.0
 haze = 0.0
 sway = 0.06
@@ -3794,7 +3884,7 @@ at = [95.881, 8.3, -2.7]
 [entity.Sprite]
 image = "flora/root_near1"
 dots = 88.0
-blur = 7.0
+blur = 3.5
 lit = 0.0
 haze = 0.0
 sway = 0.06
@@ -3871,7 +3961,7 @@ glow = 1.7
 [[entity]]
 id = "chain"
 name = "chain"
-at = [-14.0, 11.0, 0.4]
+at = [-19.0, 11.0, 0.35]
 
 [entity.Sprite]
 wide = 0.05
@@ -3884,7 +3974,7 @@ order = -3
 [[entity]]
 id = "lantern"
 name = "lantern"
-at = [-14.0, 6.4, 0.35]
+at = [-19.0, 6.4, 0.35]
 
 [entity.Sprite]
 image = "props/lantern"
@@ -3897,7 +3987,7 @@ order = -2
 [[entity]]
 id = "lanternlight"
 name = "lanternlight"
-at = [-14.0, 5.2, -0.7]
+at = [-19.0, 5.2, -0.7]
 
 [entity.Light]
 color = [1.0, 0.66, 0.3]
@@ -3907,7 +3997,7 @@ reach = 7.0
 [[entity]]
 id = "halo-2"
 name = "halo-2"
-at = [-14.0, 5.2, 0.5]
+at = [-19.0, 5.2, 0.5]
 
 [entity.Sprite]
 image = "fx/glow"
@@ -3922,7 +4012,7 @@ haze = 0.0
 [[entity]]
 id = "chain-2"
 name = "chain-2"
-at = [10.0, 11.2, 0.4]
+at = [10.0, 11.2, 0.35]
 
 [entity.Sprite]
 wide = 0.05
@@ -3973,7 +4063,7 @@ haze = 0.0
 [[entity]]
 id = "chain-3"
 name = "chain-3"
-at = [44.0, 11.0, 0.4]
+at = [44.0, 11.0, 0.35]
 
 [entity.Sprite]
 wide = 0.05
@@ -4024,7 +4114,7 @@ haze = 0.0
 [[entity]]
 id = "chain-4"
 name = "chain-4"
-at = [63.5, 11.2, 0.4]
+at = [63.5, 11.2, 0.35]
 
 [entity.Sprite]
 wide = 0.05
@@ -4075,7 +4165,7 @@ haze = 0.0
 [[entity]]
 id = "chain-5"
 name = "chain-5"
-at = [81.0, 10.9, 0.4]
+at = [81.0, 10.9, 0.35]
 
 [entity.Sprite]
 wide = 0.05
@@ -4126,14 +4216,15 @@ haze = 0.0
 [[entity]]
 id = "drown-far"
 name = "drown-far"
-at = [66.2222, -19.0, 60.0]
+at = [12.8889, -19.0, 60.0]
 
 [entity.Sprite]
 order = -20
 image = "back/drown_far"
-wide = 163.8827
+wide = 135.3813
 lit = 0.0
 haze = 0.0
+blur = 2.5
 mirror = false
 
 [entity.Back]
@@ -4142,15 +4233,33 @@ land = "drown"
 [[entity]]
 id = "drown-far-2"
 name = "drown-far-2"
-at = [229.7778, -19.0, 60.0]
+at = [148.0, -19.0, 60.0]
 
 [entity.Sprite]
 order = -20
 image = "back/drown_far"
-wide = 163.8827
+wide = 135.3813
 lit = 0.0
 haze = 0.0
+blur = 2.5
 mirror = true
+
+[entity.Back]
+land = "drown"
+
+[[entity]]
+id = "drown-far-3"
+name = "drown-far-3"
+at = [283.1111, -19.0, 60.0]
+
+[entity.Sprite]
+order = -20
+image = "back/drown_far"
+wide = 135.3813
+lit = 0.0
+haze = 0.0
+blur = 2.5
+mirror = false
 
 [entity.Back]
 land = "drown"
@@ -5485,7 +5594,7 @@ wide = 19.4
 deep = 6.4
 color = [0.035, 0.15, 0.36]
 low = [0.006, 0.02, 0.09]
-alpha = 0.5
+alpha = 0.34
 gleam = [0.45, 0.75, 1.0]
 
 [[entity]]
@@ -5498,7 +5607,7 @@ wide = 22.4
 deep = 8.6
 color = [0.05, 0.13, 0.38]
 low = [0.008, 0.015, 0.08]
-alpha = 0.5
+alpha = 0.34
 gleam = [0.55, 0.68, 1.0]
 
 [[entity]]
@@ -5753,7 +5862,7 @@ reach = 4.2
 [[entity]]
 id = "chime"
 name = "chime"
-at = [128.0, -19.6, 0.0]
+at = [128.0, -19.6, 0.04]
 
 [entity.Puppet]
 puppet = "foes/chime"
@@ -5771,7 +5880,7 @@ roam = 4.0
 [[entity]]
 id = "acolyte"
 name = "acolyte"
-at = [130.0, -22.9, 0.0]
+at = [130.0, -22.9, 0.04]
 
 [entity.Puppet]
 puppet = "foes/acolyte"
@@ -5787,15 +5896,24 @@ kind = "acolyte"
 roam = 3.0
 
 [[entity]]
+id = "isleart-7"
+name = "isleart-7"
+at = [141.0, -21.2, 0.01]
+
+[entity.Sprite]
+image = "ground/drown_isle1"
+dots = 117.8571
+pivot_y = 0.8
+order = 0
+mirror = true
+
+[[entity]]
 id = "reef1"
 name = "reef1"
 at = [0.0, 0.0, 0.0]
 
 [entity.Bank]
 points = [139.6, -21.3, 140.3, -21.14, 141.7, -21.14, 142.4, -21.3, 142.204, -21.9557, 141.28, -22.2072, 140.44, -22.3734, 139.74, -21.936]
-fill = "ground/drown_in"
-top = "ground/drown_top"
-side = "ground/drown_side"
 dots = 110.0
 lip = 0.3
 inside = [0.62, 0.68, 0.76]
@@ -5809,15 +5927,24 @@ spread = 0.35
 [entity.Body]
 
 [[entity]]
+id = "isleart-8"
+name = "isleart-8"
+at = [147.0, -20.4, 0.01]
+
+[entity.Sprite]
+image = "ground/drown_isle1"
+dots = 126.9231
+pivot_y = 0.8
+order = 0
+mirror = true
+
+[[entity]]
 id = "reef2"
 name = "reef2"
 at = [0.0, 0.0, 0.0]
 
 [entity.Bank]
 points = [145.7, -20.5, 146.35, -20.34, 147.65, -20.34, 148.3, -20.5, 148.118, -21.2861, 147.26, -21.4495, 146.48, -21.3166, 145.83, -21.0514]
-fill = "ground/drown_in"
-top = "ground/drown_top"
-side = "ground/drown_side"
 dots = 110.0
 lip = 0.3
 inside = [0.62, 0.68, 0.76]
@@ -5833,7 +5960,7 @@ spread = 0.35
 [[entity]]
 id = "chime-2"
 name = "chime-2"
-at = [143.5, -26.4, 0.0]
+at = [143.5, -26.4, 0.04]
 
 [entity.Puppet]
 puppet = "foes/chime"
@@ -5851,7 +5978,7 @@ roam = 4.0
 [[entity]]
 id = "moth-3"
 name = "moth-3"
-at = [146.5, -17.2, 0.0]
+at = [146.5, -17.2, 0.04]
 
 [entity.Puppet]
 puppet = "foes/moth"
@@ -5897,7 +6024,7 @@ embers = 6
 [[entity]]
 id = "acolyte-2"
 name = "acolyte-2"
-at = [157.5, -22.8, 0.0]
+at = [157.5, -22.8, 0.04]
 
 [entity.Puppet]
 puppet = "foes/acolyte"
@@ -5915,7 +6042,7 @@ roam = 3.0
 [[entity]]
 id = "mite-3"
 name = "mite-3"
-at = [160.5, -22.9, 0.0]
+at = [160.5, -22.9, 0.04]
 
 [entity.Puppet]
 puppet = "foes/mite"
@@ -5978,7 +6105,7 @@ fade = 2.4
 [[entity]]
 id = "chime-3"
 name = "chime-3"
-at = [176.5, -27.6, 0.0]
+at = [176.5, -27.6, 0.04]
 
 [entity.Puppet]
 puppet = "foes/chime"
@@ -6037,15 +6164,24 @@ lit = 0.0
 haze = 0.0
 
 [[entity]]
+id = "isleart-9"
+name = "isleart-9"
+at = [178.4, -22.0, 0.01]
+
+[entity.Sprite]
+image = "ground/drown_isle5"
+dots = 160.0
+pivot_y = 0.8
+order = 0
+mirror = false
+
+[[entity]]
 id = "altar"
 name = "altar"
 at = [0.0, 0.0, 0.0]
 
 [entity.Bank]
 points = [176.9, -22.1, 177.65, -21.94, 179.15, -21.94, 179.9, -22.1, 179.69, -22.7579, 178.7, -23.1117, 177.8, -22.9767, 177.05, -22.6752]
-fill = "ground/drown_in"
-top = "ground/drown_top"
-side = "ground/drown_side"
 dots = 110.0
 lip = 0.3
 inside = [0.62, 0.68, 0.76]
@@ -6092,6 +6228,7 @@ at = [109.6, -22.9, 0.3]
 image = "flora/drown_shroom1"
 dots = 91.6667
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.0
 shine = 2.2
 order = -1
@@ -6116,6 +6253,7 @@ at = [113.4, -23.05, 0.3]
 image = "flora/drown_bloom3"
 dots = 100.0
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 2.2
 order = -1
@@ -6140,6 +6278,7 @@ at = [121.5, -23.0, 0.3]
 image = "flora/drown_bloom2"
 dots = 91.6667
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 2.2
 order = -1
@@ -6164,6 +6303,7 @@ at = [124.4, -22.9, 0.3]
 image = "flora/drown_shroom2"
 dots = 78.5714
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.0
 shine = 2.2
 order = -1
@@ -6188,6 +6328,7 @@ at = [132.8, -23.1, 0.3]
 image = "flora/drown_fern1"
 dots = 100.0
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 0.0
 order = -1
@@ -6202,6 +6343,7 @@ at = [140.0, -28.65, 0.3]
 image = "flora/drown_shroom3"
 dots = 100.0
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.0
 shine = 2.2
 order = -1
@@ -6226,6 +6368,7 @@ at = [144.6, -28.8, 0.3]
 image = "flora/drown_bloom3"
 dots = 84.6154
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 2.2
 order = -1
@@ -6250,6 +6393,7 @@ at = [153.0, -22.9, 0.3]
 image = "flora/drown_bloom1"
 dots = 110.0
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 2.2
 order = -1
@@ -6274,6 +6418,7 @@ at = [158.6, -22.8, 0.3]
 image = "flora/drown_shroom4"
 dots = 91.6667
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.0
 shine = 2.2
 order = -1
@@ -6298,6 +6443,7 @@ at = [168.6, -30.55, 0.3]
 image = "flora/drown_bloom3"
 dots = 78.5714
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 2.2
 order = -1
@@ -6322,6 +6468,7 @@ at = [175.4, -30.7, 0.3]
 image = "flora/drown_shroom3"
 dots = 78.5714
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.0
 shine = 2.2
 order = -1
@@ -6346,6 +6493,7 @@ at = [184.9, -22.95, 0.3]
 image = "flora/drown_bloom2"
 dots = 100.0
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 2.2
 order = -1
@@ -6362,16 +6510,6 @@ power = 9.9
 reach = 5.0
 
 [[entity]]
-id = "vines-18"
-name = "vines-18"
-at = [112.8166, -13.6, 0.7]
-
-[entity.Sprite]
-image = "flora/drown_vines1"
-dots = 136.4667
-pivot_y = 1.0
-
-[[entity]]
 id = "near-7"
 name = "near-7"
 at = [114.8166, -16.4, -2.7]
@@ -6379,7 +6517,7 @@ at = [114.8166, -16.4, -2.7]
 [entity.Sprite]
 image = "flora/drown_near1"
 dots = 88.0
-blur = 7.0
+blur = 3.5
 lit = 0.0
 haze = 0.0
 sway = 0.06
@@ -6403,19 +6541,56 @@ color = [0.6, 0.8, 1.0]
 glow = 1.7
 
 [[entity]]
-id = "vines-19"
-name = "vines-19"
-at = [117.476, -13.6, 0.7]
+id = "vines-18"
+name = "vines-18"
+at = [119.8467, -13.2, 0.7]
 
 [entity.Sprite]
 image = "flora/drown_vines2"
-dots = 138.1121
+dots = 112.7597
 pivot_y = 1.0
 
 [[entity]]
 id = "motes-19"
 name = "motes-19"
-at = [117.476, -20.0, 0.6]
+at = [119.8467, -20.0, 0.6]
+
+[entity.Particles]
+rate = 12.0
+life = 7.0
+speed = 0.16
+vary = 0.8
+spread = 180.0
+radius = 11.0
+size = 0.034
+color = [0.6, 0.8, 1.0]
+glow = 1.7
+
+[[entity]]
+id = "vines-19"
+name = "vines-19"
+at = [127.2112, -13.2, 0.7]
+
+[entity.Sprite]
+image = "flora/drown_vines1"
+dots = 122.7585
+pivot_y = 1.0
+
+[[entity]]
+id = "hang-10"
+name = "hang-10"
+at = [129.7112, -8.6, 4.7503]
+
+[entity.Sprite]
+image = "back/drown_hang"
+dots = 73.6898
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "motes-20"
+name = "motes-20"
+at = [127.2112, -20.0, 0.6]
 
 [entity.Particles]
 rate = 12.0
@@ -6431,28 +6606,32 @@ glow = 1.7
 [[entity]]
 id = "vines-20"
 name = "vines-20"
-at = [125.6758, -13.6, 0.7]
+at = [131.8577, -13.2, 0.7]
 
 [entity.Sprite]
-image = "flora/drown_vines1"
-dots = 128.0038
+image = "flora/drown_vines2"
+dots = 117.3472
 pivot_y = 1.0
 
 [[entity]]
-id = "hang-10"
-name = "hang-10"
-at = [128.1758, -8.6, 6.3418]
+id = "near-8"
+name = "near-8"
+at = [133.8577, -16.4, -2.7]
 
 [entity.Sprite]
-image = "back/drown_hang"
-dots = 59.0309
-pivot_y = 1.0
-order = -10
+image = "flora/drown_near1"
+dots = 88.0
+blur = 3.5
+lit = 0.0
+haze = 0.0
+sway = 0.06
+mirror = true
+color = [0.55, 0.6, 0.7]
 
 [[entity]]
-id = "motes-20"
-name = "motes-20"
-at = [125.6758, -20.0, 0.6]
+id = "motes-21"
+name = "motes-21"
+at = [131.8577, -20.0, 0.6]
 
 [entity.Particles]
 rate = 12.0
@@ -6468,32 +6647,28 @@ glow = 1.7
 [[entity]]
 id = "vines-21"
 name = "vines-21"
-at = [132.3347, -13.6, 0.7]
+at = [139.2333, -13.2, 0.7]
 
 [entity.Sprite]
-image = "flora/drown_vines2"
-dots = 114.3328
+image = "flora/drown_vines1"
+dots = 143.9444
 pivot_y = 1.0
 
 [[entity]]
-id = "near-8"
-name = "near-8"
-at = [134.3347, -16.4, -2.7]
+id = "hang-11"
+name = "hang-11"
+at = [141.7333, -8.6, 5.498]
 
 [entity.Sprite]
-image = "flora/drown_near1"
-dots = 88.0
-blur = 7.0
-lit = 0.0
-haze = 0.0
-sway = 0.06
-mirror = true
-color = [0.55, 0.6, 0.7]
+image = "back/drown_hang"
+dots = 61.9148
+pivot_y = 1.0
+order = -10
 
 [[entity]]
-id = "motes-21"
-name = "motes-21"
-at = [132.3347, -20.0, 0.6]
+id = "motes-22"
+name = "motes-22"
+at = [139.2333, -20.0, 0.6]
 
 [entity.Particles]
 rate = 12.0
@@ -6509,28 +6684,17 @@ glow = 1.7
 [[entity]]
 id = "vines-22"
 name = "vines-22"
-at = [142.1944, -13.6, 0.7]
+at = [146.5171, -13.2, 0.7]
 
 [entity.Sprite]
-image = "flora/drown_vines1"
-dots = 137.9735
+image = "flora/drown_vines2"
+dots = 138.3205
 pivot_y = 1.0
 
 [[entity]]
-id = "hang-11"
-name = "hang-11"
-at = [144.6944, -8.6, 4.134]
-
-[entity.Sprite]
-image = "back/drown_hang"
-dots = 60.0684
-pivot_y = 1.0
-order = -10
-
-[[entity]]
-id = "motes-22"
-name = "motes-22"
-at = [142.1944, -20.0, 0.6]
+id = "motes-23"
+name = "motes-23"
+at = [146.5171, -20.0, 0.6]
 
 [entity.Particles]
 rate = 12.0
@@ -6546,17 +6710,43 @@ glow = 1.7
 [[entity]]
 id = "vines-23"
 name = "vines-23"
-at = [148.8321, -13.6, 0.7]
+at = [153.9706, -13.2, 0.7]
 
 [entity.Sprite]
-image = "flora/drown_vines2"
-dots = 117.7062
+image = "flora/drown_vines1"
+dots = 121.3043
 pivot_y = 1.0
 
 [[entity]]
-id = "motes-23"
-name = "motes-23"
-at = [148.8321, -20.0, 0.6]
+id = "hang-12"
+name = "hang-12"
+at = [156.4706, -8.6, 5.5181]
+
+[entity.Sprite]
+image = "back/drown_hang"
+dots = 59.043
+pivot_y = 1.0
+order = -10
+
+[[entity]]
+id = "near-9"
+name = "near-9"
+at = [155.9706, -16.4, -2.7]
+
+[entity.Sprite]
+image = "flora/drown_near1"
+dots = 88.0
+blur = 3.5
+lit = 0.0
+haze = 0.0
+sway = 0.06
+mirror = false
+color = [0.55, 0.6, 0.7]
+
+[[entity]]
+id = "motes-24"
+name = "motes-24"
+at = [153.9706, -20.0, 0.6]
 
 [entity.Particles]
 rate = 12.0
@@ -6572,43 +6762,17 @@ glow = 1.7
 [[entity]]
 id = "vines-24"
 name = "vines-24"
-at = [154.3304, -13.6, 0.7]
+at = [161.638, -13.2, 0.7]
 
 [entity.Sprite]
-image = "flora/drown_vines1"
-dots = 138.2408
+image = "flora/drown_vines2"
+dots = 130.2567
 pivot_y = 1.0
 
 [[entity]]
-id = "hang-12"
-name = "hang-12"
-at = [156.8304, -8.6, 3.5956]
-
-[entity.Sprite]
-image = "back/drown_hang"
-dots = 62.9519
-pivot_y = 1.0
-order = -10
-
-[[entity]]
-id = "near-9"
-name = "near-9"
-at = [156.3304, -16.4, -2.7]
-
-[entity.Sprite]
-image = "flora/drown_near1"
-dots = 88.0
-blur = 7.0
-lit = 0.0
-haze = 0.0
-sway = 0.06
-mirror = false
-color = [0.55, 0.6, 0.7]
-
-[[entity]]
-id = "motes-24"
-name = "motes-24"
-at = [154.3304, -20.0, 0.6]
+id = "motes-25"
+name = "motes-25"
+at = [161.638, -20.0, 0.6]
 
 [entity.Particles]
 rate = 12.0
@@ -6624,54 +6788,28 @@ glow = 1.7
 [[entity]]
 id = "vines-25"
 name = "vines-25"
-at = [162.4257, -13.6, 0.7]
-
-[entity.Sprite]
-image = "flora/drown_vines2"
-dots = 135.2263
-pivot_y = 1.0
-
-[[entity]]
-id = "motes-25"
-name = "motes-25"
-at = [162.4257, -20.0, 0.6]
-
-[entity.Particles]
-rate = 12.0
-life = 7.0
-speed = 0.16
-vary = 0.8
-spread = 180.0
-radius = 11.0
-size = 0.034
-color = [0.6, 0.8, 1.0]
-glow = 1.7
-
-[[entity]]
-id = "vines-26"
-name = "vines-26"
-at = [169.1961, -13.6, 0.7]
+at = [170.1226, -13.2, 0.7]
 
 [entity.Sprite]
 image = "flora/drown_vines1"
-dots = 149.7143
+dots = 125.9608
 pivot_y = 1.0
 
 [[entity]]
 id = "hang-13"
 name = "hang-13"
-at = [171.6961, -8.6, 5.704]
+at = [172.6226, -8.6, 6.3786]
 
 [entity.Sprite]
 image = "back/drown_hang"
-dots = 58.0833
+dots = 70.288
 pivot_y = 1.0
 order = -10
 
 [[entity]]
 id = "motes-26"
 name = "motes-26"
-at = [169.1961, -20.0, 0.6]
+at = [170.1226, -20.0, 0.6]
 
 [entity.Particles]
 rate = 12.0
@@ -6685,24 +6823,14 @@ color = [0.6, 0.8, 1.0]
 glow = 1.7
 
 [[entity]]
-id = "vines-27"
-name = "vines-27"
-at = [176.121, -13.6, 0.7]
-
-[entity.Sprite]
-image = "flora/drown_vines2"
-dots = 110.8031
-pivot_y = 1.0
-
-[[entity]]
 id = "near-10"
 name = "near-10"
-at = [178.121, -16.4, -2.7]
+at = [176.8208, -16.4, -2.7]
 
 [entity.Sprite]
 image = "flora/drown_near1"
 dots = 88.0
-blur = 7.0
+blur = 3.5
 lit = 0.0
 haze = 0.0
 sway = 0.06
@@ -6712,7 +6840,7 @@ color = [0.55, 0.6, 0.7]
 [[entity]]
 id = "motes-27"
 name = "motes-27"
-at = [176.121, -20.0, 0.6]
+at = [174.8208, -20.0, 0.6]
 
 [entity.Particles]
 rate = 12.0
@@ -6726,19 +6854,9 @@ color = [0.6, 0.8, 1.0]
 glow = 1.7
 
 [[entity]]
-id = "vines-28"
-name = "vines-28"
-at = [185.3687, -13.6, 0.7]
-
-[entity.Sprite]
-image = "flora/drown_vines1"
-dots = 114.417
-pivot_y = 1.0
-
-[[entity]]
 id = "motes-28"
 name = "motes-28"
-at = [185.3687, -20.0, 0.6]
+at = [183.321, -20.0, 0.6]
 
 [entity.Particles]
 rate = 12.0
@@ -6754,7 +6872,7 @@ glow = 1.7
 [[entity]]
 id = "chain-6"
 name = "chain-6"
-at = [119.6, -13.4, 0.4]
+at = [119.6, -13.4, 0.35]
 
 [entity.Sprite]
 wide = 0.05
@@ -6805,7 +6923,7 @@ haze = 0.0
 [[entity]]
 id = "chain-7"
 name = "chain-7"
-at = [137.4, -13.4, 0.4]
+at = [137.4, -13.4, 0.35]
 
 [entity.Sprite]
 wide = 0.05
@@ -6856,7 +6974,7 @@ haze = 0.0
 [[entity]]
 id = "chain-8"
 name = "chain-8"
-at = [156.6, -13.4, 0.4]
+at = [156.6, -13.4, 0.35]
 
 [entity.Sprite]
 wide = 0.05
@@ -6907,7 +7025,7 @@ haze = 0.0
 [[entity]]
 id = "chain-9"
 name = "chain-9"
-at = [180.4, -13.4, 0.4]
+at = [180.4, -13.4, 0.35]
 
 [entity.Sprite]
 wide = 0.05
@@ -6958,244 +7076,269 @@ haze = 0.0
 [[entity]]
 id = "crack"
 name = "crack"
-at = [202.4, 1.6, -0.02]
-turn = [0.0, 0.0, 0.0]
+at = [200.5, 0.0, -0.02]
 
 [entity.Sprite]
 image = "props/crack1"
-dots = 150.0
+dots = 96.0
+pivot_x = 0.0
+pivot_y = 0.0
 lit = 0.0
 haze = 0.0
-order = 6
+order = 1
 
 [[entity]]
 id = "cracklight"
 name = "cracklight"
-at = [202.4, 1.6, -0.7]
+at = [202.5, 1.4, -0.7]
 
 [entity.Light]
 color = [1.0, 0.4, 0.12]
-power = 5.0
-reach = 3.0
+power = 6.0
+reach = 3.2
 
 [[entity]]
 id = "crack-2"
 name = "crack-2"
-at = [206.0, -0.4, -0.02]
-turn = [0.0, 0.0, 40.0]
+at = [204.5, 0.6667, -0.02]
 
 [entity.Sprite]
 image = "props/crack2"
-dots = 150.0
+dots = 96.0
+pivot_x = 0.0
+pivot_y = 0.0
 lit = 0.0
 haze = 0.0
-order = 6
+order = 1
 
 [[entity]]
 id = "cracklight-2"
 name = "cracklight-2"
-at = [206.0, -0.4, -0.7]
+at = [206.5, 2.0667, -0.7]
 
 [entity.Light]
 color = [1.0, 0.4, 0.12]
-power = 5.0
-reach = 3.0
+power = 6.0
+reach = 3.2
 
 [[entity]]
 id = "crack-3"
 name = "crack-3"
-at = [226.2, 3.8, -0.02]
-turn = [0.0, 0.0, 180.0]
+at = [224.5, 2.0, -0.02]
 
 [entity.Sprite]
 image = "props/crack3"
-dots = 150.0
+dots = 96.0
+pivot_x = 0.0
+pivot_y = 0.0
 lit = 0.0
 haze = 0.0
-order = 6
+order = 1
 
 [[entity]]
 id = "cracklight-3"
 name = "cracklight-3"
-at = [226.2, 3.8, -0.7]
+at = [226.5, 3.4, -0.7]
 
 [entity.Light]
 color = [1.0, 0.4, 0.12]
-power = 5.0
-reach = 3.0
+power = 6.0
+reach = 3.2
 
 [[entity]]
 id = "crack-4"
 name = "crack-4"
-at = [231.0, 0.6, -0.02]
-turn = [0.0, 0.0, 12.0]
+at = [229.5, -0.6667, -0.02]
 
 [entity.Sprite]
 image = "props/crack1"
-dots = 150.0
+dots = 96.0
+pivot_x = 0.0
+pivot_y = 0.0
 lit = 0.0
 haze = 0.0
-order = 6
+order = 1
 
 [[entity]]
 id = "cracklight-4"
 name = "cracklight-4"
-at = [231.0, 0.6, -0.7]
+at = [231.5, 0.7333, -0.7]
 
 [entity.Light]
 color = [1.0, 0.4, 0.12]
-power = 5.0
-reach = 3.0
+power = 6.0
+reach = 3.2
 
 [[entity]]
 id = "crack-5"
 name = "crack-5"
-at = [238.4, 0.8, -0.02]
-turn = [0.0, 0.0, 70.0]
+at = [237.5, 0.0, -0.02]
 
 [entity.Sprite]
 image = "props/crack2"
-dots = 150.0
+dots = 96.0
+pivot_x = 0.0
+pivot_y = 0.0
 lit = 0.0
 haze = 0.0
-order = 6
+order = 1
 
 [[entity]]
 id = "cracklight-5"
 name = "cracklight-5"
-at = [238.4, 0.8, -0.7]
+at = [239.5, 1.4, -0.7]
 
 [entity.Light]
 color = [1.0, 0.4, 0.12]
-power = 5.0
-reach = 3.0
+power = 6.0
+reach = 3.2
 
 [[entity]]
 id = "crack-6"
 name = "crack-6"
-at = [244.8, 5.4, -0.02]
-turn = [0.0, 0.0, 90.0]
+at = [243.0, 4.6667, -0.02]
 
 [entity.Sprite]
 image = "props/crack3"
-dots = 150.0
+dots = 96.0
+pivot_x = 0.0
+pivot_y = 0.0
 lit = 0.0
 haze = 0.0
-order = 6
+order = 1
 
 [[entity]]
 id = "cracklight-6"
 name = "cracklight-6"
-at = [244.8, 5.4, -0.7]
+at = [245.0, 6.0667, -0.7]
 
 [entity.Light]
 color = [1.0, 0.4, 0.12]
-power = 5.0
-reach = 3.0
+power = 6.0
+reach = 3.2
 
 [[entity]]
 id = "crack-7"
 name = "crack-7"
-at = [245.2, 1.0, -0.02]
-turn = [0.0, 0.0, 20.0]
+at = [243.0, 0.0, -0.02]
 
 [entity.Sprite]
 image = "props/crack1"
-dots = 150.0
+dots = 96.0
+pivot_x = 0.0
+pivot_y = 0.0
 lit = 0.0
 haze = 0.0
-order = 6
+order = 1
 
 [[entity]]
 id = "cracklight-7"
 name = "cracklight-7"
-at = [245.2, 1.0, -0.7]
+at = [245.0, 1.4, -0.7]
 
 [entity.Light]
 color = [1.0, 0.4, 0.12]
-power = 5.0
-reach = 3.0
+power = 6.0
+reach = 3.2
 
 [[entity]]
 id = "crack-8"
 name = "crack-8"
-at = [259.4, 5.0, -0.02]
-turn = [0.0, 0.0, 0.0]
+at = [257.5, 2.6667, -0.02]
 
 [entity.Sprite]
 image = "props/crack2"
-dots = 150.0
+dots = 96.0
+pivot_x = 0.0
+pivot_y = 0.0
 lit = 0.0
 haze = 0.0
-order = 6
+order = 1
 
 [[entity]]
 id = "cracklight-8"
 name = "cracklight-8"
-at = [259.4, 5.0, -0.7]
+at = [259.5, 4.0667, -0.7]
 
 [entity.Light]
 color = [1.0, 0.4, 0.12]
-power = 5.0
-reach = 3.0
+power = 6.0
+reach = 3.2
 
 [[entity]]
 id = "crack-9"
 name = "crack-9"
-at = [274.6, 4.8, -0.02]
-turn = [0.0, 0.0, 30.0]
+at = [272.5, 4.0, -0.02]
 
 [entity.Sprite]
 image = "props/crack3"
-dots = 150.0
+dots = 96.0
+pivot_x = 0.0
+pivot_y = 0.0
 lit = 0.0
 haze = 0.0
-order = 6
+order = 1
 
 [[entity]]
 id = "cracklight-9"
 name = "cracklight-9"
-at = [274.6, 4.8, -0.7]
+at = [274.5, 5.4, -0.7]
 
 [entity.Light]
 color = [1.0, 0.4, 0.12]
-power = 5.0
-reach = 3.0
+power = 6.0
+reach = 3.2
 
 [[entity]]
 id = "crack-10"
 name = "crack-10"
-at = [280.4, 3.2, -0.02]
-turn = [0.0, 0.0, 200.0]
+at = [278.0, 1.3333, -0.02]
 
 [entity.Sprite]
 image = "props/crack1"
-dots = 150.0
+dots = 96.0
+pivot_x = 0.0
+pivot_y = 0.0
 lit = 0.0
 haze = 0.0
-order = 6
+order = 1
 
 [[entity]]
 id = "cracklight-10"
 name = "cracklight-10"
-at = [280.4, 3.2, -0.7]
+at = [280.0, 2.7333, -0.7]
 
 [entity.Light]
 color = [1.0, 0.4, 0.12]
-power = 5.0
-reach = 3.0
+power = 6.0
+reach = 3.2
+
+[[entity]]
+id = "wall"
+name = "wall"
+at = [262.6, 6.0, 1.4]
+
+[entity.Tiles]
+image = "ground/bricks"
+cell = 96
+dots = 72.0
+across = 7
+cells = [-1.0, 13.0, 10.0, 15.0, -1.0, -1.0, -1.0, 11.0, 8.0, 13.0, 10.0, 15.0, 12.0, 9.0, 22.0, 19.0, 16.0, 21.0, 18.0, 23.0, 20.0, 17.0, 22.0, 19.0, 16.0, 21.0, 18.0, 23.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0]
+color = [0.46, 0.4, 0.44]
+order = -8
 
 [[entity]]
 id = "kiln-far"
 name = "kiln-far"
-at = [152.2222, 9.0, 60.0]
+at = [98.8889, 9.0, 60.0]
 
 [entity.Sprite]
 order = -20
 image = "back/kiln_far"
-wide = 163.8827
+wide = 135.3813
 lit = 0.0
 haze = 0.0
+blur = 2.5
 mirror = false
 
 [entity.Back]
@@ -7204,15 +7347,33 @@ land = "kiln"
 [[entity]]
 id = "kiln-far-2"
 name = "kiln-far-2"
-at = [315.7778, 9.0, 60.0]
+at = [234.0, 9.0, 60.0]
 
 [entity.Sprite]
 order = -20
 image = "back/kiln_far"
-wide = 163.8827
+wide = 135.3813
 lit = 0.0
 haze = 0.0
+blur = 2.5
 mirror = true
+
+[entity.Back]
+land = "kiln"
+
+[[entity]]
+id = "kiln-far-3"
+name = "kiln-far-3"
+at = [369.1111, 9.0, 60.0]
+
+[entity.Sprite]
+order = -20
+image = "back/kiln_far"
+wide = 135.3813
+lit = 0.0
+haze = 0.0
+blur = 2.5
+mirror = false
 
 [entity.Back]
 land = "kiln"
@@ -8801,15 +8962,18 @@ spread = 0.35
 [[entity]]
 id = "bricks1"
 name = "bricks1"
-at = [199.0, 4.0, 0.0]
+at = [0.0, 0.0, 0.0]
 
-[entity.Tiles]
-image = "ground/bricks"
-cell = 96
+[entity.Bank]
+points = [199.0, 4.0, 209.0, 4.0, 209.0, -2.0, 199.0, -2.0]
+smooth = false
+fill = "ground/brick_in"
+top = "ground/brick_top"
+side = "ground/brick_side"
 dots = 96.0
-across = 10
-cells = [0.0, 5.0, 2.0, 7.0, 4.0, 1.0, 6.0, 3.0, 0.0, 5.0, 11.0, 8.0, 13.0, 10.0, 15.0, 12.0, 9.0, 14.0, 11.0, 8.0, 22.0, 19.0, 16.0, 21.0, 18.0, 23.0, 20.0, 17.0, 22.0, 19.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0]
-shine = 1.3
+lip = 0.31
+inside = [0.92, 0.88, 0.9]
+fade = 2.2
 deep = 2.0
 
 [entity.Body]
@@ -8888,7 +9052,7 @@ haze = 0.0
 [[entity]]
 id = "cinder"
 name = "cinder"
-at = [206.6, 4.0, 0.0]
+at = [206.6, 4.0, 0.04]
 
 [entity.Puppet]
 puppet = "foes/cinder"
@@ -8906,17 +9070,21 @@ roam = 2.0
 [[entity]]
 id = "fire1"
 name = "fire1"
-at = [216.0, -0.2, 0.4]
+at = [216.0, 0.35, 0.3]
 
 [entity.Sprite]
-wide = 15.0
-tall = 2.6
+image = "fx/lava"
+wide = 16.0
+tall = 3.0
+tiled = true
+dots = 100.0
 pivot_y = 1.0
-color = [1.0, 0.34, 0.08]
 lit = 0.0
-shine = 1.4
+shine = 0.5
 haze = 0.0
 order = 2
+look = "flowing"
+values = [0.02, 0.0, 0.012]
 
 [[entity]]
 id = "thorns-4"
@@ -9033,7 +9201,7 @@ loop = true
 [[entity]]
 id = "moth-4"
 name = "moth-4"
-at = [214.0, 9.6, 0.0]
+at = [214.0, 9.6, 0.04]
 
 [entity.Puppet]
 puppet = "foes/moth"
@@ -9051,15 +9219,18 @@ roam = 4.0
 [[entity]]
 id = "bricks2"
 name = "bricks2"
-at = [223.0, 6.0, 0.0]
+at = [0.0, 0.0, 0.0]
 
-[entity.Tiles]
-image = "ground/bricks"
-cell = 96
+[entity.Bank]
+points = [223.0, 6.0, 230.0, 6.0, 230.0, 3.0, 236.0, 3.0, 236.0, -3.0, 223.0, -3.0]
+smooth = false
+fill = "ground/brick_in"
+top = "ground/brick_top"
+side = "ground/brick_side"
 dots = 96.0
-across = 13
-cells = [0.0, 5.0, 2.0, 7.0, 4.0, 1.0, 6.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 11.0, 8.0, 13.0, 10.0, 15.0, 12.0, 9.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 22.0, 19.0, 16.0, 21.0, 18.0, 23.0, 20.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 4.0, 1.0, 6.0, 3.0, 0.0, 5.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 15.0, 12.0, 9.0, 14.0, 11.0, 8.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 18.0, 23.0, 20.0, 17.0, 22.0, 19.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0]
-shine = 1.3
+lip = 0.31
+inside = [0.92, 0.88, 0.9]
+fade = 2.2
 deep = 2.0
 
 [entity.Body]
@@ -9081,7 +9252,7 @@ embers = 5
 [[entity]]
 id = "bulb-2"
 name = "bulb-2"
-at = [227.6, 6.0, 0.0]
+at = [227.6, 6.0, 0.04]
 
 [entity.Puppet]
 puppet = "foes/bulb"
@@ -9099,7 +9270,7 @@ roam = 4.0
 [[entity]]
 id = "cinder-2"
 name = "cinder-2"
-at = [232.6, 3.0, 0.0]
+at = [232.6, 3.0, 0.04]
 
 [entity.Puppet]
 puppet = "foes/cinder"
@@ -9131,15 +9302,18 @@ embers = 4
 [[entity]]
 id = "bricks3"
 name = "bricks3"
-at = [236.0, 3.0, 0.0]
+at = [0.0, 0.0, 0.0]
 
-[entity.Tiles]
-image = "ground/bricks"
-cell = 96
+[entity.Bank]
+points = [236.0, 3.0, 243.0, 3.0, 243.0, -3.0, 236.0, -3.0]
+smooth = false
+fill = "ground/brick_in"
+top = "ground/brick_top"
+side = "ground/brick_side"
 dots = 96.0
-across = 7
-cells = [0.0, 5.0, 2.0, 7.0, 4.0, 1.0, 6.0, 11.0, 8.0, 13.0, 10.0, 15.0, 12.0, 9.0, 22.0, 19.0, 16.0, 21.0, 18.0, 23.0, 20.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0]
-shine = 1.3
+lip = 0.31
+inside = [0.92, 0.88, 0.9]
+fade = 2.2
 deep = 2.0
 
 [entity.Body]
@@ -9189,15 +9363,18 @@ oneway = true
 [[entity]]
 id = "tower"
 name = "tower"
-at = [243.0, 9.6, 0.0]
+at = [0.0, 0.0, 0.0]
 
-[entity.Tiles]
-image = "ground/bricks"
-cell = 96
+[entity.Bank]
+points = [243.0, 9.6, 247.0, 9.6, 247.0, -2.4, 243.0, -2.4]
+smooth = false
+fill = "ground/brick_in"
+top = "ground/brick_top"
+side = "ground/brick_side"
 dots = 96.0
-across = 4
-cells = [0.0, 5.0, 2.0, 7.0, 11.0, 8.0, 13.0, 10.0, 22.0, 19.0, 16.0, 21.0, 25.0, 30.0, 27.0, 24.0, 28.0, 25.0, 30.0, 27.0, 31.0, 28.0, 25.0, 30.0, 26.0, 31.0, 28.0, 25.0, 29.0, 26.0, 31.0, 28.0, 24.0, 29.0, 26.0, 31.0, 27.0, 24.0, 29.0, 26.0, 30.0, 27.0, 24.0, 29.0, 25.0, 30.0, 27.0, 24.0]
-shine = 1.3
+lip = 0.31
+inside = [0.92, 0.88, 0.9]
+fade = 2.2
 deep = 2.0
 
 [entity.Body]
@@ -9248,7 +9425,7 @@ haze = 0.0
 [[entity]]
 id = "acolyte-3"
 name = "acolyte-3"
-at = [240.0, 3.0, 0.0]
+at = [240.0, 3.0, 0.04]
 
 [entity.Puppet]
 puppet = "foes/acolyte"
@@ -9288,7 +9465,7 @@ spread = 0.35
 [[entity]]
 id = "cinder-3"
 name = "cinder-3"
-at = [252.0, 2.3, 0.0]
+at = [252.0, 2.3, 0.04]
 
 [entity.Puppet]
 puppet = "foes/cinder"
@@ -9306,7 +9483,7 @@ roam = 2.0
 [[entity]]
 id = "acolyte-4"
 name = "acolyte-4"
-at = [255.0, 2.4, 0.0]
+at = [255.0, 2.4, 0.04]
 
 [entity.Puppet]
 puppet = "foes/acolyte"
@@ -9335,15 +9512,18 @@ reach = 4.0
 [[entity]]
 id = "bricks4"
 name = "bricks4"
-at = [257.0, 7.4, 0.0]
+at = [0.0, 0.0, 0.0]
 
-[entity.Tiles]
-image = "ground/bricks"
-cell = 96
+[entity.Bank]
+points = [257.0, 7.4, 262.0, 7.4, 262.0, -1.6, 257.0, -1.6]
+smooth = false
+fill = "ground/brick_in"
+top = "ground/brick_top"
+side = "ground/brick_side"
 dots = 96.0
-across = 5
-cells = [0.0, 5.0, 2.0, 7.0, 4.0, 11.0, 8.0, 13.0, 10.0, 15.0, 22.0, 19.0, 16.0, 21.0, 18.0, 25.0, 30.0, 27.0, 24.0, 29.0, 28.0, 25.0, 30.0, 27.0, 24.0, 31.0, 28.0, 25.0, 30.0, 27.0, 26.0, 31.0, 28.0, 25.0, 30.0, 29.0, 26.0, 31.0, 28.0, 25.0, 24.0, 29.0, 26.0, 31.0, 28.0]
-shine = 1.3
+lip = 0.31
+inside = [0.92, 0.88, 0.9]
+fade = 2.2
 deep = 2.0
 
 [entity.Body]
@@ -9383,17 +9563,21 @@ tall = 0.95
 [[entity]]
 id = "fire2"
 name = "fire2"
-at = [266.4, 0.2, 0.4]
+at = [266.4, 0.75, 0.3]
 
 [entity.Sprite]
-wide = 10.0
-tall = 2.6
+image = "fx/lava"
+wide = 11.0
+tall = 3.0
+tiled = true
+dots = 100.0
 pivot_y = 1.0
-color = [1.0, 0.34, 0.08]
 lit = 0.0
-shine = 1.4
+shine = 0.5
 haze = 0.0
 order = 2
+look = "flowing"
+values = [0.02, 0.0, 0.012]
 
 [[entity]]
 id = "firelight-3"
@@ -9450,7 +9634,7 @@ oneway = true
 [[entity]]
 id = "moth-5"
 name = "moth-5"
-at = [266.0, 12.0, 0.0]
+at = [266.0, 12.0, 0.04]
 
 [entity.Puppet]
 puppet = "foes/moth"
@@ -9468,15 +9652,18 @@ roam = 4.0
 [[entity]]
 id = "bricks5"
 name = "bricks5"
-at = [271.0, 7.4, 0.0]
+at = [0.0, 0.0, 0.0]
 
-[entity.Tiles]
-image = "ground/bricks"
-cell = 96
+[entity.Bank]
+points = [271.0, 7.4, 285.0, 7.4, 285.0, -1.6, 271.0, -1.6]
+smooth = false
+fill = "ground/brick_in"
+top = "ground/brick_top"
+side = "ground/brick_side"
 dots = 96.0
-across = 14
-cells = [0.0, 5.0, 2.0, 7.0, 4.0, 1.0, 6.0, 3.0, 0.0, 5.0, 2.0, 7.0, 4.0, 1.0, 11.0, 8.0, 13.0, 10.0, 15.0, 12.0, 9.0, 14.0, 11.0, 8.0, 13.0, 10.0, 15.0, 12.0, 22.0, 19.0, 16.0, 21.0, 18.0, 23.0, 20.0, 17.0, 22.0, 19.0, 16.0, 21.0, 18.0, 23.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0, 30.0, 27.0, 24.0, 29.0, 26.0, 31.0, 28.0, 25.0]
-shine = 1.3
+lip = 0.31
+inside = [0.92, 0.88, 0.9]
+fade = 2.2
 deep = 2.0
 
 [entity.Body]
@@ -9484,7 +9671,7 @@ deep = 2.0
 [[entity]]
 id = "guard4"
 name = "guard4"
-at = [276.0, 7.4, 0.0]
+at = [276.0, 7.4, 0.04]
 
 [entity.Puppet]
 puppet = "foes/acolyte"
@@ -9502,7 +9689,7 @@ roam = 3.0
 [[entity]]
 id = "guard5"
 name = "guard5"
-at = [279.0, 7.4, 0.0]
+at = [279.0, 7.4, 0.04]
 
 [entity.Puppet]
 puppet = "foes/cinder"
@@ -9524,8 +9711,8 @@ at = [282.0, 7.4, 0.05]
 
 [entity.Sprite]
 image = "props/gate"
-tall = 3.4
-pivot_y = 0.0
+tall = 4.3
+pivot_y = 0.06
 shine = 1.6
 order = -1
 
@@ -9538,15 +9725,18 @@ tall = 3.4
 [[entity]]
 id = "lintel2"
 name = "lintel2"
-at = [280.6, 20.0, 0.0]
+at = [0.0, 0.0, 0.0]
 
-[entity.Tiles]
-image = "ground/bricks"
-cell = 96
+[entity.Bank]
+points = [280.6, 20.0, 283.6, 20.0, 283.6, 11.0, 280.6, 11.0]
+smooth = false
+fill = "ground/brick_in"
+top = "ground/brick_top"
+side = "ground/brick_side"
 dots = 96.0
-across = 3
-cells = [0.0, 5.0, 2.0, 11.0, 8.0, 13.0, 22.0, 19.0, 16.0, 25.0, 30.0, 27.0, 28.0, 25.0, 30.0, 31.0, 28.0, 25.0, 26.0, 31.0, 28.0, 29.0, 26.0, 31.0, 24.0, 29.0, 26.0]
-shine = 1.3
+lip = 0.31
+inside = [0.92, 0.88, 0.9]
+fade = 2.2
 deep = 2.0
 
 [entity.Body]
@@ -9577,6 +9767,7 @@ at = [194.4, 4.0, 0.3]
 image = "flora/kiln_bloom1"
 dots = 110.0
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 1.3
 order = -1
@@ -9601,6 +9792,7 @@ at = [192.4, 4.0, 0.3]
 image = "flora/kiln_fern1"
 dots = 110.0
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 0.0
 order = -1
@@ -9615,6 +9807,7 @@ at = [248.6, 2.5, 0.3]
 image = "flora/kiln_shroom4"
 dots = 91.6667
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.0
 shine = 1.3
 order = -1
@@ -9639,6 +9832,7 @@ at = [253.4, 2.2, 0.3]
 image = "flora/kiln_bloom3"
 dots = 100.0
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 1.3
 order = -1
@@ -9673,7 +9867,7 @@ at = [193.6092, 14.2, -2.7]
 [entity.Sprite]
 image = "flora/kiln_near1"
 dots = 88.0
-blur = 7.0
+blur = 3.5
 lit = 0.0
 haze = 0.0
 sway = 0.06
@@ -9747,7 +9941,7 @@ at = [214.2548, 14.2, -2.7]
 [entity.Sprite]
 image = "flora/kiln_near1"
 dots = 88.0
-blur = 7.0
+blur = 3.5
 lit = 0.0
 haze = 0.0
 sway = 0.06
@@ -9832,7 +10026,7 @@ at = [236.5145, 14.2, -2.7]
 [entity.Sprite]
 image = "flora/kiln_near1"
 dots = 88.0
-blur = 7.0
+blur = 3.5
 lit = 0.0
 haze = 0.0
 sway = 0.06
@@ -9906,7 +10100,7 @@ at = [259.7405, 14.2, -2.7]
 [entity.Sprite]
 image = "flora/kiln_near1"
 dots = 88.0
-blur = 7.0
+blur = 3.5
 lit = 0.0
 haze = 0.0
 sway = 0.06
@@ -9991,7 +10185,7 @@ at = [283.7915, 14.2, -2.7]
 [entity.Sprite]
 image = "flora/kiln_near1"
 dots = 88.0
-blur = 7.0
+blur = 3.5
 lit = 0.0
 haze = 0.0
 sway = 0.06
@@ -10017,7 +10211,7 @@ glow = 1.7
 [[entity]]
 id = "chain-10"
 name = "chain-10"
-at = [196.6, 15.6, 0.4]
+at = [196.6, 15.6, 0.35]
 
 [entity.Sprite]
 wide = 0.05
@@ -10068,7 +10262,7 @@ haze = 0.0
 [[entity]]
 id = "chain-11"
 name = "chain-11"
-at = [229.6, 16.2, 0.4]
+at = [229.6, 16.2, 0.35]
 
 [entity.Sprite]
 wide = 0.05
@@ -10119,7 +10313,7 @@ haze = 0.0
 [[entity]]
 id = "chain-12"
 name = "chain-12"
-at = [249.6, 16.8, 0.4]
+at = [249.6, 16.8, 0.35]
 
 [entity.Sprite]
 wide = 0.05
@@ -10170,7 +10364,7 @@ haze = 0.0
 [[entity]]
 id = "chain-13"
 name = "chain-13"
-at = [275.4, 16.6, 0.4]
+at = [275.4, 16.6, 0.35]
 
 [entity.Sprite]
 wide = 0.05
@@ -10221,14 +10415,15 @@ haze = 0.0
 [[entity]]
 id = "hall-far"
 name = "hall-far"
-at = [223.2222, 12.0, 60.0]
+at = [237.4444, 12.0, 60.0]
 
 [entity.Sprite]
 order = -20
 image = "back/drown_far"
-wide = 163.8827
+wide = 135.3813
 lit = 0.0
 haze = 0.0
+blur = 2.5
 mirror = false
 
 [entity.Back]
@@ -10237,14 +10432,15 @@ land = "hall"
 [[entity]]
 id = "hall-far-2"
 name = "hall-far-2"
-at = [386.7778, 12.0, 60.0]
+at = [372.5556, 12.0, 60.0]
 
 [entity.Sprite]
 order = -20
 image = "back/drown_far"
-wide = 163.8827
+wide = 135.3813
 lit = 0.0
 haze = 0.0
+blur = 2.5
 mirror = true
 
 [entity.Back]
@@ -11131,7 +11327,7 @@ tall = 50.0
 [[entity]]
 id = "dawn-far"
 name = "dawn-far"
-at = [240.0, 14.0, 60.0]
+at = [266.0, 14.0, 60.0]
 
 [entity.Sprite]
 order = -20
@@ -11147,7 +11343,7 @@ land = "dawn"
 [[entity]]
 id = "dawn-far-2"
 name = "dawn-far-2"
-at = [353.5, 14.0, 60.0]
+at = [379.5, 14.0, 60.0]
 
 [entity.Sprite]
 order = -20
@@ -11163,7 +11359,7 @@ land = "dawn"
 [[entity]]
 id = "dawn-far-3"
 name = "dawn-far-3"
-at = [467.0, 14.0, 60.0]
+at = [493.0, 14.0, 60.0]
 
 [entity.Sprite]
 order = -20
@@ -11695,8 +11891,8 @@ at = [299.4, 7.35, 0.05]
 
 [entity.Sprite]
 image = "props/gate"
-tall = 4.6
-pivot_y = 0.0
+tall = 5.5
+pivot_y = 0.06
 shine = 1.6
 order = -1
 
@@ -11713,8 +11909,8 @@ at = [325.6, 7.35, 0.05]
 
 [entity.Sprite]
 image = "props/gate"
-tall = 4.6
-pivot_y = 0.0
+tall = 5.5
+pivot_y = 0.06
 shine = 1.6
 order = -1
 
@@ -11821,7 +12017,7 @@ order = -10
 [[entity]]
 id = "chain-14"
 name = "chain-14"
-at = [287.0, 17.4, 0.6]
+at = [287.0, 17.4, 0.35]
 
 [entity.Sprite]
 wide = 0.05
@@ -11872,7 +12068,7 @@ haze = 0.0
 [[entity]]
 id = "chain-15"
 name = "chain-15"
-at = [295.0, 17.4, 0.6]
+at = [295.0, 17.4, 0.35]
 
 [entity.Sprite]
 wide = 0.05
@@ -11923,7 +12119,7 @@ haze = 0.0
 [[entity]]
 id = "chain-16"
 name = "chain-16"
-at = [305.8, 17.4, 0.6]
+at = [305.8, 17.4, 0.35]
 
 [entity.Sprite]
 wide = 0.05
@@ -11974,7 +12170,7 @@ haze = 0.0
 [[entity]]
 id = "chain-17"
 name = "chain-17"
-at = [312.5, 17.4, 0.6]
+at = [312.5, 17.4, 0.35]
 
 [entity.Sprite]
 wide = 0.05
@@ -12025,7 +12221,7 @@ haze = 0.0
 [[entity]]
 id = "chain-18"
 name = "chain-18"
-at = [319.2, 17.4, 0.6]
+at = [319.2, 17.4, 0.35]
 
 [entity.Sprite]
 wide = 0.05
@@ -12092,6 +12288,7 @@ at = [331.0, 7.4, 0.3]
 image = "flora/root_bloom1"
 dots = 110.0
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 2.2
 order = -1
@@ -12116,6 +12313,7 @@ at = [335.4, 7.55, 0.3]
 image = "flora/root_shroom1"
 dots = 91.6667
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.0
 shine = 2.2
 order = -1
@@ -12140,6 +12338,7 @@ at = [339.0, 7.8, 0.3]
 image = "flora/root_bloom2"
 dots = 100.0
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 2.2
 order = -1
@@ -12164,6 +12363,7 @@ at = [343.0, 8.1, 0.3]
 image = "flora/root_bloom3"
 dots = 91.6667
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 2.2
 order = -1
@@ -12188,6 +12388,7 @@ at = [349.4, 8.55, 0.3]
 image = "flora/root_shroom4"
 dots = 84.6154
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.0
 shine = 2.2
 order = -1
@@ -12212,6 +12413,7 @@ at = [353.0, 8.75, 0.3]
 image = "flora/root_bloom1"
 dots = 91.6667
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.05
 shine = 2.2
 order = -1
@@ -12236,6 +12438,7 @@ at = [287.4, 7.4, 0.3]
 image = "flora/root_shroom2"
 dots = 91.6667
 pivot_y = 0.03
+color = [0.74, 0.76, 0.82]
 sway = 0.0
 shine = 2.2
 order = -1

@@ -365,7 +365,7 @@ impl Wick._opens(stage: Stage, pad: Pad) {
     (x, y, _) = run.at;
     drift = max(0.0, 1.0 - opening.leaving * 1.2);
     self.camera.gaze = (
-        x + (3.0 + 1.6 * math.sin(tale.clock * 0.16)) * drift,
+        x + (3.6 + 0.5 * math.sin(tale.clock * 0.16)) * drift,
         y + (2.2 + 0.5 * math.sin(tale.clock * 0.23)) * drift + 1.1,
     );
     self.camera.follow(run.at, (0.0, 0.0, 0.0), 1.0, True, STEP);
