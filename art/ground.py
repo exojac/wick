@@ -54,81 +54,10 @@ def inside(kind, seed):
     s.save(f"ground/{kind}_in")
 
 
-def brim(kind, seed, w=1536, h=224):
-    """The brim of what faces up: overhanging moss over stone, fading into the inside."""
-    k = KINDS[kind]
-    rock, moss = [hexc(c) for c in k["rock"]], [hexc(c) for c in k["moss"]]
-    s = Sheet(w * 3, h)
-    r = rng(seed)
-    top = 70
+def shelves(s, rock, dark, seed, w, line, much=1.0):
+    """Sheared rock along a line, in ledges and deep steps, three turns of it so that its ends meet."""
     for turn in range(3):
-        rr = rng(seed + 11)
-        x = 0
-        while x < w:
-            wide = rr.uniform(70, 170)
-            hh = rr.uniform(46, 84)
-            cx, cy = turn * w + x + wide / 2, top + 28 + rr.uniform(-5, 9)
-            m = 9
-            pts = [(cx + math.cos(a) * wide * 0.62 * rr.uniform(0.82, 1.1), cy + 14 + math.sin(a) * hh * 0.62 * rr.uniform(0.82, 1.12)) for a in np.linspace(0, 2 * math.pi, m, endpoint=False)]
-            s.solid(curve(pts), rock, round_=26, seed=int(rr.integers(1e6)), brush=4, up=0.5, tone=-0.04 + rr.uniform(-0.06, 0.06))
-            x += wide * 0.72
-    fade = 1 - smooth(h * 0.56, h * 0.97, np.arange(h))[:, None]
-    n = noise(h, w * 3, 34, seed + 4, 3, wrap=True)
-    s.a = np.clip(s.a * np.clip(fade * 1.25 + n * 0.25 * (fade < 0.98), 0, 1), 0, 1)
-    # the moss: tufts hung over the edge
-    for turn in range(3):
-        rr = rng(seed + 12)
-        blobs = []
-        x = 0
-        while x < w:
-            wide = rr.uniform(46, 120)
-            drop = rr.uniform(16, 58) if rr.random() < 0.75 else rr.uniform(60, 92)
-            blobs.append((x + wide / 2, wide, drop, rr.uniform(-4, 6)))
-            x += wide * rr.uniform(0.42, 0.66)
-        rr.shuffle(blobs)
-        for (cx, wide, drop, lift) in blobs:
-            cx += turn * w
-            y = top + lift
-            pts = [(cx - wide * 0.62, y + 9), (cx - wide * 0.3, y - 11), (cx + wide * 0.1, y - 14), (cx + wide * 0.62, y + 6), (cx + wide * 0.44, y + drop * 0.45), (cx + wide * 0.16, y + drop), (cx - wide * 0.1, y + drop * 0.72), (cx - wide * 0.4, y + drop * 0.5)]
-            s.solid(curve(pts), moss, stuff="moss", round_=17, seed=int(rr.integers(1e6)), brush=2, up=0.95, ragged=5, grain=8, rough=0.6, tone=-0.05 + rr.uniform(-0.05, 0.05))
-    # blades along the edge
-    rr = rng(seed + 13)
-    for q in range(int(w / 5.2)):
-        x = rr.uniform(0, w)
-        tall = rr.uniform(7, 26)
-        lean = rr.uniform(-9, 9)
-        t = rr.uniform(0.45, 0.98)
-        col = ramp(np.array([t]), moss)[0]
-        for turn in range(3):
-            o = stroke([(x + turn * w, top + 6), (x + turn * w + lean * 0.4, top - tall * 0.5), (x + turn * w + lean, top - tall)], 4.6)
-            x0, x1 = int(max(0, o[:, 0].min() - 2)), int(min(s.w, o[:, 0].max() + 3))
-            y0, y1 = int(max(0, o[:, 1].min() - 2)), int(o[:, 1].max() + 3)
-            if x1 <= x0:
-                continue
-            m = fill(y1 - y0, x1 - x0, o - [x0, y0])
-            sub = (slice(y0, y1), slice(x0, x1))
-            a = s.a[sub]
-            out = m + a * (1 - m)
-            kk = np.where(out > 1e-5, m / np.maximum(out, 1e-5), 0)[..., None]
-            s.rgb[sub] = s.rgb[sub] * (1 - kk) + col * kk
-            s.a[sub] = out
-            s.z[sub] = np.maximum(s.z[sub], m * 6)
-    s.light_rim(moss[-1], 0.55, (-0.2, -1), 1.6)
-    out = Sheet(w, h)
-    for f in ("rgb", "a", "z", "glow"):
-        setattr(out, f, getattr(s, f)[:, w:2 * w].copy())
-    out.save(f"ground/{kind}_top")
-
-
-def flank(kind, seed, w=2048, h=288):
-    """The brim of what faces sideways or down: sheared rock, in ledges and deep steps."""
-    k = KINDS[kind]
-    rock = [hexc(c) for c in k["rock"]]
-    dark = [rock[0] * 0.7, rock[0], rock[1], rock[2], rock[3]]
-    s = Sheet(w * 3, h)
-    line = int(h * 0.3)
-    for turn in range(3):
-        rr = rng(seed + 21)
+        rr = rng(seed)
         for layer in range(3):
             x = 0
             while x < w:
@@ -143,10 +72,10 @@ def flank(kind, seed, w=2048, h=288):
                 slope = rr.uniform(-15, 15)
                 bite = rr.uniform(0.25, 0.75)
                 pts = np.array([
-                    (a, line - rise * 0.2 + 12),
-                    (a + rr.uniform(6, 22), line - rise - slope),
-                    (a + (b - a) * bite, line - rise + rr.uniform(-6, 7)),
-                    (b - rr.uniform(4, 18), line - rise + slope),
+                    (a, line - rise * much * 0.2 + 12),
+                    (a + rr.uniform(6, 22), line - rise * much - slope),
+                    (a + (b - a) * bite, line - rise * much + rr.uniform(-6, 7)),
+                    (b - rr.uniform(4, 18), line - rise * much + slope),
                     (b, line + rr.uniform(6, 30)),
                     (b - rr.uniform(0, 34), line + deep * rr.uniform(0.5, 0.8)),
                     (a + (b - a) * rr.uniform(0.3, 0.7), line + deep),
@@ -156,8 +85,96 @@ def flank(kind, seed, w=2048, h=288):
                 if layer == 1:
                     for q in range(int(rr.integers(1, 4))):
                         cx = a + (b - a) * rr.uniform(0.15, 0.85)
-                        strokes(s, [stroke([(cx, line - rise + 6), (cx + rr.normal() * 12, line + deep * 0.3), (cx + rr.normal() * 20, line + deep * 0.72)], rr.uniform(3, 7), (1, 0.2))], [rock[0] * 0.7], 2)
+                        strokes(s, [stroke([(cx, line - rise * much + 6), (cx + rr.normal() * 12, line + deep * 0.3), (cx + rr.normal() * 20, line + deep * 0.72)], rr.uniform(3, 7), (1, 0.2))], [rock[0] * 0.7], 2)
                 x += wide * (0.80, 1.0, 1.5)[layer]
+
+
+def brim(kind, seed, w=2560, h=256):
+    """The brim of what faces up: overhanging moss over stone, fading into the inside."""
+    k = KINDS[kind]
+    rock, moss = [hexc(c) for c in k["rock"]], [hexc(c) for c in k["moss"]]
+    s = Sheet(w * 3, h)
+    r = rng(seed)
+    top = 80
+    # where the growth is thick and where it has worn away to the stone
+    u = np.arange(w) / w * 2 * np.pi
+    lush = np.sin(u * 3 + seed) + 0.8 * np.sin(u * 5 + seed * 2.3) + 0.6 * np.sin(u * 8 + seed * 0.7) + 0.4 * np.sin(u * 13 + seed * 1.9)
+    lush = (lush - lush.min()) / (lush.max() - lush.min())
+    def thick(x):
+        return float(smooth(0.16, 0.52, lush[int(x) % w]))
+    shelves(s, rock, [rock[0] * 0.7, rock[0], rock[1], rock[2], rock[3]], seed + 11, w, top + 6, 0.45)
+    fade = 1 - smooth(h * 0.50, h * 0.97, np.arange(h))[:, None]
+    n = noise(h, w * 3, 34, seed + 4, 3, wrap=True)
+    s.a = np.clip(s.a * np.clip(fade * 1.25 + n * 0.25 * (fade < 0.98), 0, 1), 0, 1)
+    # the moss: tufts hung over the edge
+    for turn in range(3):
+        rr = rng(seed + 12)
+        blobs = []
+        x = 0
+        while x < w:
+            wide = rr.uniform(46, 120)
+            drop = rr.uniform(16, 58) if rr.random() < 0.75 else rr.uniform(60, 92)
+            g = thick(x + wide / 2)
+            if g > 0.10 or rr.random() < 0.25:
+                blobs.append((x + wide / 2, wide * (0.62 + 0.62 * g), drop * (0.35 + 1.05 * g), rr.uniform(-4, 6) + 7 * (1 - g)))
+            x += wide * rr.uniform(0.42, 0.66)
+        rr.shuffle(blobs)
+        for (cx, wide, drop, lift) in blobs:
+            cx += turn * w
+            y = top + lift
+            pts = [(cx - wide * 0.62, y + 9), (cx - wide * 0.3, y - 11), (cx + wide * 0.1, y - 14), (cx + wide * 0.62, y + 6), (cx + wide * 0.44, y + drop * 0.45), (cx + wide * 0.16, y + drop), (cx - wide * 0.1, y + drop * 0.72), (cx - wide * 0.4, y + drop * 0.5)]
+            s.solid(curve(pts), moss, stuff="moss", round_=17, seed=int(rr.integers(1e6)), brush=2, up=0.95, ragged=5, grain=8, rough=0.6, tone=-0.05 + rr.uniform(-0.05, 0.05))
+    # tufts along the edge: tall together in some places, and none at all in others
+    rr = rng(seed + 13)
+    tufts, x = [], 0.0
+    while x < w:
+        g = thick(x)
+        if rr.random() < 0.12 + 0.88 * g:
+            size = (0.35 + 0.75 * g) * rr.uniform(0.5, 1.35)
+            count = int(4 + 13 * size)
+            way = rr.normal() * 0.28
+            for q in range(count):
+                u = (q + 0.5) / count * 2 - 1
+                tufts.append((x + u * 22 * size + rr.normal() * 2, (16 + 40 * size) * (1.05 - 0.55 * abs(u)) * rr.uniform(0.65, 1.1), way + u * 0.55 + rr.normal() * 0.10, rr.uniform(0.18, 0.62) + 0.34 * (1 - abs(u)) * g, rr.uniform(4, 26)))
+        x += rr.uniform(16, 64) * (1.45 - g)
+    tufts.sort(key=lambda v: v[4] - 0.2 * v[1])
+    outs, cols = [], []
+    for (x, tall, lean, t, foot) in tufts:
+        col = ramp(np.array([min(0.96, t)]), moss)[0]
+        for turn in range(3):
+            bx = x + turn * w
+            (dx, dy) = (math.sin(lean) * tall, math.cos(lean) * tall)
+            outs.append(stroke([(bx, top + foot), (bx + dx * 0.30, top + foot * 0.5 - dy * 0.52), (bx + dx * 1.15, top + foot * 0.4 - dy)], 5.6, lambda v: (1 - v) ** 0.7 + 0.04, 6))
+            cols.append(col)
+    strokes(s, outs, cols, 6)
+    for turn in range(3):
+        rr = rng(seed + 14)
+        x = 0.0
+        while x < w:
+            g = thick(x)
+            (wide, deep, up_, tone) = (rr.uniform(26, 78) * (0.5 + 0.6 * g), rr.uniform(14, 34), rr.uniform(8, 24), rr.uniform(-0.06, 0.08))
+            if g > 0.12:
+                (cx, cy) = (turn * w + x, top + up_)
+                pts = [(cx - wide * 0.6, cy + 3), (cx - wide * 0.25, cy - 8), (cx + wide * 0.2, cy - 9), (cx + wide * 0.6, cy + 2), (cx + wide * 0.3, cy + deep * 0.7), (cx - wide * 0.05, cy + deep), (cx - wide * 0.4, cy + deep * 0.6)]
+                s.solid(curve(pts), moss, stuff="moss", round_=12, seed=int(rr.integers(1e6)), brush=2, up=0.9, ragged=4, tone=tone)
+            else:
+                rr.integers(1e6)
+            x += rr.uniform(18, 52)
+    s.light_rim(moss[-1], 0.55, (-0.2, -1), 1.6)
+    out = Sheet(w, h)
+    for f in ("rgb", "a", "z", "glow"):
+        setattr(out, f, getattr(s, f)[:, w:2 * w].copy())
+    out.save(f"ground/{kind}_top")
+
+
+def flank(kind, seed, w=2048, h=288):
+    """The brim of what faces sideways or down: sheared rock, in ledges and deep steps."""
+    k = KINDS[kind]
+    rock = [hexc(c) for c in k["rock"]]
+    dark = [rock[0] * 0.7, rock[0], rock[1], rock[2], rock[3]]
+    s = Sheet(w * 3, h)
+    line = int(h * 0.3)
+    shelves(s, rock, dark, seed + 21, w, line)
     fade = 1 - smooth(h * 0.52, h * 0.97, np.arange(h))[:, None]
     n = noise(h, w * 3, 44, seed + 5, 4, wrap=True)
     s.a = np.clip(s.a * np.clip(fade * 1.35 + n * 0.5 * (fade < 0.98), 0, 1), 0, 1)

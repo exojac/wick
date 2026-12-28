@@ -154,7 +154,29 @@ class Sheet:
     def solid(self, outline, colors, light=(-0.5, -0.8), round_=18, rough=0.25, grain=14, seed=1, brush=3,
               glow=None, up=0.35, lift=1.0, soft=0.0, tone=0.0, ragged=0.0, stuff="stone", path=None):
         """A shape with volume: rounded at its edges, lit from one side, and painted as what it is made of."""
-        mask = outline if isinstance(outline, np.ndarray) and outline.shape == (self.h, self.w) else fill(self.h, self.w, outline)
+        whole = isinstance(outline, np.ndarray) and outline.shape == (self.h, self.w)
+        if not whole and not isinstance(outline, list):
+            pad = int(round_ + 14 + ragged)
+            (low, high) = (np.floor(outline.min(0)).astype(int) - pad, np.ceil(outline.max(0)).astype(int) + pad)
+            (x0, y0) = (max(0, low[0]), max(0, low[1]))
+            (x1, y1) = (min(self.w, high[0]), min(self.h, high[1]))
+            if x1 <= x0 or y1 <= y0:
+                return np.zeros((self.h, self.w))
+            if (x1 - x0) * (y1 - y0) < 0.5 * self.w * self.h:
+                part = Sheet(1, 1)
+                (part.w, part.h) = (x1 - x0, y1 - y0)
+                spot = (slice(y0, y1), slice(x0, x1))
+                for lane in ("rgb", "a", "z", "glow"):
+                    setattr(part, lane, getattr(self, lane)[spot].copy())
+                moved = outline - [x0, y0]
+                line = None if path is None else np.asarray(path, float) - [x0, y0]
+                covered = part.solid(moved, colors, light, round_, rough, grain, seed, brush, glow, up, lift, soft, tone, ragged, stuff, line)
+                for lane in ("rgb", "a", "z", "glow"):
+                    getattr(self, lane)[spot] = getattr(part, lane)
+                mask = np.zeros((self.h, self.w))
+                mask[spot] = covered
+                return mask
+        mask = outline if whole else fill(self.h, self.w, outline)
         if ragged:
             n = noise(self.h, self.w, 9, seed + 90, 3)
             d = nd.distance_transform_edt(mask > 0.5) - nd.distance_transform_edt(mask <= 0.5)

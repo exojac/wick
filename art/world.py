@@ -53,7 +53,7 @@ def pts(*xy):
 
 
 def bank(s, id, kind, points, z=0.0, solid=True, grows=True, art=True, **more):
-    fields = dict(points=pts(*points), fill=f"ground/{kind}_in", top=f"ground/{kind}_top", side=f"ground/{kind}_side", dots=110.0, lip=0.3, inside=[0.62, 0.68, 0.76], fade=2.4)
+    fields = dict(points=pts(*points), fill=f"ground/{kind}_in", top=f"ground/{kind}_top", side=f"ground/{kind}_side", dots=110.0, lip=0.3125, inside=[0.62, 0.68, 0.76], fade=2.4)
     if not art:
         for name in ("fill", "top", "side"):
             del fields[name]
@@ -539,7 +539,7 @@ def build():
     s.add("hero", (-15.0, 0.6, 0), Puppet=dict(puppet="hero/wick", lit=0.42, shine=0.4, order=3), Animator=dict(moves="hero/wick"))
     s.add("hero-flame", (-15.0, 2.0, 0), Sprite=dict(sheet="hero/flame", clip="burn", lit=0.0, haze=0.0, add=0.45, shine=0.5, order=2), Animator={})
     s.add("hero-lamp", (-15.0, 2.0, -0.9), Light=dict(color=[1.0, 0.62, 0.27], power=30.0, reach=9.5))
-    s.add("hero-halo", (-15.0, 2.0, 0.3), Sprite=dict(image="fx/glow", wide=3.0, tall=3.0, color=[1.0, 0.55, 0.2], alpha=0.2, add=1.0, lit=0.0, haze=0.0, order=-1))
+    s.add("hero-halo", (-15.0, 2.0, 0.3), Sprite=dict(image="fx/glow", wide=5.2, tall=5.2, color=[1.0, 0.58, 0.24], alpha=0.27, add=1.0, lit=0.0, haze=0.0, order=-1))
     root(s)
     drown(s)
     landmarks(s)
