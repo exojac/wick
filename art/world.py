@@ -222,7 +222,7 @@ def flutter(s, x, y, roam=2.2, z=-0.15, size=0.5):
 
 def root(s):
     k = "root"
-    for x, y in [(-10, 2.2), (-2.5, 1.9), (3.6, 1.8), (13.6, 3.2), (31, 2.4), (35.2, 5.2), (58.8, 2.8), (63.6, 3.0), (75, 2.4), (102, 2.6)]:
+    for x, y in [(-6.4, 3.4), (-2.5, 1.9), (3.6, 1.8), (13.6, 3.2), (31, 2.4), (35.2, 5.2), (58.8, 2.8), (63.6, 3.0), (75, 2.4), (102, 2.6)]:
         flutter(s, x, y)
     s.deep(k, -26, 104, 1.0, 11)
     s.region(k, -30, 107.5, -14, 40)
@@ -297,8 +297,8 @@ def drown(s):
     s.perch("rest-drown", 116.5, -23.08, k)
     s.add("mural", (122.2, -18.6, 2.6), size=(0.72, 0.72, 0.1), Instance=dict(scene="kept/mural"))
     s.add("muralglow", (122.2, -17.6, 1.2), Light=dict(color=[1.0, 0.7, 0.35], power=14.0, reach=5.0))
-    for x, y, roam in [(143, -26.6, 5.6), (171.5, -29.0, 6.0)]:
-        s.add("eel", (x, y, 0.5), size=(0.62, 0.62, 1), Puppet=dict(puppet="kept/eel", lit=0.75, shine=0.0, color=[0.62, 0.7, 0.8], order=-1), Animator=dict(clip="swim"), Critter=dict(kind="eel", roam=roam))
+    for x, y, roam in [(143, -26.6, 5.6), (173.5, -27.0, 5.0)]:
+        s.add("eel", (x, y, 0.5), size=(0.62, 0.62, 1), Puppet=dict(puppet="kept/eel", lit=0.75, shine=0.0, color=[0.34, 0.5, 0.72], order=-1), Animator=dict(clip="swim"), Critter=dict(kind="eel", roam=roam))
     s.sign(136.0, -22.0, "The water holds you. Swim with  A  D  W  S", 4.2)
     s.foe("chime", 128.0, -19.6, 4.0); s.foe("acolyte", 130.0, -22.9, 3.0)
     s.isle("reef1", k, 141.0, -21.2, 2.8, 1.0); s.isle("reef2", k, 147.0, -20.4, 2.6, 1.0)

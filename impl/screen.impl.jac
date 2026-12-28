@@ -84,8 +84,8 @@ impl Screen.draw(panel: Panel, near: str, ask: bool, boss: float, begun: float) 
         tone(0xfff0d0ff, seen * glow),
     );
     if boss > 0.0 {
-        (w, x, y) = (520.0 * s, panel.width / 2.0, panel.height - 62.0 * s);
-        panel.text("The Snuffer", x, y - 52.0 * s, 24.0 * s, 0xe8d8ffff, "center");
+        (w, x, y) = (520.0 * s, panel.width / 2.0, panel.height - 66.0 * s);
+        panel.text("The Snuffer", x, y + 16.0 * s, 24.0 * s, 0xe8d8ffff, "center");
         panel.picture(
             "ui/rail", x - w * 0.5962, y - 27.0 * s, w * 1.1923, 60.0 * s, 0xffffffff
         );

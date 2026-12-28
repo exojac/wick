@@ -107,7 +107,7 @@ def thorns():
                 t = r.uniform(54, 118)
                 a = r.uniform(-0.35, 0.35)
                 s.solid(np.array([(x - 11, 128), (x + math.sin(a) * t * 0.5 - 6, 128 - t * 0.55), (x + math.sin(a) * t, 128 - t), (x + math.sin(a) * t * 0.5 + 7, 128 - t * 0.5), (x + 12, 128)], float), pal, light=(-0.8, -0.4), round_=8, brush=1, rough=0, seed=n)
-        s.light_rim(hexc("#eafcff"), 0.5, (-0.6, -0.9), 1.3)
+        s.light_rim(hexc("#ffb866" if kind == "kiln" else "#eafcff"), 0.8 if kind == "kiln" else 0.5, (-0.6, -0.9), 1.6)
         o = Sheet(256, 130)
         for f in ("rgb", "a", "z", "glow"):
             setattr(o, f, getattr(s, f)[:, 256:512].copy())

@@ -67,7 +67,7 @@ order = -1
 [[entity]]
 id = "flutter"
 name = "flutter"
-at = [-10.0, 2.2, -0.15]
+at = [-6.4, 3.4, -0.15]
 size = [0.5, 0.5, 1.0]
 
 [entity.Sprite]
@@ -6089,7 +6089,7 @@ size = [0.62, 0.62, 1.0]
 puppet = "kept/eel"
 lit = 0.75
 shine = 0.0
-color = [0.62, 0.7, 0.8]
+color = [0.34, 0.5, 0.72]
 order = -1
 
 [entity.Animator]
@@ -6102,14 +6102,14 @@ roam = 5.6
 [[entity]]
 id = "eel-2"
 name = "eel-2"
-at = [171.5, -29.0, 0.5]
+at = [173.5, -27.0, 0.5]
 size = [0.62, 0.62, 1.0]
 
 [entity.Puppet]
 puppet = "kept/eel"
 lit = 0.75
 shine = 0.0
-color = [0.62, 0.7, 0.8]
+color = [0.34, 0.5, 0.72]
 order = -1
 
 [entity.Animator]
@@ -6117,7 +6117,7 @@ clip = "swim"
 
 [entity.Critter]
 kind = "eel"
-roam = 6.0
+roam = 5.0
 
 [[entity]]
 id = "sign-6"
