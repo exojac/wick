@@ -2,7 +2,7 @@ impl Boss.begin(stage: Stage, id: str, left: float, right: float, gates: str) {
     (x, y, _) = stage.now[id].at;
     (self.id, self.left, self.right, self.gates) = (id, x + left, x + right, gates);
     (self.at, self.ground) = ((x, y), y);
-    self.health = LIFE;
+    (self.health, self.woken) = (LIFE, 0.0);
     (self.awake, self.mood, self.fallen, self.gone) = (False, "still", 0.0, 0.0);
     if self.tale.won {
         stage.hide(id);
@@ -17,7 +17,7 @@ impl Boss.gloom -> float {
     if not self.awake or self.fallen > 0.0 {
         return 0.0;
     }
-    return 1.0 if self.angry() else 0.35;
+    return 1.0 if self.angry() else 0.6;
 }
 
 impl Boss._choose(stage: Stage) {
@@ -122,6 +122,7 @@ impl Boss.tick(stage: Stage) {
         self._pose(stage);
         return;
     }
+    self.woken += STEP;
     (x, y) = self.at;
     if self.fallen > 0.0 {
         self.fallen += STEP;

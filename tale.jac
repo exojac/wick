@@ -14,6 +14,8 @@ obj Tale {
         taken: set[str] = set(),
         opened: set[str] = set(),
         seen: set[str] = set(),
+        trod: set[str] = set(),
+        gifts: int = 0,
         home: str = "",
         won: bool = False,
         title: str = "",

@@ -6,6 +6,7 @@ impl Tale.read(saved: dict[str, any]) {
     self.taken = {str(one) for one in saved.get("taken", [])};
     self.opened = {str(one) for one in saved.get("opened", [])};
     self.seen = {str(one) for one in saved.get("seen", [])};
+    self.trod = {str(one) for one in saved.get("trod", [])};
     self.home = str(saved.get("home", ""));
     self.won = bool(saved.get("won", False));
 }
@@ -18,6 +19,7 @@ impl Tale.written -> dict[str, any] {
         "taken": sorted(self.taken),
         "opened": sorted(self.opened),
         "seen": sorted(self.seen),
+        "trod": sorted(self.trod),
         "home": self.home,
         "won": self.won,
     };

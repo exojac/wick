@@ -1,6 +1,10 @@
 impl ready -> Bot {
     rules = Wick();
-    return Bot(Trial(rules, world, KEYS), rules);
+    bot = Bot(Trial(rules, world, KEYS), rules);
+    bot.trial.play(40);
+    bot.trial.play(1, ["jump"]);
+    bot.trial.until(lambda -> bool { return rules.opening is None; }, 120);
+    return bot;
 }
 
 impl Bot.reached(kind: str, x: float, y: float) -> bool {

@@ -204,6 +204,10 @@ def arc():
     open(os.path.join(OUT, "fx/arc.sheet"), "w").write("\n".join(lines))
 
 
+def plain():
+    Image.new("RGBA", (8, 8), (255, 255, 255, 255)).save(os.path.join(OUT, "ui/plain.png"))
+
+
 def shown():
     """What is drawn over the picture."""
     s = Sheet(96, 120)

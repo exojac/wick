@@ -5,7 +5,7 @@ graph layers {
     """Everyone and everything that moves by the rules."""
     layer cast { hero | foes | boss | finds | life; }
 
-    screen | rules | main | trial | page;
+    menus | screen | rules | main | trial | page;
 }
 
 graph spaces {
@@ -19,7 +19,7 @@ graph spaces {
 }
 
 graph import {
-    edge Lore: lore --> cast | screen | rules | main;
+    edge Lore: lore --> cast | screen | menus | rules | main;
     edge Cast: cast --> rules;
 
     parts ++> main {
@@ -52,7 +52,11 @@ graph import {
     tale ++> life { STEP }
     hero ++> life { Hero }
     life ++> rules { Life }
+    tale ++> menus { Tale, STEP }
+    screen ++> menus { tone }
     screen ++> rules { Screen }
+    menus ++> rules { Opening }
+    menus ++> rules { Chart }
     rules ++> main { Wick, KEYS, BUTTONS }
     rules ++> trial { Wick, KEYS }
     main ++> trial { world }

@@ -1,7 +1,11 @@
 impl Wick.begin(stage: Stage) {
     self.tale = Tale();
     self.tale.read(stage.saved);
+    self.tale.gifts = len(stage.having("Gift"));
     (self.begun, self.ending, self.hushed) = (0.0, 0.0, 0.0);
+    self.opening = Opening(self.tale);
+    self.chart = Chart(self.tale);
+    self.chart.begin(stage);
     self._start(stage);
     self.camera.rooms = [];
     for actor in stage.having("Frame") {
@@ -194,7 +198,21 @@ impl Wick.tick(stage: Stage, pad: Pad) {
     if hero is None or foes is None or boss is None or finds is None {
         return;
     }
+    if self.opening is not None {
+        self._opens(stage, pad);
+        return;
+    }
     tale = self.tale;
+    chart = self.chart;
+    if chart is not None {
+        (x, y, _) = hero.body().at;
+        chart.tread(x, y);
+        chart.tick(stage, pad);
+        if chart.shown {
+            tale.clock += STEP;
+            return;
+        }
+    }
     self.begun += STEP;
     tale.tick();
     hero.tick(stage, pad);
@@ -202,6 +220,7 @@ impl Wick.tick(stage: Stage, pad: Pad) {
     finds.tick(stage, pad);
     foes.tick(stage);
     boss.tick(stage);
+    self._lit(stage);
     if self.life is not None {
         self.life.tick(stage);
     }
@@ -313,6 +332,111 @@ impl Wick.hud(panel: Panel) {
     if screen is None or finds is None or boss is None {
         return;
     }
+    if self.opening is not None {
+        self.opening.draw(panel);
+        return;
+    }
     left = boss.health / LIFE if boss.awake and not self.tale.won else 0.0;
-    screen.draw(panel, self.near, finds.ask, max(0.0, left), self.begun);
+    if self.chart is None or not self.chart.shown {
+        screen.draw(panel, self.near, finds.ask, max(0.0, left), self.begun);
+    }
+    if self.chart is not None {
+        self.chart.draw(panel);
+    }
+}
+
+impl Wick._opens(stage: Stage, pad: Pad) {
+    (opening, hero, tale) = (self.opening, self.hero, self.tale);
+    if opening is None or hero is None {
+        return;
+    }
+    tale.clock += STEP;
+    tale.dark = max(0.0, tale.dark - 0.9 * STEP);
+    opening.tick(stage, pad);
+    run = hero.body();
+    run.run((0.0, 0.0), STEP);
+    hero._pose(stage);
+    hero._burn(stage);
+    if self.life is not None {
+        self.life.tick(stage);
+    }
+    self._seasons(stage);
+    (x, y, _) = run.at;
+    drift = max(0.0, 1.0 - opening.leaving * 1.2);
+    self.camera.gaze = (
+        x + (3.0 + 1.6 * math.sin(tale.clock * 0.16)) * drift,
+        y + (2.2 + 0.5 * math.sin(tale.clock * 0.23)) * drift + 1.1,
+    );
+    self.camera.follow(run.at, (0.0, 0.0, 0.0), 1.0, True, STEP);
+    if not opening.over {
+        return;
+    }
+    self.opening = None;
+    if opening.anew {
+        for id in tale.taken {
+            for part in ["", "-light", "-halo"] {
+                stage.show(id + part);
+            }
+        }
+        tale.read({});
+        tale.keep(stage);
+        self._again(stage);
+    }
+    self._where(stage);
+}
+
+impl Wick._lit(stage: Stage) {
+    boss = self.boss;
+    if boss is None {
+        return;
+    }
+    if not self.lanterns {
+        self.lanterns = [
+            actor.id
+            for actor in stage.having("Sprite")
+            if actor.id.startswith("lantern")
+                and boss.left - 1.0 < actor.at[0] < boss.right + 1.0
+                and abs(actor.at[1] - boss.ground) < 9.0
+        ];
+        self.lanterns.sort(
+            key=lambda (id: str) -> float { return stage.actors[id].at[0]; }
+        );
+    }
+    for (k, id) in enumerate(self.lanterns) {
+        out = 0.0;
+        if boss.awake {
+            out = max(0.0, min(1.0, (boss.woken - 0.5 - 0.45 * k) * 5.0));
+            if boss.fallen > 0.0 or self.tale.won {
+                out = max(0.0, 1.0 - max(0.0, boss.fallen - 1.8 - 0.3 * k) * 3.0);
+            }
+        }
+        if out == self.outs.get(id, 0.0) {
+            continue;
+        }
+        if out > 0.0 and self.outs.get(id, 0.0) == 0.0 {
+            stage.puff(
+                stage.effect("fx/snuffed"),
+                (stage.now[id].at[0], stage.now[id].at[1] - 1.3, -0.1),
+            );
+            stage.sound("sfx/snuff", volume=0.7);
+        }
+        self.outs[id] = out;
+        stage.dye(
+            id,
+            Dye(
+                tint=(1.0 - 0.6 * out, 1.0 - 0.6 * out, 1.0 - 0.5 * out),
+                shine=-1.5 * out,
+            ),
+        );
+        glow = id.replace("lantern", "lanternlight");
+        if glow in stage.actors {
+            part: any = stage.actors[glow].parts["Light"];
+            (x, y, z) = stage.actors[glow].at;
+            power = float(part.power) * (1.0 - out);
+            (r, g, b) = part.color;
+            stage.light(
+                glow, Lamp(x, y, z, float(part.reach), r * power, g * power, b * power)
+            );
+        }
+    }
 }

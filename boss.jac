@@ -19,6 +19,7 @@ obj Boss {
         way: float = -1.0,
         health: int = LIFE,
         awake: bool = False,
+        woken: float = 0.0,
         mood: str = "still",
         spell: float = 0.0,
         count: int = 0,

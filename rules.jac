@@ -4,6 +4,7 @@ import from jacgame.camera { Perspective, Sun }
 import from jacgame.deferred { Look }
 import from jacgame.game { Pad, Rules, Stage }
 import from jacgame.hud { Panel }
+import from jacgame.objects { Lamp }
 import from jacgame.paints { Mood }
 import from jacgame.painted { Dye }
 import from jacgame.side { Room, Side }
@@ -25,6 +26,8 @@ glob KEYS: dict[str, str] = {
          "KeyL": "heal",
          "KeyQ": "heal",
          "KeyE": "use",
+         "KeyM": "map",
+         "Tab": "map",
          "KeyP": "pause",
          "KeyF": "fullscreen",
      },
@@ -35,6 +38,7 @@ glob KEYS: dict[str, str] = {
          3: "use",
          5: "dash",
          7: "dash",
+         8: "map",
          9: "pause",
      };
 
@@ -46,6 +50,10 @@ obj Wick(Rules) {
         finds: Finds | None = None,
         life: Life | None = None,
         screen: Screen | None = None,
+        opening: Opening | None = None,
+        chart: Chart | None = None,
+        lanterns: list[str] = [],
+        outs: dict[str, float] = {},
         camera: Side = Side(),
         land: str = "root",
         shares: dict[str, float] = {},
@@ -71,4 +79,6 @@ obj Wick(Rules) {
     def _where(stage: Stage);
     def _seasons(stage: Stage);
     def _again(stage: Stage);
+    def _opens(stage: Stage, pad: Pad);
+    def _lit(stage: Stage);
 }
