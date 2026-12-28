@@ -23,7 +23,7 @@ impl Screen.draw(panel: Panel, near: str, ask: bool, boss: float, begun: float) 
         0.0,
         1.2 * panel.width,
         170.0 * s,
-        tone(0x08060eff, seen * 0.8),
+        tone(0x08060eff, seen * 0.55),
     );
     pop = max(0.0, 1.0 - self.since * 3.2);
     (x0, y0) = (34.0 * s, 26.0 * s);

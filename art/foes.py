@@ -331,8 +331,16 @@ def snuffer():
         s.solid(circle(x, 352 + 14 * math.sin(math.pi * (x - 60) / 300), 7), BRASS, round_=5, brush=0, rough=0, tone=0.1)
     s.lay(fill(s.h, s.w, curve([(112, 408), (210, 392), (308, 408), (292, 440), (210, 456), (128, 440)])), SOOT[0])
     s.light_rim(BRASS[4], 0.5, (-0.6, -0.8), 3)
-    for x, rr in ((256, 15), (196, 13)):
-        eye(s, x, 428, rr, ry=rr * 0.7)
+    for x, rr, sd in ((256, 17, 1), (196, 15, -1)):
+        eye(s, x, 428, rr, ry=rr * 0.8)
+    lit = np.zeros((s.h, s.w))
+    for x in (256, 196):
+        lit = np.maximum(lit, fill(s.h, s.w, circle(x, 428, 20, 13)))
+    s.tint(EYE, 0.55, nd.gaussian_filter(lit, 20) * s.a)
+    s.glow = np.maximum(s.glow, nd.gaussian_filter(lit, 16) * 0.5 * s.a)
+    for x, rr, sd in ((256, 17, 1), (196, 15, -1)):
+        s.lay(fill(s.h, s.w, np.array([(x - sd * (rr + 5), 426), (x + sd * (rr + 6), 414), (x + sd * (rr + 6), 404), (x - sd * (rr + 5), 404)], float)), SOOT[0], None, 0.0)
+        s.glow *= 1 - fill(s.h, s.w, np.array([(x - sd * (rr + 5), 426), (x + sd * (rr + 6), 414), (x + sd * (rr + 6), 404), (x - sd * (rr + 5), 404)], float))
     s.save("boss/head", glow=True)
     s = Sheet(120, 330)
     s.solid(stroke([(58, 200), (56, 270)], 26, (0.9, 0.8)), SOOT[1:], round_=11, brush=1, rough=0)

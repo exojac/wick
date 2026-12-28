@@ -154,8 +154,11 @@ def arc():
         m = np.clip(np.maximum(body * torn, edge), 0, 1) * (1 - 0.72 * t ** 1.6)
         heat = np.clip(edge * 1.0 + body * 0.45 * (1 - t), 0, 1)
         s_ = (slice(None), slice(f * w, (f + 1) * w))
-        out.rgb[s_] = ramp(heat, [hexc("#ff7a24"), hexc("#ffb04a"), hexc("#ffe39a"), hexc("#fffdf2")])
-        out.a[s_] = m
+        back_ = nd.gaussian_filter(m, 7) * 0.62 * (1 - t)
+        al = m + back_ * (1 - m)
+        k = np.where(al > 1e-4, m / np.maximum(al, 1e-4), 0)[..., None]
+        out.rgb[s_] = ramp(heat, [hexc("#ff9238"), hexc("#ffc670"), hexc("#fff0c0"), hexc("#ffffff")]) * k + hexc("#1a0c18") * (1 - k)
+        out.a[s_] = al
     out.save("fx/arc", normal=False)
     lines = ["format = 1", f"cells = [{frames}, 1]", "dots = 175", "pivot = [0.17, 0.5]", "", "[[clip]]", 'name = "cut"', f"frames = {list(range(frames))}", "time = 0.026", "loop = false", ""]
     open(os.path.join(OUT, "fx/arc.sheet"), "w").write("\n".join(lines))

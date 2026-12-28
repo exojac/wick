@@ -13,6 +13,9 @@ def head():
     # the shape of a drop of wax, a little wider below
     o = curve([(85, 14), (118, 34), (140, 78), (141, 122), (118, 156), (85, 166), (52, 156), (29, 122), (30, 78), (52, 34)])
     s.solid(o, WAX, light=(-0.35, -0.85), round_=62, rough=0.02, grain=60, seed=3, brush=1, up=0.35)
+    solid_ = s.a[..., None] > 0.5
+    s.rgb = np.where(solid_, nd.gaussian_filter(s.rgb * s.a[..., None], (3, 3, 0)) / np.maximum(nd.gaussian_filter(s.a, 3), 1e-3)[..., None], s.rgb)
+    s.z = nd.gaussian_filter(s.z, 2.5)
     # drips
     for (x, y, l, w) in [(60, 40, 30, 13), (74, 24, 40, 11), (112, 44, 38, 12), (97, 22, 24, 11)]:
         s.solid(stroke([(x, y - 14), (x + 1, y + l * 0.5), (x, y + l)], w, lambda v: 0.55 + 0.45 * v), WAX, round_=6, rough=0, seed=5, brush=1, tone=0.10, up=0.2)
@@ -33,6 +36,9 @@ def head():
     # wax lets light through near the flame
     g = np.exp(-(((xx - 85) / 60) ** 2 + ((yy - 10) / 42) ** 2)) * s.a
     s.tint(hexc("#ffc26a"), 0.55, g)
+    deep = np.exp(-(((xx - 85) / 70) ** 2 + ((yy - 20) / 105) ** 2)) * s.a
+    s.tint(hexc("#ff9a5a"), 0.26, deep * (1 - g))
+    g = np.maximum(g, deep * 0.28)
     s.glow = np.maximum(s.glow, g * 0.75)
     s.save("hero/head", glow=True)
 
@@ -100,8 +106,9 @@ def limbs():
     s.light_rim(CLOAK[3], 0.6, (-0.8, -0.4), 1.4)
     s.save("hero/leg")
     s = Sheet(40, 84)
-    s.solid(stroke([(20, 8), (21, 44), (19, 74)], 14, (1.0, 0.8)), DARK, round_=7, rough=0, brush=1, tone=0.05)
+    s.solid(stroke([(20, 8), (21, 44), (19, 74)], 14, (1.0, 0.8)), CLOAK[1:], round_=7, rough=0, brush=1, tone=0.12)
     s.solid(curve([(19 + 8.5 * math.cos(a), 74 + 8 * math.sin(a)) for a in np.linspace(0, 6.28, 9)[:-1]]), WAX, round_=7, rough=0, brush=1)
+    s.light_rim(CLOAK[4], 0.7, (-0.7, -0.5), 1.6)
     s.save("hero/arm")
     # the needle: a long pin with a ring for a head
     s = Sheet(260, 40)
@@ -152,7 +159,7 @@ def cloak_mesh():
         for i in range(cols):
             u, v = i / (cols - 1), j / (rows - 1)
             spots += [round(u, 4), round(v, 4)]
-            x, y = (u * w - neck[0]) * 0.72, -(v * h - neck[1]) * 0.47
+            x, y = (u * w - neck[0]) * 0.90, -(v * h - neck[1]) * 0.55
             t = max(0, min(2, v * 2.6 - 0.35))
             k = int(min(1, t))
             f = t - k

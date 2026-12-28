@@ -317,7 +317,7 @@ impl Hero._strike(stage: Stage, pad: Pad) {
                     clip="cut",
                     lit=0.0,
                     haze=0.0,
-                    add=0.35,
+                    add=0.0,
                     color=(1.0, 0.97, 0.88),
                     order=6,
                 ),

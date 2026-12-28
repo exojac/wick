@@ -275,7 +275,7 @@ def root(s):
         if n % 3 == 1:
             s.add("nearfern", (x, -3.0, -2.6), Sprite=dict(image=f"flora/{k}_fern1", dots=66.0, pivot_y=0.0, blur=5.0, color=[0.05, 0.08, 0.10], lit=0.0, haze=0.0))
         s.motes(k, x, 4.0)
-    for x, y in [(-19.0, 11.0), (10.0, 11.2), (44.0, 11.0), (63.5, 11.2), (81.0, 10.9)]:
+    for x, y in [(-19.0, 11.0), (10.0, 11.2), (44.0, 11.0), (63.5, 11.2), (74.6, 10.9)]:
         s.add("chain", (x, y, 0.35), Sprite=dict(wide=0.05, tall=y - 6.2, pivot_y=1.0, color=[0.06, 0.08, 0.1], lit=0.3, order=-3))
         s.lantern(x, 6.4)
 
@@ -423,7 +423,7 @@ def kiln(s):
     tiles(s, "tower", 243.0, 9.6, ["####", "####", "####", "####", "####", "####", "####", "####", "####", "####", "####", "####"])
     s.gift("gift-updraft", 245.0, 11.4, "updraft", "Updraft", "Leap again in the air")
     s.foe("acolyte", 240.0, 3.0, 2.0)
-    s.ground("fallsoot", k, [(246.5, 3.0), (249, 2.4), (254, 2.2), (257, 2.4)], deep=8)
+    s.ground("fallsoot", k, [(246.5, 3.0), (249, 2.4), (254, 2.2), (257, 2.4)], deep=8, z=0.03)
     s.foe("cinder", 250.6, 2.3, 1.4); s.foe("acolyte", 255.4, 2.4, 0.9)
     s.sign(256.6, 4.0, "Leap, and leap again", 4.0)
     tiles(s, "bricks4", 257.0, 7.4, ["#####", "#####", "#####", "#####", "#####", "#####", "#####", "#####", "#####"])
@@ -488,16 +488,35 @@ def hall(s):
     s.add("snuffer", (318.0, 7.4, 0.12), Puppet=dict(puppet="boss/snuffer", lit=0.95, shine=1.5, order=1), Animator=dict(moves="boss/snuffer"), Tyrant=dict(left=-17.4, right=6.4, gates="gate-in"))
     s.add("gloom", (318.0, 12.0, -1.2), Light=dict(color=[0.72, 0.4, 1.0], power=0.1, reach=11.0))
     for x in (303.4, 308.4, 316.6, 321.6):
-        s.add("pillar", (x, 6.4 - (x % 3) * 0.9, 2.2), Sprite=dict(image="back/drown_trunk%d" % (1 + int(x) % 2), dots=104.0 - (x % 2) * 9, pivot_y=0.0, color=[0.62, 0.56, 0.8], mirror=int(x * 10) % 4 < 2, order=-10))
+        s.add("pillar", (x, 6.4 - (x % 3) * 0.9, 2.2), Sprite=dict(image="back/drown_trunk%d" % (1 + int(x) % 2), dots=104.0 - (x % 2) * 9, pivot_y=0.0, color=[0.36, 0.32, 0.52], mirror=int(x * 10) % 4 < 2, order=-10))
     for x in (287.0, 295.0, 305.8, 312.5, 319.2):
         s.add("chain", (x, 17.4, 0.35), Sprite=dict(wide=0.05, tall=3.2, pivot_y=1.0, color=[0.06, 0.05, 0.1], lit=0.3, order=-3))
         s.lantern(x, 14.4, power=11.0)
+    for n, x in enumerate((305.0, 312.6, 320.2)):
+        s.back("hall", "hall-pool", (x, 11.2, 4.4 + 0.2 * n), image="fx/fog", wide=15.0, tall=11.0, color=[0.62, 0.56, 0.92], alpha=0.42, add=0.5, lit=0.0, haze=0.0, order=-12)
     # the morning, past the arena
     s.add("greatlight", (346.0, 13.4, -2.4), Light=dict(color=[1.0, 0.78, 0.5], power=60.0, reach=22.0))
     for x, y, what, size in [(331.0, 7.4, "bloom1", 1.0), (339.0, 7.8, "bloom2", 1.1), (343.0, 8.1, "bloom1", 1.2), (350.6, 8.6, "shroom1", 1.0), (353.0, 8.75, "bloom1", 1.2), (287.4, 7.4, "shroom2", 1.2)]:
         s.plant("root", x, y, what, size)
     for n in range(10):
         s.motes(k, 286 + n * 7.4, 11.0)
+
+
+def fore(s):
+    """What stands between the eye and the play: dark, soft, and only at the foot of the picture."""
+    r = rng(909)
+    def put(image, x, y, dots, color, pivot=0.0, order=60):
+        s.add("fore", (x, y, -3.0 + r.uniform(-0.4, 0.3)), Sprite=dict(image=image, dots=dots, pivot_y=pivot, blur=4.5, color=color, lit=0.0, haze=0.0, mirror=bool(r.integers(0, 2)), order=order))
+    for x in range(-12, 104, 17):
+        put("flora/root_fern1", x + r.uniform(-3, 3), -3.3, 52.0, [0.10, 0.20, 0.20])
+    for x in range(112, 134, 16):
+        put("back/drown_crag2", x + r.uniform(-3, 3), -28.6, 190.0, [0.12, 0.16, 0.34])
+    for x in range(200, 280, 22):
+        put("back/kiln_crag", x + r.uniform(-3, 3), -3.4, 200.0, [0.20, 0.10, 0.14])
+    for x in range(290, 330, 13):
+        put("back/drown_crag2", x + r.uniform(-3, 3), 1.6, 190.0, [0.14, 0.11, 0.26])
+    for x in range(334, 368, 11):
+        put("flora/root_fern1", x + r.uniform(-2, 2), 4.0 + 0.045 * (x - 334), 52.0, [0.16, 0.20, 0.24])
 
 
 def build():
@@ -510,6 +529,7 @@ def build():
     root(s)
     drown(s)
     landmarks(s)
+    fore(s)
     kiln(s)
     hall(s)
     s.write()

@@ -411,7 +411,7 @@ def pipes(name, seed, w=1200, h=1000, ruin=False):
         top = h - tall + 30
         tone = r.uniform(-0.06, 0.05)
         snapped = ruin and k % 2 == 0
-        crown = [(x - wd + lean, top), (x + wd + lean, top)] if not snapped else [(x - wd + lean, top + 20), (x - wd * 0.5 + lean, top - 34), (x - wd * 0.1 + lean, top + 14), (x + wd * 0.4 + lean, top - 12), (x + wd + lean, top + 46)]
+        crown = [(x - wd + lean, top), (x + wd + lean, top)] if not snapped else [(x - wd + lean + 2 * wd * q / 9, top + (0.2 + 0.8 * q / 9 if k % 4 else 1.0 - 0.8 * q / 9) * wd * 1.5 + r.uniform(-15, 15)) for q in range(10)]
         s.solid(np.array([(x - wd, h + 10)] + crown + [(x + wd, h + 10)], float), pal, light=(-0.9, -0.2), round_=33, grain=50, rough=0.05, seed=k, brush=3, up=0.2, tone=tone)
         if not snapped:
             s.solid(curve([(x + lean + (wd + 5) * math.cos(a), top + 13 * math.sin(a)) for a in np.linspace(0, 6.28, 12)[:-1]]), pal, round_=8, brush=1, rough=0, tone=0.12)
