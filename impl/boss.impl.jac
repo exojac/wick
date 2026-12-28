@@ -56,7 +56,7 @@ impl Boss._wave(stage: Stage, x: float) {
         );
     }
     stage.puff(stage.effect("fx/slam"), (x, self.ground + 0.1, -0.1));
-    stage.ripple((x, self.ground + 0.3, 0.0), 5.0, 0.8, 0.55);
+    stage.ripple((x, self.ground + 0.3, 0.0), 5.0, 0.272, 0.55);
     stage.sound("sfx/slam", volume=0.95);
     self.tale.shake = 0.7;
     stage.rumble(1.0, 0.4, 0.28);
@@ -87,7 +87,7 @@ impl Boss._wound(stage: Stage) {
         stage.perform(self.id).cue("stagger");
         (self.mood, self.spell) = ("rest", 1.1);
         self.tale.shake = 0.9;
-        stage.ripple((x, self.ground + 3.0, 0.0), 9.0, 1.0, 0.9);
+        stage.ripple((x, self.ground + 3.0, 0.0), 9.0, 0.34, 0.9);
     }
     if self.health <= 0 {
         self.fallen = 0.001;
@@ -135,13 +135,13 @@ impl Boss.tick(stage: Stage) {
             );
             stage.puff(stage.effect("fx/burst"), blast);
             stage.sound("sfx/burst", volume=0.5, pitch=0.8 + beat % 4 * 0.12);
-            stage.ripple(blast, 2.6, 0.4, 0.4);
+            stage.ripple(blast, 2.6, 0.136, 0.4);
         }
         if self.fallen >= 3.4 {
             self.tale.won = True;
             self.foes.strew(stage, (x, self.ground + 1.5), 14);
             stage.puff(stage.effect("fx/dawn"), (x, self.ground + 2.0, -0.1));
-            stage.ripple((x, self.ground + 2.0, 0.0), 14.0, 1.6, 1.4);
+            stage.ripple((x, self.ground + 2.0, 0.0), 14.0, 0.544, 1.4);
             stage.sound("sfx/won");
             stage.hide(self.id);
             self.tale.keep(stage);

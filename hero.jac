@@ -2,6 +2,7 @@
 import math;
 import from jacgame.game { Pad, Stage }
 import from jacgame.painted { Dye, Sprite }
+import from jacgame.motion { Animator }
 import from jacgame.objects { Lamp }
 import from jacgame.runner { Runner }
 import from jacgame.scene { SheetRef }

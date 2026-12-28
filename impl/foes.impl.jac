@@ -138,7 +138,7 @@ impl Foes._die(stage: Stage, one: Grunt) {
     stage.puff(stage.effect("fx/soot"), (x, y + up, -0.1));
     stage.puff(stage.effect("fx/wisp"), (x, y + up, -0.1));
     stage.sound("sfx/snuff", (x, y, 0.0), 0.6, 8.0);
-    stage.ripple((x, y + up, 0.0), 2.4, 0.26, 0.4);
+    stage.ripple((x, y + up, 0.0), 2.4, 0.0884, 0.4);
     self.strew(stage, (x, y + up), WORTH[one.kind]);
     if one.run is not None {
         one.run.close();
@@ -301,7 +301,7 @@ impl Foes._think(stage: Stage, one: Grunt) {
         }
         if stage.happened(one.id, "ring") {
             self.rings.append((x, y, 0.0));
-            stage.ripple((x, y, 0.0), 3.4, 0.5, 0.7);
+            stage.ripple((x, y, 0.0), 3.4, 0.17, 0.7);
             stage.puff(stage.effect("fx/toll"), (x, y, -0.1));
             stage.sound("sfx/ring", (x, y, 0.0), 0.8, 8.0);
         }
@@ -330,7 +330,7 @@ impl Foes._think(stage: Stage, one: Grunt) {
             if one.left <= 0.03 {
                 stage.puff(stage.effect("fx/burst"), (x, y + 0.5, -0.1));
                 stage.sound("sfx/burst", (x, y, 0.0), 1.0, 9.0);
-                stage.ripple((x, y + 0.5, 0.0), 4.0, 0.7, 0.5);
+                stage.ripple((x, y + 0.5, 0.0), 4.0, 0.238, 0.5);
                 self.tale.shake = 0.5;
                 if far < 2.3 {
                     self.hero.harmed(stage, x);

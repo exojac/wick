@@ -97,7 +97,7 @@ impl Finds._rest(stage: Stage, pad: Pad) {
             tale.say("Your light is kept here.");
             stage.sound("sfx/rest", volume=0.8);
             stage.puff(stage.effect("fx/healed"), (x, y + 0.7, -0.1));
-            stage.ripple((x, y + 0.6, 0.0), 4.0, 0.2, 0.7);
+            stage.ripple((x, y + 0.6, 0.0), 4.0, 0.068, 0.7);
         }
     }
 }
@@ -113,7 +113,7 @@ impl Finds._gifts(stage: Stage) {
         (x, y, z) = actor.at;
         bob = y + 0.12 * math.sin(self.tale.clock * 2.0);
         stage.place(actor.id, (x, bob, z), (0.0, 0.0, self.tale.clock * 24.0));
-        if math.hypot(x - hx, y - hy) < 0.85 {
+        if math.hypot(x - hx, y - hy) < 1.15 {
             part: any = actor.parts["Gift"];
             tale = self.tale;
             tale.taken.add(actor.id);
@@ -132,7 +132,7 @@ impl Finds._gifts(stage: Stage) {
             stage.sound("sfx/gift");
             stage.halt(0.2);
             stage.puff(stage.effect("fx/dawn"), (x, y, -0.1));
-            stage.ripple((x, y, 0.0), 8.0, 0.8, 1.0);
+            stage.ripple((x, y, 0.0), 8.0, 0.272, 1.0);
             stage.rumble(0.3, 0.7, 0.5);
         }
     }

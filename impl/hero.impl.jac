@@ -52,7 +52,7 @@ impl Hero.harmed(stage: Stage, from_x: float, sent: bool = False) -> bool {
     stage.halt(0.14);
     stage.sound("sfx/hurt", volume=0.9);
     stage.rumble(0.9, 0.6, 0.3);
-    stage.ripple(self.middle(), 3.4, 0.4, 0.5);
+    stage.ripple(self.middle(), 3.4, 0.136, 0.5);
     self._puff(stage, "fx/hurt", self.middle());
     stage.perform("hero").cue("hurt");
     if tale.health <= 0 {
@@ -208,7 +208,7 @@ impl Hero._move(stage: Stage, pad: Pad) {
         asked = False;
         stage.sound("sfx/wings", volume=0.7);
         self._puff(stage, "fx/updraft", run.at);
-        stage.ripple(run.at, 1.6, 0.18, 0.3);
+        stage.ripple(run.at, 1.6, 0.0612, 0.3);
         stage.perform("hero").cue("leap");
     }
     if pad.pressed("dash")
@@ -227,7 +227,7 @@ impl Hero._move(stage: Stage, pad: Pad) {
         }
         stage.sound("sfx/dash", volume=0.7);
         stage.perform("hero").cue("dash");
-        stage.ripple(self.middle(), 1.8, 0.16, 0.25);
+        stage.ripple(self.middle(), 1.8, 0.0544, 0.25);
         stage.rumble(0.0, 0.35, 0.1);
     }
     run.run((move, 0.0), STEP, asked, pad.held("jump"));
@@ -313,12 +313,13 @@ impl Hero._strike(stage: Stage, pad: Pad) {
                     color=(1.0, 0.97, 0.88),
                     order=6,
                 ),
+                "Animator": Animator(clip="cut"),
             },
             (run.at[0], run.at[1] + 0.6, -0.02),
         );
     }
     if "cut" in stage.actors {
-        if self.since > 0.18 {
+        if self.since > 0.2 {
             stage.erase("cut");
         } else {
             (dx, dy, turn) = REACHES[self.side];
@@ -361,7 +362,7 @@ impl Hero._heal(stage: Stage, pad: Pad) {
             tale.wax -= HEAL;
             tale.health += 1;
             stage.sound("sfx/heal", volume=0.8);
-            stage.ripple(self.middle(), 3.0, 0.2, 0.5);
+            stage.ripple(self.middle(), 3.0, 0.068, 0.5);
             stage.rumble(0.2, 0.4, 0.2);
             self._puff(stage, "fx/healed", self.middle());
         }

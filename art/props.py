@@ -167,28 +167,29 @@ def bricks():
 
 def arc():
     """The sweep of the needle: a crescent that opens and thins, for a sheet."""
-    w, h, frames = 460, 330, 6
+    w, h, frames = 440, 330, 7
     out = Sheet(w * frames, h)
     yy, xx = np.mgrid[0:h, 0:w]
-    cx, cy = 96.0, h / 2
-    dx, dy = xx - cx, (yy - cy) * 1.18
+    cx, cy = 74.0, h / 2
+    dx, dy = xx - cx, (yy - cy) * 2.05
     d = np.sqrt(dx * dx + dy * dy)
     a = np.arctan2(dy, dx)
-    n = noise(h, w, 18, 5, 3, stretch=(3, 1))
+    n = noise(h, w, 16, 5, 3, stretch=(5, 1))
     for f in range(frames):
         t = f / (frames - 1)
-        first = -1.75 + 1.35 * t ** 0.9
-        last = min(1.75, -1.2 + 4.6 * (t * 1.35) ** 0.75)
-        inside = smooth(first, first + 0.5, a) * smooth(last, last - 0.35, a)
-        rim = 318.0 + 14 * t
-        thick = (120 * (1 - t) ** 0.8 + 6) * np.clip(np.cos((a - 0.1) * 0.86), 0, 1) ** 0.8 + 1
-        body = smooth(rim, rim - 5, d) * smooth(rim - thick, rim - thick * 0.12, d)
-        m = np.clip(inside * body * (0.86 + 0.3 * n), 0, 1) * (1 - 0.55 * t)
+        first = -2.2 + 2.0 * t ** 1.1
+        last = min(1.9, -0.9 + 5.2 * (t * 1.3) ** 0.8)
+        inside = smooth(first, first + 0.9, a) * smooth(last, last - 0.3, a)
+        rim = 292.0 + 18 * t
+        thick = (190 * (1 - t) ** 0.7 + 7) * np.clip(np.cos((a - 0.1) * 0.78), 0, 1) ** 0.9 + 1
+        body = smooth(rim, rim - 5, d) * smooth(rim - thick, rim - thick * 0.10, d)
+        edge = smooth(rim, rim - 3, d) * smooth(rim - 26, rim - 8, d)
+        m = np.clip(inside * np.maximum(body * (0.62 + 0.34 * n), edge), 0, 1) * (1 - 0.6 * t ** 1.5)
         s_ = (slice(None), slice(f * w, (f + 1) * w))
-        out.rgb[s_] = 1.0
+        out.rgb[s_] = ramp(np.clip(body, 0, 1), [hexc("#ffcf8a"), hexc("#fff2d8"), hexc("#ffffff")])
         out.a[s_] = m
     out.save("fx/arc", normal=False)
-    lines = ["format = 1", f"cells = [{frames}, 1]", "dots = 150", "pivot = [0.21, 0.5]", "", "[[clip]]", 'name = "cut"', f"frames = {list(range(frames))}", "time = 0.03", "loop = false", ""]
+    lines = ["format = 1", f"cells = [{frames}, 1]", "dots = 175", "pivot = [0.17, 0.5]", "", "[[clip]]", 'name = "cut"', f"frames = {list(range(frames))}", "time = 0.026", "loop = false", ""]
     open(os.path.join(OUT, "fx/arc.sheet"), "w").write("\n".join(lines))
 
 

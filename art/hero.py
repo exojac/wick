@@ -149,7 +149,7 @@ BONES = [
     ("hips", "root", 0, 66, 0),
     ("chest", "hips", 0, 50, 0),
     ("head", "chest", 2, 14, 0),
-    ("fire", "head", 0, 148, 0),
+    ("fire", "head", 2, 156, 0),
     ("cape1", "chest", 0, 4, 0),
     ("cape2", "cape1", 0, -32, 0),
     ("cape3", "cape2", 0, -32, 0),
@@ -200,6 +200,8 @@ def write():
     part("head", "head", "hero/head", (0, -10), (0.47, 0.0))
     part("lids", "head", "", (0, -10), (0.47, 0.0))
     out += ['[[box]]', 'name = "body"', 'bone = "hips"', "at = [-34, -60, 68, 210]", ""]
+    for clip, at in (("strike_a", [0, 14, 350, 230]), ("strike_b", [0, 14, 350, 230]), ("strike_up", [-140, 170, 280, 290]), ("strike_down", [-130, -200, 260, 260])):
+        out += ['[[box]]', 'name = "blade"', 'bone = "root"', f"at = {at}", f'clip = "{clip}"', "from = 0.0", "to = 0.14", ""]
     for name, c in CLIPS.items():
         out += ["[[clip]]", f'name = "{name}"', f"time = {c['time']}"] + (["loop = false"] if c.get("loop") is False else []) + ([f'ease = "{c["ease"]}"'] if "ease" in c else [])
         for what in ("turn", "move", "size"):

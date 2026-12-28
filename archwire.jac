@@ -5,11 +5,11 @@ graph layers {
     """Everyone and everything that moves by the rules."""
     layer cast { hero | foes | boss | finds; }
 
-    screen | rules | main | page;
+    screen | rules | main | trial | page;
 }
 
 graph spaces {
-    space desktop: native { entry main; }
+    space desktop: native { entry main; trial; }
     space web: wasm { entry main; }
     space page: browser { entry page; }
 
@@ -50,4 +50,6 @@ graph import {
     finds ++> rules { Finds }
     screen ++> rules { Screen }
     rules ++> main { Wick, KEYS, BUTTONS }
+    rules ++> trial { Wick, KEYS }
+    main ++> trial { world }
 }

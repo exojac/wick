@@ -23,7 +23,7 @@ at = [2, 14]
 [[bone]]
 name = "fire"
 parent = "head"
-at = [0, 148]
+at = [2, 156]
 
 [[bone]]
 name = "cape1"
@@ -123,6 +123,38 @@ pivot = [0.47, 0.0]
 name = "body"
 bone = "hips"
 at = [-34, -60, 68, 210]
+
+[[box]]
+name = "blade"
+bone = "root"
+at = [0, 14, 350, 230]
+clip = "strike_a"
+from = 0.0
+to = 0.14
+
+[[box]]
+name = "blade"
+bone = "root"
+at = [0, 14, 350, 230]
+clip = "strike_b"
+from = 0.0
+to = 0.14
+
+[[box]]
+name = "blade"
+bone = "root"
+at = [-140, 170, 280, 290]
+clip = "strike_up"
+from = 0.0
+to = 0.14
+
+[[box]]
+name = "blade"
+bone = "root"
+at = [-130, -200, 260, 260]
+clip = "strike_down"
+from = 0.0
+to = 0.14
 
 [[clip]]
 name = "idle"
