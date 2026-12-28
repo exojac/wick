@@ -8,7 +8,7 @@ import from jacgame.runner { Runner }
 import from jacgame.scene { SheetRef }
 
 glob REACHES: dict[str, tuple[float, float, float]] = {
-    "side": (0.42, 0.62, 0.0),
+    "side": (0.24, 0.6, 0.0),
     "up": (0.0, 1.25, 90.0),
     "down": (0.0, 0.1, -90.0),
 };

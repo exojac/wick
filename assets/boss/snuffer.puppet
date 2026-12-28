@@ -51,18 +51,18 @@ at = [0, 0]
 pivot = [0.42, 0.5]
 
 [[part]]
-name = "robe"
-bone = "robe"
-image = "boss/robe"
-at = [0, 0]
-pivot = [0.5, 0.02]
-
-[[part]]
 name = "arm_a"
 bone = "arm_a"
 image = "boss/arm"
 at = [0, 0]
 pivot = [0.5, 0.93]
+
+[[part]]
+name = "robe"
+bone = "robe"
+image = "boss/robe"
+at = [0, 0]
+pivot = [0.5, 0.02]
 
 [[part]]
 name = "head"

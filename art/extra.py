@@ -216,7 +216,7 @@ def lava():
     k = (crust * 0.86)[..., None]
     s.rgb = kuwahara(rgb * (1 - k) + dark * k, 2)
     top = 12 + 5 * np.sin(np.arange(w) / w * 2 * np.pi * 5) + 3 * np.sin(np.arange(w) / w * 2 * np.pi * 11 + 1)
-    s.a = smooth(-1.5, 1.5, np.arange(h)[:, None] - top[None])
+    s.a = smooth(-1.5, 1.5, np.arange(h)[:, None] - top[None]) * smooth(h - 3, h - 14, np.arange(h))[:, None]
     skin = np.exp(-((np.arange(h)[:, None] - top[None] - 5) / 6.0) ** 2)[..., None]
     s.rgb = np.clip(s.rgb * (1 - skin) + hexc("#fff3b0") * skin, 0, 1)
     s.save("fx/lava", normal=False, glow=False)
@@ -232,17 +232,17 @@ def wave():
     v = 1 - yy / h
     for f in range(frames):
         p = f / frames
-        bent = xx / w - 0.20 * v ** 2.2 + 0.018 * np.sin(v * 9 + p * 2 * math.pi)
         roll = lambda m, a, b: np.roll(np.roll(m, int(a * w * 2), 1), -int(b * h * 2), 0)[:h, :w]
         b = roll(big, -p, p)
         q = roll(small, -p, p)
-        tall = 0.10 + 0.74 * smooth(0.16, 0.74, bent) ** 1.5
-        front = smooth(0.775, 0.745, bent + 0.02 * q)
+        bent = xx / w - 0.30 * np.clip(v - 0.12, 0, 1) ** 1.5 + 0.10 * np.clip(0.3 - v, 0, 1) + 0.022 * np.sin(v * 8 + p * 2 * math.pi) + 0.03 * b
+        tall = 0.10 + 0.74 * smooth(0.10, 0.62, bent) ** 1.4
+        front = smooth(0.70, 0.64, bent + 0.05 * q)
         body = smooth(tall * (1.02 + 0.16 * b), tall * 0.55, v) * front
         torn = np.clip(1.25 * smooth(0.02, 0.62, bent) + 0.75 * b + 0.45 * q, 0, 1)
         a = body * torn
-        lead = (0.45 + 0.55 * smooth(-0.35, 0.25, q)) * np.exp(-((bent - 0.744 + 0.012 * b) / 0.014) ** 2) * smooth(tall * 1.04, tall * 0.8, v) * front
-        crest = np.exp(-((v - tall * 0.93) / 0.035) ** 2) * smooth(0.30, 0.72, bent) * front * torn
+        lead = (0.25 + 0.75 * smooth(-0.3, 0.3, q + b * 0.5)) * np.exp(-((bent - 0.635 + 0.05 * q) / (0.012 + 0.03 * v)) ** 2) * smooth(tall * 1.04, tall * 0.8, v) * front
+        crest = np.exp(-((v - tall * 0.93) / 0.035) ** 2) * smooth(0.25, 0.60, bent) * front * torn
         heat = np.clip(lead * 0.95 + crest * 0.75 + 0.42 * a * (0.55 + 0.9 * q) + 0.16 * bent, 0, 1)
         rgb = ramp(heat, [hexc("#4a1f86"), hexc("#7434c4"), hexc("#a964f0"), hexc("#dcb4ff"), hexc("#fffaff")])
         r = rng(70 + f)
@@ -256,8 +256,50 @@ def wave():
         out.rgb[s_], out.a[s_] = rgb, np.clip(np.maximum(a * 0.92, lead * 0.95), 0, 1)
         out.glow[s_] = np.clip(lead + crest * 0.8, 0, 1)
     out.save("fx/wave", normal=False, glow=True)
-    lines = ["format = 1", f"cells = [{frames}, 1]", "dots = 140", "pivot = [0.72, 0.04]", "", "[[clip]]", 'name = "run"', f"frames = {list(range(frames))}", "time = 0.055", ""]
+    lines = ["format = 1", f"cells = [{frames}, 1]", "dots = 100", "pivot = [0.72, 0.04]", "", "[[clip]]", 'name = "run"', f"frames = {list(range(frames))}", "time = 0.055", ""]
     open(os.path.join(OUT, "fx/wave.sheet"), "w").write("\n".join(lines))
+
+
+def stacks():
+    """What stands behind the Kiln's floors: flues of brick and iron, capped, smoking, some of them lit."""
+    pal = [mix(hexc(c), hexc("#2a1c22"), 0.35) for c in KINDS["kiln"]["rock"]]
+    iron = [hexc(c) for c in ("#0d090c", "#241a1e", "#43333a", "#745a5a", "#b08e7c")]
+    r = rng(907)
+    w, h = 1200, 820
+    s = Sheet(w, h)
+    rows = sorted([(150 + k * 92 + r.normal() * 14, r.uniform(0.34, 0.92) * h * (0.55 + 0.45 * math.sin(math.pi * k / 9)), r.uniform(74, 124), k) for k in range(10)], key=lambda v: -v[1])
+    for x, tall, wide, k in rows:
+        top = h - tall
+        if k % 3 == 1:
+            s.solid(np.array([(x - wide * 0.36, top), (x + wide * 0.36, top), (x + wide * 0.36, h + 8), (x - wide * 0.36, h + 8)], float), iron, light=(-0.8, -0.3), round_=wide * 0.34, grain=40, rough=0.08, seed=k, brush=2, up=0.1)
+            for y in range(int(top) + 30, h, 120):
+                s.solid(np.array([(x - wide * 0.42, y), (x + wide * 0.42, y), (x + wide * 0.42, y + 18), (x - wide * 0.42, y + 18)], float), iron, light=(-0.7, -0.6), round_=9, brush=1, rough=0, tone=0.07)
+        else:
+            s.solid(np.array([(x - wide * 0.44, top), (x + wide * 0.44, top), (x + wide * 0.56, h + 8), (x - wide * 0.56, h + 8)], float), pal, light=(-0.8, -0.3), round_=wide * 0.36, grain=30, rough=0.12, seed=k, brush=2, up=0.12)
+            for j, y in enumerate(range(int(top) + 34, h, 26)):
+                strokes(s, [stroke([(x - wide * 0.5, y), (x + wide * 0.5, y)], 3, (1, 1))], [pal[0]], 2)
+                for q in range(3):
+                    xx = x - wide * 0.34 + q * wide * 0.34 + (j % 2) * wide * 0.15
+                    strokes(s, [stroke([(xx, y), (xx, y + 26)], 2.6, (1, 1))], [pal[0]], 2)
+            if k % 2 == 0 and tall > 330:
+                y = top + tall * 0.34
+                m = fill(h, w, curve([(x - 17, y + 34), (x - 17, y + 6), (x, y - 14), (x + 17, y + 6), (x + 17, y + 34)], steps=6))
+                s.lay(m, ramp(np.clip((np.arange(h)[:, None] - y + 14) / 48, 0, 1) * np.ones((h, w)), [hexc("#7a1c08"), hexc("#ff6a1c"), hexc("#ffc860")]), 2.0, 0.9)
+                soft = nd.gaussian_filter(m, 18) * s.a
+                s.tint(hexc("#ff6a24"), 0.6, soft * (1 - m))
+        s.solid(np.array([(x - wide * 0.60, top - 6), (x + wide * 0.60, top - 6), (x + wide * 0.54, top + 24), (x - wide * 0.54, top + 24)], float), iron if k % 3 == 1 else pal, light=(-0.6, -0.7), round_=11, brush=2, rough=0.1, seed=k + 20, tone=0.09)
+        s.lay(fill(h, w, np.array([(x - wide * 0.40, top - 10), (x + wide * 0.40, top - 10), (x + wide * 0.36, top - 2), (x - wide * 0.36, top - 2)], float)), pal[0] * 0.6)
+    s.light_rim(pal[4], 0.4, (-0.6, -0.8), 2)
+    yy = np.arange(h)[:, None] / h
+    s.a = s.a * (1 - smooth(0.86, 0.995, yy))
+    s.save("back/kiln_crag", glow=True)
+
+
+def shade():
+    """A dark that thins downward, to lay under words at the top of the picture."""
+    h = 256
+    a = (1 - np.arange(h) / (h - 1)) ** 1.6
+    save_rgba(os.path.join(OUT, "ui/shade.png"), np.ones((h, 16, 3)), np.repeat(a[:, None], 16, 1))
 
 
 def isles():
@@ -266,7 +308,7 @@ def isles():
             island(kind, f"{kind}_isle{k + 1}", 600 + n * 40 + k * 7, w, h)
 
 
-ALL = dict(isles=isles, masonry=masonry, cracks=cracks, lava=lava, wave=wave)
+ALL = dict(isles=isles, masonry=masonry, cracks=cracks, lava=lava, wave=wave, shade=shade, stacks=stacks)
 if __name__ == "__main__":
     for n, f in ALL.items():
         if len(sys.argv) < 2 or n in sys.argv[1:]:

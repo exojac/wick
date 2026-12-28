@@ -48,7 +48,7 @@ def trunk(kind, name, seed, w=640, h=1500, strands=7):
     s.save(f"back/{name}")
 
 
-def arch(kind, name, seed, w=1400, h=900):
+def arch(kind, name, seed, w=1400, h=900, broken=False):
     """A root that bends over from ground to ground."""
     pal = [hexc(c) for c in KINDS[kind]["rock"]]
     moss = [hexc(c) for c in KINDS[kind]["moss"]]
@@ -63,13 +63,23 @@ def arch(kind, name, seed, w=1400, h=900):
         line = curve([(w * 0.10, h * 0.55), (w * 0.27, h * 0.17), (w * 0.52, h * 0.06), (w * 0.76, h * 0.20), (w * 0.90, h * 0.6)], False, 20)
         x, y = line[int(t * (len(line) - 1))]
         y += 6
+        if broken and 0.42 * w < x < 0.88 * w:
+            continue
         s.solid(curve([(x - r.uniform(34, 80), y + 8), (x - 20, y - 14), (x + r.uniform(28, 70), y), (x + 24, y + r.uniform(20, 60)), (x - 14, y + r.uniform(14, 44))]), moss, round_=13, seed=seed + 40 + n, ragged=6, brush=2, tone=-0.02, up=0.8)
-    for n in range(12):
+    for n in range(0 if broken else 12):
         x = r.uniform(0.2, 0.8) * w
         t = r.uniform(80, 300)
         y0 = h * 0.2
         strokes(s, [stroke([(x, y0), (x + r.normal() * 12, y0 + t * 0.5), (x + r.normal() * 10, y0 + t)], 5, (1, 0.3))], [moss[1]], 3)
     faded(s, 0.22)
+    if broken:
+        xx = np.arange(w)[None, :] + noise(h, w, 90, seed + 9, 3) * 60 + noise(h, w, 9, seed + 10, 2) * 26 * np.sin(np.arange(h) / 9.0)[:, None]
+        s.a *= 1 - smooth(w * 0.52, w * 0.523, xx) * smooth(w * 0.76, w * 0.757, xx)
+        parts, count = nd.label(s.a > 0.1)
+        sizes = nd.sum(s.a > 0.1, parts, range(1, count + 1))
+        for n in range(count):
+            if sizes[n] < 0.1 * max(sizes):
+                s.a[parts == n + 1] = 0
     s.save(f"back/{name}")
 
 
@@ -91,6 +101,8 @@ def hang(kind, name, seed, w=1100, h=620, count=13):
 def crag(kind, name, seed, w=1200, h=760):
     """Rock that rises from below, broken in tall blocks."""
     pal = [hexc(c) for c in KINDS[kind]["rock"]]
+    if kind == "kiln":
+        pal = [mix(c, hexc("#241c2c"), 0.5) for c in pal]
     moss = [hexc(c) for c in KINDS[kind]["moss"]]
     r = rng(seed)
     s = Sheet(w, h)
@@ -101,6 +113,8 @@ def crag(kind, name, seed, w=1200, h=760):
         wide = r.uniform(80, 190)
         pts = [(x - wide * 0.6, h + 20), (x - wide * 0.5, h - tall * 0.6), (x - wide * 0.36, h - tall * 0.93), (x + r.normal() * 14, h - tall), (x + wide * 0.4, h - tall * 0.9), (x + wide * 0.52, h - tall * 0.5), (x + wide * 0.64, h + 20)]
         s.solid(curve(pts, steps=5), pal, round_=34, grain=40, rough=0.8, seed=seed + n, brush=6, up=0.45, tone=-0.1 + r.uniform(-0.07, 0.05))
+        if kind == "kiln":
+            continue
         s.solid(curve([(x - wide * 0.42, h - tall * 0.9), (x, h - tall * 1.02), (x + wide * 0.44, h - tall * 0.87), (x + wide * 0.2, h - tall * 0.78), (x - wide * 0.12, h - tall * 0.8)]), moss, round_=14, ragged=7, seed=seed + 50 + n, brush=3, tone=-0.1, up=0.8)
     faded(s)
     s.save(f"back/{name}")
@@ -190,13 +204,14 @@ if __name__ == "__main__":
             continue
         b = 300 + 60 * n
         hang(kind, f"{kind}_hang", b + 8)
-        if kind != "drown":
+        if kind == "root":
             crag(kind, f"{kind}_crag", b + 10)
         if kind == "root":
             far(kind, b)
             trunk(kind, f"{kind}_trunk1", b + 3)
             trunk(kind, f"{kind}_trunk2", b + 4, 460, 1400, 5)
             arch(kind, f"{kind}_arch", b + 6)
+            arch(kind, f"{kind}_arch2", b + 7, broken=True)
 
 
 # ---- what each kingdom has of its own ----
@@ -215,10 +230,15 @@ def pillar(name, seed, w=460, h=1500):
         strokes(s, [stroke([(x + 6, h), (x + 6, 100)], 4, (1, 1))], [mix(pal[2], pal[3], 0.5 - 0.08 * k)], 5)
     for (y, ww, hh) in [(20, 150, 34), (54, 124, 26), (80, 100, 22), (h * 0.52, 98, 26), (h - 60, 118, 46), (h - 20, 146, 44)]:
         s.solid(np.array([(cx - ww, y), (cx + ww, y), (cx + ww * 0.94, y + hh), (cx - ww * 0.94, y + hh)], float), pal, light=(-0.7, -0.6), round_=16, grain=30, rough=0.12, seed=int(y), brush=3, up=0.5, tone=0.05)
-    for n in range(16):
-        y = r.uniform(0.02, 0.98) * h
-        x = cx + r.choice([-1, 1]) * r.uniform(40, 96)
+    shaft = s.a > 0.5
+    for n in range(9):
+        y = r.uniform(0.06, 0.96) * h
+        x = cx + r.choice([-1, 1]) * r.uniform(34, 72)
+        for q in range(3):
+            t = r.uniform(30, 110)
+            strokes(s, [stroke([(x + q * 13 - 12, y + 10), (x + q * 13 - 12 + r.normal() * 6, y + t * 0.6), (x + q * 13 - 12 + r.normal() * 8, y + t)], 5, (1, 0.2))], [moss[1]], 3)
         s.solid(curve([(x - r.uniform(20, 46), y), (x - 8, y - 14), (x + r.uniform(18, 44), y + 2), (x + 12, y + r.uniform(20, 70)), (x - 14, y + r.uniform(18, 50))]), moss, round_=10, seed=seed + 60 + n, ragged=6, brush=2, tone=-0.14, up=0.7)
+    s.a *= nd.binary_dilation(shaft, iterations=24)
     faded(s)
     s.save(f"back/{name}")
 
@@ -325,7 +345,7 @@ def furnace(name, seed, w=1400, h=980):
     s = Sheet(w, h)
     cx, r_out, r_in = w / 2, 600, 440
     cy = h * 0.72
-    s.solid(np.concatenate([[(cx - r_out - 60, h + 20)], [(cx - r_out - 60, cy - 120)], [(cx + math.cos(a) * r_out, cy + math.sin(a) * r_out * 0.98) for a in np.linspace(math.pi, 2 * math.pi, 30)], [(cx + r_out + 60, cy - 120)], [(cx + r_out + 60, h + 20)]]), pal, light=(-0.6, -0.7), round_=60, grain=80, rough=0.2, seed=seed, brush=5, up=0.3, tone=-0.10)
+    s.solid(np.concatenate([[(cx - r_out - 14, h + 20)], [(cx + math.cos(a) * r_out, cy + math.sin(a) * r_out * 0.98) for a in np.linspace(math.pi, 2 * math.pi, 30)], [(cx + r_out + 14, h + 20)]]), pal, light=(-0.6, -0.7), round_=60, grain=80, rough=0.2, seed=seed, brush=5, up=0.3, tone=-0.10)
     n = 25
     for k in range(n):
         a0, a1 = math.pi * (1 + k / n) + 0.008, math.pi * (1 + (k + 1) / n) - 0.008
@@ -345,6 +365,7 @@ def furnace(name, seed, w=1400, h=980):
         top = cy - math.sqrt(max(0, r_in ** 2 - (x - cx) ** 2)) + 6
         s.solid(np.array([(x - 11, top), (x + 11, top), (x + 11, h + 10), (x - 11, h + 10)], float), iron, light=(-0.9, -0.2), round_=10, brush=1, rough=0)
     faded(s)
+    s.a = s.a * (1 - smooth(0.80, 0.99, np.arange(h)[:, None] / h))
     s.save(f"back/{name}", glow=True)
 
 

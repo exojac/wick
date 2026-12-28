@@ -68,6 +68,9 @@ impl Hero.harmed(stage: Stage, from_x: float, sent: bool = False) -> bool {
 impl Hero.landed(stage: Stage, id: str, hard: bool = False) {
     run = self.body();
     self.hit.add(id);
+    (hx, hy, _) = self.middle();
+    (dx, dy) = {"up": (0.1, 1.5), "down": (0.0, -0.8)}.get(self.side, (1.35, 0.1));
+    self._puff(stage, "fx/star", (hx + dx * self.way, hy + dy, 0.0));
     stage.halt(0.085 if hard else 0.055);
     self.tale.shake = max(self.tale.shake, 0.32 if hard else 0.24);
     stage.rumble(0.25, 0.55, 0.09);

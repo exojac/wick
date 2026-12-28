@@ -14,8 +14,8 @@ def head():
     o = curve([(85, 14), (118, 34), (140, 78), (141, 122), (118, 156), (85, 166), (52, 156), (29, 122), (30, 78), (52, 34)])
     s.solid(o, WAX, light=(-0.35, -0.85), round_=62, rough=0.02, grain=60, seed=3, brush=1, up=0.35)
     # drips
-    for (x, y, l, w) in [(48, 36, 40, 15), (70, 22, 26, 13), (116, 40, 52, 16), (99, 20, 30, 13)]:
-        s.solid(stroke([(x, y - 14), (x + 1, y + l * 0.5), (x, y + l)], w, lambda v: 0.75 + 0.35 * v), WAX, round_=7, rough=0, seed=5, brush=1, tone=0.10, up=0.2)
+    for (x, y, l, w) in [(60, 40, 30, 13), (74, 24, 40, 11), (112, 44, 38, 12), (97, 22, 24, 11)]:
+        s.solid(stroke([(x, y - 14), (x + 1, y + l * 0.5), (x, y + l)], w, lambda v: 0.55 + 0.45 * v), WAX, round_=6, rough=0, seed=5, brush=1, tone=0.10, up=0.2)
     s.solid(curve([(85 + 27 * math.cos(a), 20 + 11 * math.sin(a)) for a in np.linspace(0, 6.28, 10)[:-1]]), WAX, round_=9, rough=0, brush=1, tone=0.12)
     # the wick
     strokes(s, [stroke([(85, 24), (83, 12), (88, 1)], 7, (1, 0.7))], [hexc("#2a1a1c")], 6)
@@ -44,6 +44,30 @@ def blink():
         s.lay(m, hexc("#efdfc8"), 4.0)
         strokes(s, [stroke([(x - w, 110), (x, 116), (x + w, 110)], 5, (0.8, 0.8))], [hexc("#120d1c")], 4)
     s.save("hero/blink", normal=False)
+
+
+def faces():
+    """Other looks of his eyes, laid over the ones he has: set, struck, startled, at ease."""
+    wax, dark = hexc("#f1e3cc"), hexc("#120d1c")
+    for name in ("set", "hurt", "wide", "calm"):
+        s = Sheet(170, 190)
+        for x, w, sd in ((82, 15, -1), (119, 13, 1)):
+            cover = fill(s.h, s.w, curve([(x + (w + 3) * math.cos(a), 108 + 27 * math.sin(a)) for a in np.linspace(0, 6.28, 14)[:-1]]))
+            s.lay(nd.gaussian_filter(cover, 1.0), wax, 4.0)
+            if name == "set":
+                m = fill(s.h, s.w, curve([(x + w * math.cos(a), 111 + 19 * math.sin(a)) for a in np.linspace(0, 6.28, 14)[:-1]]))
+                yy, xx = np.mgrid[0:s.h, 0:s.w]
+                s.lay(m * smooth(-1, 1, yy - (101 - sd * 0.34 * (xx - x))), dark, 2.0)
+                s.lay(fill(s.h, s.w, curve([(x + 1 + 3 * math.cos(a), 112 + 4 * math.sin(a)) for a in np.linspace(0, 6.28, 9)[:-1]])), hexc("#ffe9c0"), None, 0.7)
+                strokes(s, [stroke([(x - w - 3, 101 + sd * 5.5), (x + w + 3, 101 - sd * 5.5)], 6, (0.7, 0.7))], [dark], 5)
+            elif name == "hurt":
+                strokes(s, [stroke([(x + sd * w, 97), (x - sd * w * 0.6, 109), (x + sd * w, 121)], 7, (0.8, 0.8))], [dark], 5)
+            elif name == "wide":
+                s.lay(fill(s.h, s.w, curve([(x + (w + 1.5) * math.cos(a), 106 + 26 * math.sin(a)) for a in np.linspace(0, 6.28, 14)[:-1]])), dark, 2.0)
+                s.lay(fill(s.h, s.w, curve([(x - 3 + 5.5 * math.cos(a), 94 + 8 * math.sin(a)) for a in np.linspace(0, 6.28, 9)[:-1]])), hexc("#fff2d8"), None, 0.8)
+            else:
+                strokes(s, [stroke([(x - w, 108), (x, 117), (x + w, 108)], 6, (0.8, 0.8))], [dark], 4)
+        s.save(f"hero/{name}", normal=False)
 
 
 def cloak():
@@ -149,7 +173,7 @@ BONES = [
     ("hips", "root", 0, 66, 0),
     ("chest", "hips", 0, 50, 0),
     ("head", "chest", 2, 14, 0),
-    ("fire", "head", 2, 156, 0),
+    ("fire", "head", 2, 137, 0),
     ("cape1", "chest", 0, 4, 0),
     ("cape2", "cape1", 0, -32, 0),
     ("cape3", "cape2", 0, -32, 0),
@@ -197,8 +221,8 @@ def write():
     out.extend(["[[part]]", 'name = "cloak"', 'bone = "chest"', 'image = "hero/cloak"', "spots = " + str(spots), "corners = " + str(corners), "binds = " + str(binds), ""])
     part("arm", "arm", "hero/arm", (0, 0), (0.5, 0.90))
     part("collar", "chest", "hero/collar", (2, 6), (0.5, 0.5), size="[0.72, 0.7]")
-    part("head", "head", "hero/head", (0, -10), (0.47, 0.0))
-    part("lids", "head", "", (0, -10), (0.47, 0.0))
+    part("head", "head", "hero/head", (0, -30), (0.47, 0.0))
+    part("lids", "head", "", (0, -30), (0.47, 0.0))
     out += ['[[box]]', 'name = "body"', 'bone = "hips"', "at = [-34, -60, 68, 210]", ""]
     for clip, at in (("strike_a", [0, 14, 350, 230]), ("strike_b", [0, 14, 350, 230]), ("strike_up", [-140, 170, 280, 290]), ("strike_down", [-130, -200, 260, 260])):
         out += ['[[box]]', 'name = "blade"', 'bone = "root"', f"at = {at}", f'clip = "{clip}"', "from = 0.0", "to = 0.14", ""]
@@ -209,8 +233,11 @@ def write():
                 out.append(f"{what}.{bone} = {fmt(rows)}")
         for m, at in c.get("marks", {}).items():
             out.append(f"marks.{m} = {at}")
-        if name in ("idle", "sit"):
+        if name == "idle":
             out.append('show.lids = [0.0, "", 1.9, "hero/blink", 2.02, ""]')
+        face = dict(strike_a="set", strike_b="set", strike_up="set", strike_down="set", dash="set", cling="set", hurt="hurt", fall="wide", sit="calm", heal="calm").get(name)
+        if face:
+            out.append(f'show.lids = [0.0, "hero/{face}"]')
         out.append("")
     open(os.path.join(OUT, "hero/wick.puppet"), "w").write("\n".join(out))
     m = ['format = 1', 'start = "stand"', '', '[[act]]', 'name = "stand"', 'by = "speed"', 'clips = [["idle", 0.0], ["run", 5.5]]', '']
@@ -240,4 +267,4 @@ def write():
 
 
 if __name__ == "__main__":
-    head(); blink(); cloak(); limbs(); flame(); write()
+    head(); blink(); faces(); cloak(); limbs(); flame(); write()

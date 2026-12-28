@@ -79,7 +79,7 @@ class World(Scene):
     """The scene, with the things this game is made of."""
 
     def back(self, land, id, at, **sprite):
-        self.add(id, at, Sprite=dict(order=-20, **sprite), Back=dict(land=land))
+        self.add(id, at, Sprite=dict(dict(order=-20), **sprite), Back=dict(land=land))
 
     def deep(self, land, x0, x1, y, seed, art=None, far_y=None, tall=76.0, density=1.0):
         """Everything behind the play, from far to near, over a stretch of a kingdom."""
@@ -110,8 +110,8 @@ class World(Scene):
                 x += r.uniform(16, 28)
         x = x0
         while x < x1:
-            self.back(land, f"{land}-arch", (x + r.uniform(0, 6), y - 4.6, 9 + r.uniform(-1, 1)), image=f"back/{art}_arch", dots=70.0 / r.uniform(0.85, 1.15), pivot_y=0.0, mirror=bool(r.integers(0, 2)))
-            x += r.uniform(24, 38) / density
+            self.back(land, f"{land}-arch", (x + r.uniform(0, 6), y - 4.6, 9 + r.uniform(-1, 1)), image=f"back/{art}_arch" + ("2" if art == "root" and int(x) % 2 else ""), dots=70.0 / r.uniform(0.85, 1.15), pivot_y=0.0, mirror=bool(r.integers(0, 2)))
+            x += r.uniform(38, 58) / density
         x = x0 - 4
         while x < x1:
             self.back(land, f"{land}-crag", (x + r.uniform(0, 6), y - 4.4, 6.2 + r.uniform(-0.8, 0.8)), image=f"back/{art}_crag", dots=r.uniform(78, 98), pivot_y=0.0, mirror=bool(r.integers(0, 2)))
@@ -169,7 +169,7 @@ class World(Scene):
         self.add(id, (x, y, 0.05), Sprite=dict(image="props/gate", tall=tall + 0.9, pivot_y=0.06, shine=1.6, order=-1), Body={}, Gate=dict(opens=opens, tall=tall))
 
     def perch(self, id, x, y, land):
-        self.add(id, (x, y - 0.03, 0.25), Sprite=dict(image="props/perch", dots=170.0, pivot_y=0.0, order=-1), Perch=dict(land=land))
+        self.add(id, (x, y - 0.03, 0.02), Sprite=dict(image="props/perch", dots=170.0, pivot_y=0.0, order=1), Perch=dict(land=land))
         for sd in (-1, 1):
             self.add("wick", (x + sd * 0.935, y + 1.72, 0.2), size=(0.42, 0.42, 1), Sprite=dict(sheet="hero/flame", clip="burn", lit=0.0, haze=0.0, add=0.5, order=0), Animator={})
         self.add("perchlight", (x, y + 1.9, -0.8), Light=dict(color=[1.0, 0.68, 0.34], power=22.0, reach=8.0))
@@ -260,8 +260,8 @@ def root(s):
         s.add("vines", (x, 11.4, 0.7), Sprite=dict(image=f"flora/{k}_vines{1 + n % 2}", dots=r.uniform(105, 140), pivot_y=1.0))
         if n % 2 == 0:
             s.add("hang", (x + 2.5, 16.4, 3.4 + r.uniform(0, 3)), Sprite=dict(image=f"back/{k}_hang", dots=r.uniform(56, 72), pivot_y=1.0, order=-10))
-        if n % 3 == 0:
-            s.near(k, x + 3, 8.3, mirror=bool(n % 2))
+        if n % 5 == 2:
+            s.near(k, x + 3, 9.2, mirror=bool(n % 2))
         if n % 3 == 1:
             s.add("nearfern", (x, -3.0, -2.6), Sprite=dict(image=f"flora/{k}_fern1", dots=66.0, pivot_y=0.0, blur=5.0, color=[0.05, 0.08, 0.10], lit=0.0, haze=0.0))
         s.motes(k, x, 4.0)
@@ -278,8 +278,8 @@ def drown(s):
     s.frame(106.4, 113.6, -32, 14.0)
     s.ground("shaft-l", k, [(98, -9.8), (103, -10), (106.4, -11.5), (106.9, -16), (106.5, -21), (107.4, -22.6), (111, -23.0), (118, -23.1), (125, -22.9), (131, -23.0), (134.4, -23.2), (135.2, -26.6), (139, -28.6), (146, -28.8), (150, -27.6), (151.4, -23.8), (153.4, -22.9), (159, -22.8), (162.4, -23.0), (163.4, -27.0), (166.5, -30.4), (173, -30.8), (179, -30.5), (181.6, -26.2), (183, -23.2), (186.6, -22.8), (187.0, -18), (186.4, -11), (187.2, -4), (186.8, 2.2), (188.2, 3.9), (192, 4.0)], deep=14, order=10)
     s.roof("shaft-r", k, [(113.6, 12), (113.8, 2), (113.2, -5), (113.8, -11.6), (116, -14.4), (124, -13.8), (133, -14.6), (142, -13.6), (150, -14.5), (160, -14.0), (170, -15.0), (178, -14.2), (180.4, -15.0), (181.0, -17.6), (181.9, -18.2), (182.6, -17.0), (182.4, -9), (182.0, -2), (182.4, 6), (182.2, 12)], high=6.0)
-    s.add("pool", (143.4, -23.35, 0), Pool=dict(wide=19.4, deep=6.4, color=[0.035, 0.15, 0.36], low=[0.006, 0.02, 0.09], alpha=0.34, gleam=[0.45, 0.75, 1.0]))
-    s.add("pool", (172.6, -23.3, 0), Pool=dict(wide=22.4, deep=8.6, color=[0.05, 0.13, 0.38], low=[0.008, 0.015, 0.08], alpha=0.34, gleam=[0.55, 0.68, 1.0]))
+    s.add("pool", (143.4, -23.35, 0), Pool=dict(wide=19.4, deep=6.4, color=[0.035, 0.15, 0.36], low=[0.006, 0.02, 0.09], alpha=0.34, gleam=[0.45, 0.75, 1.0], bend=0.022))
+    s.add("pool", (172.6, -23.3, 0), Pool=dict(wide=22.4, deep=8.6, color=[0.05, 0.13, 0.38], low=[0.008, 0.015, 0.08], alpha=0.34, gleam=[0.55, 0.68, 1.0], bend=0.022))
     for x, y, z, a in [(140, -22.6, 0.9, 0.35), (146, -22.6, 0.7, 0.28), (168, -22.6, 0.9, 0.3), (177, -22.6, 0.8, 0.34)]:
         s.add("shaft", (x, y, z), turn=(0, 0, 9), Sprite=dict(image="fx/ray", wide=5.0, tall=9.0, pivot_y=1.0, color=[0.5, 0.78, 1.0], alpha=a, add=1.0, lit=0.0, haze=0.0, look="flowing", values=[0.0, 0.0, 0.03]))
     s.add("bubbles", (143, -28.4, 0.2), Particles=dict(rate=7.0, life=4.0, speed=1.1, vary=0.6, spread=8.0, radius=5.0, size=0.045, color=[0.6, 0.85, 1.0], alpha=0.6, alphas=[0.0, 1.0, 1.0, 1.0, 0.0]))
@@ -288,7 +288,7 @@ def drown(s):
     s.add("mural", (122.2, -18.6, 2.6), size=(0.72, 0.72, 0.1), Instance=dict(scene="kept/mural"))
     s.add("muralglow", (122.2, -17.6, 1.2), Light=dict(color=[1.0, 0.7, 0.35], power=14.0, reach=5.0))
     for x, y, roam in [(143, -26.6, 5.6), (171.5, -29.0, 6.0)]:
-        s.add("eel", (x, y, 0.5), size=(0.62, 0.62, 1), Puppet=dict(puppet="kept/eel", lit=0.9, shine=0.4, order=-1), Animator=dict(clip="swim"), Critter=dict(kind="eel", roam=roam))
+        s.add("eel", (x, y, 0.5), size=(0.62, 0.62, 1), Puppet=dict(puppet="kept/eel", lit=0.75, shine=0.0, color=[0.62, 0.7, 0.8], order=-1), Animator=dict(clip="swim"), Critter=dict(kind="eel", roam=roam))
     s.sign(136.0, -22.0, "The water holds you. Swim with  A  D  W  S", 4.2)
     s.foe("chime", 128.0, -19.6, 4.0); s.foe("acolyte", 130.0, -22.9, 3.0)
     s.isle("reef1", k, 141.0, -21.2, 2.8, 1.0); s.isle("reef2", k, 147.0, -20.4, 2.6, 1.0)
@@ -311,8 +311,8 @@ def drown(s):
             s.add("vines", (x, -13.2, 0.7), Sprite=dict(image=f"flora/{k}_vines{1 + n % 2}", dots=r.uniform(110, 150), pivot_y=1.0))
         if n % 2 == 0 and 120 < x < 172:
             s.add("hang", (x + 2.5, -8.6, 3.4 + r.uniform(0, 3)), Sprite=dict(image=f"back/{k}_hang", dots=r.uniform(58, 74), pivot_y=1.0, order=-10))
-        if n % 3 == 0:
-            s.near(k, x + 2, -16.4, mirror=bool(n % 2))
+        if n % 5 == 2:
+            s.near(k, x + 2, -15.4, mirror=bool(n % 2))
         s.motes(k, x, -20.0)
     for x in (119.6, 137.4, 156.6, 180.4):
         s.add("chain", (x, -13.4, 0.35), Sprite=dict(wide=0.05, tall=4.4, pivot_y=1.0, color=[0.05, 0.06, 0.12], lit=0.3, order=-3))
@@ -369,7 +369,6 @@ def kiln(s):
     for n, (x, y) in enumerate([(200.5, 0), (204.5, 2 / 3), (224.5, 2), (229.5, -2 / 3), (237.5, 0), (243.0, 14 / 3), (243.0, 0), (257.5, 8 / 3), (272.5, 4), (278.0, 4 / 3)]):
         s.add("crack", (x, y, -0.02), Sprite=dict(image=f"props/crack{n % 3 + 1}", dots=96.0, pivot_x=0.0, pivot_y=0.0, lit=0.0, haze=0.0, order=1))
         s.add("cracklight", (x + 2.0, y + 1.4, -0.7), Light=dict(color=[1.0, 0.4, 0.12], power=6.0, reach=3.2))
-    wall(s, 262.6, 6.0, 1.4, 7, 9, 704)
     s.deep(k, 184, 284, 5.0, 41, far_y=9)
     for x, y, z, w, t in [(197, 9, 12, 9, 26), (210, 13, 18, 14, -40), (226, 10, 11, 8, 20), (238, 15, 20, 15, 44), (251, 9, 12, 9, -24), (263, 14, 17, 13, 38), (276, 11, 11, 8, -20)]:
         s.add("wheel", (x, y, z), Sprite=dict(image="back/kiln_wheel", wide=float(w), order=-20), Back=dict(land=k), Sequence=dict(keys=[0.0, x, y, z, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, float(abs(t)), x, y, z, 0.0, 0.0, 360.0 if t > 0 else -360.0, 1.0, 1.0, 1.0], eases=["linear", "linear"], loop=True))
@@ -381,7 +380,7 @@ def kiln(s):
     s.perch("rest-kiln", 202.0, 4.0, k)
     s.foe("cinder", 206.6, 4.0, 2.0)
     # over the fire: planks and a lift
-    s.add("fire1", (216.0, 0.35, 0.3), Sprite=dict(image="fx/lava", wide=16.0, tall=3.0, tiled=True, dots=100.0, pivot_y=1.0, lit=0.0, shine=0.5, haze=0.0, order=2, look="flowing", values=[0.02, 0.0, 0.012]))
+    s.add("fire1", (216.0, 0.35, 0.3), Sprite=dict(image="fx/lava", wide=16.0, tall=3.0, tiled=True, dots=100.0, pivot_y=1.0, lit=0.0, shine=0.0, haze=0.0, order=2, look="flowing", values=[0.012, 0.0, 0.0]))
     s.thorns(k, 216.0, 0.0, 14.0)
     s.add("firelight", (212.6, 1.0, -0.6), Light=dict(color=[1.0, 0.42, 0.12], power=40.0, reach=9.0)); s.add("firelight", (219.4, 1.0, -0.6), Light=dict(color=[1.0, 0.42, 0.12], power=40.0, reach=9.0))
     s.add("shimmer", (216.0, 3.4, -0.3), Sprite=dict(wide=14.0, tall=7.0, warp=0.05, order=40))
@@ -389,11 +388,10 @@ def kiln(s):
     s.plank(211.4, 5.2, 2.6); s.plank(214.6, 6.6, 2.6)
     s.lift("lift1", 218.0, 5.6, [(0.0, 0.0, 0.0), (0.6, 0.0, 0.0), (3.2, 3.2, 1.4), (3.8, 3.2, 1.4), (6.4, 0.0, 0.0)])
     s.foe("moth", 214.0, 9.6, 4.0)
-    tiles(s, "bricks2", 223.0, 6.0, ["#######......", "#######......", "#######......", "#############", "#############", "#############", "#############", "#############", "#############"])
+    tiles(s, "bricks2", 223.0, 6.0, ["#" * 7] * 3 + ["#" * 20] * 6)
     s.jar(224.0, 6.0, 5, 2); s.foe("bulb", 227.6, 6.0)
     s.foe("cinder", 232.6, 3.0, 2.0); s.jar(234.6, 3.0, 4)
     # the high way: a tower with planks, and the third gift
-    tiles(s, "bricks3", 236.0, 3.0, ["#######", "#######", "#######", "#######", "#######", "#######"])
     s.plank(238.2, 5.2, 2.6); s.plank(240.8, 7.6, 2.6); s.plank(238.2, 10.0, 2.6)
     tiles(s, "tower", 243.0, 9.6, ["####", "####", "####", "####", "####", "####", "####", "####", "####", "####", "####", "####"])
     s.gift("gift-updraft", 245.0, 11.4, "updraft", "Updraft", "Leap again in the air")
@@ -404,7 +402,7 @@ def kiln(s):
     tiles(s, "bricks4", 257.0, 7.4, ["#####", "#####", "#####", "#####", "#####", "#####", "#####", "#####", "#####"])
     s.jar(258.0, 7.4, 6, 2)
     s.thorns(k, 266.4, 0.4, 9.0)
-    s.add("fire2", (266.4, 0.75, 0.3), Sprite=dict(image="fx/lava", wide=11.0, tall=3.0, tiled=True, dots=100.0, pivot_y=1.0, lit=0.0, shine=0.5, haze=0.0, order=2, look="flowing", values=[0.02, 0.0, 0.012]))
+    s.add("fire2", (266.4, 0.75, 0.3), Sprite=dict(image="fx/lava", wide=11.0, tall=3.0, tiled=True, dots=100.0, pivot_y=1.0, lit=0.0, shine=0.0, haze=0.0, order=2, look="flowing", values=[0.012, 0.0, 0.0]))
     s.add("firelight", (266.4, 1.4, -0.6), Light=dict(color=[1.0, 0.42, 0.12], power=46.0, reach=9.0))
     s.add("shimmer", (266.4, 3.8, -0.3), Sprite=dict(wide=9.4, tall=7.0, warp=0.05, order=40))
     s.add("sparks", (266.4, 0.8, 0.1), Particles=dict(rate=20.0, life=2.6, speed=2.6, vary=0.7, spread=24.0, radius=4.0, pull=[0.2, 0.7, 0.0], size=0.045, color=[1.0, 0.5, 0.16], glow=4.0))
@@ -422,8 +420,8 @@ def kiln(s):
         x = 191 + n * 7.4 + r.uniform(-2, 2)
         if n % 2 == 0:
             s.add("hang", (x, 22.4, 3.4 + r.uniform(0, 3)), Sprite=dict(image=f"back/{k}_hang", dots=r.uniform(56, 72), pivot_y=1.0, order=-10))
-        if n % 3 == 0:
-            s.near(k, x + 2, 14.2, mirror=bool(n % 2))
+        if n % 5 == 2:
+            s.near(k, x + 2, 15.2, mirror=bool(n % 2))
         s.motes(k, x, 8.0)
     for x, y in [(196.6, 15.6), (229.6, 16.2), (249.6, 16.8), (275.4, 16.6)]:
         s.add("chain", (x, y, 0.35), Sprite=dict(wide=0.05, tall=4.4, pivot_y=1.0, color=[0.08, 0.05, 0.06], lit=0.3, order=-3))
@@ -441,12 +439,18 @@ def hall(s):
         s.back("dawn", "dawn-tree", (x, 1.0 - z * 0.1, z), image=f"back/root_trunk{1 + m}", dots=62.0 / sz, pivot_y=0.0, mirror=bool(m), color=[1.0, 0.86, 0.72])
     for x, z, w in [(334, 16, 30), (350, 14, 34), (366, 18, 30)]:
         s.back("dawn", "dawn-mist", (x, 6.5, z), image="fx/fog", wide=float(w), color=[1.0, 0.82, 0.62], alpha=0.5, lit=0.0, haze=0.0)
+    for n, x in enumerate(range(328, 368, 5)):
+        s.back("dawn", "dawn-dusk", (x, 8.3 + 0.075 * (x - 328), 1.6 + 0.3 * (n % 2)), image="fx/fog", wide=15.0, tall=6.4, color=[0.30, 0.22, 0.42], alpha=0.8, lit=0.0, haze=0.0, order=-3)
+    for n, x in enumerate([331, 348, 361]):
+        s.back("dawn", "dawn-bank", (x, 2.4 + 0.09 * (x - 329), 4.4), image="back/root_crag", dots=110.0, pivot_y=0.0, color=[0.44, 0.38, 0.52], lit=0.6, haze=0.8, mirror=bool(n % 2))
     for x, z, a in [(331, 5, 0.5), (338, 9, 0.6), (345, 4, 0.5), (353, 8, 0.6), (361, 5, 0.5)]:
         s.back("dawn", "dawn-ray", (x, 22, z), image="fx/ray", wide=7.0, tall=18.0, pivot_y=1.0, color=[1.0, 0.86, 0.56], alpha=a, add=1.0, lit=0.0, haze=0.0)
     s.frame(281.5, 299.0, 3.4, 20.0)
     s.frame(299.0, 326.0, 5.6, 21.0, 15.0)
     s.frame(326.0, 362.0, 3.4, 20.0)
-    s.ground("hallfloor", "root", [(284.8, 7.35), (290, 7.4), (298, 7.4), (312, 7.4), (327, 7.4), (334, 7.45), (342, 8.0), (350, 8.6), (358, 9.0), (372, 9.4)], deep=12, grows=False)
+    s.ground("hallfloor", "root", [(284.4, 7.0), (285.6, 7.38), (290, 7.4), (298, 7.4), (312, 7.4), (327, 7.4), (334, 7.45), (342, 8.0), (350, 8.6), (358, 9.0), (372, 9.4)], deep=12, grows=False, z=-0.005)
+    for n, (x, y, d) in enumerate([(284.9, 3.9, 215.0), (285.5, 1.4, 190.0), (284.5, -0.9, 200.0)]):
+        s.add("rubble", (x, y, -0.02 - 0.01 * n), Sprite=dict(image="back/root_crag", dots=d, pivot_y=0.0, mirror=bool(n % 2), order=1))
     s.ground("morning", "root", [(328.2, 7.44), (334, 7.47), (342, 8.02), (350, 8.62), (358, 9.02), (371, 9.4)], deep=2, solid=False, order=1)
     s.perch("rest-hall", 291.0, 7.4, k)
     for x, y in [(333, 9.6), (338, 10.2), (341, 9.4), (348, 11.0), (351, 10.2), (356, 11.4)]:
@@ -457,13 +461,13 @@ def hall(s):
     s.add("snuffer", (318.0, 7.4, 0.12), Puppet=dict(puppet="boss/snuffer", lit=0.95, shine=1.5, order=1), Animator=dict(moves="boss/snuffer"), Tyrant=dict(left=-17.4, right=6.4, gates="gate-in"))
     s.add("gloom", (318.0, 12.0, -1.2), Light=dict(color=[0.72, 0.4, 1.0], power=0.1, reach=11.0))
     for x in (303.4, 308.4, 316.6, 321.6):
-        s.add("pillar", (x, 6.4, 2.2), Sprite=dict(image="back/drown_trunk2", dots=104.0, pivot_y=0.0, color=[0.62, 0.56, 0.8], order=-10))
+        s.add("pillar", (x, 6.4 - (x % 3) * 0.9, 2.2), Sprite=dict(image="back/drown_trunk%d" % (1 + int(x) % 2), dots=104.0 - (x % 2) * 9, pivot_y=0.0, color=[0.62, 0.56, 0.8], mirror=int(x * 10) % 4 < 2, order=-10))
     for x in (287.0, 295.0, 305.8, 312.5, 319.2):
         s.add("chain", (x, 17.4, 0.35), Sprite=dict(wide=0.05, tall=3.2, pivot_y=1.0, color=[0.06, 0.05, 0.1], lit=0.3, order=-3))
         s.lantern(x, 14.4, power=11.0)
     # the morning, past the arena
     s.add("greatlight", (346.0, 13.4, -2.4), Light=dict(color=[1.0, 0.78, 0.5], power=60.0, reach=22.0))
-    for x, y, what, size in [(331.0, 7.4, "bloom1", 1.0), (335.4, 7.55, "shroom1", 1.2), (339.0, 7.8, "bloom2", 1.1), (343.0, 8.1, "bloom1", 1.2), (349.4, 8.55, "shroom1", 1.3), (353.0, 8.75, "bloom1", 1.2), (287.4, 7.4, "shroom2", 1.2)]:
+    for x, y, what, size in [(331.0, 7.4, "bloom1", 1.0), (339.0, 7.8, "bloom2", 1.1), (343.0, 8.1, "bloom1", 1.2), (350.6, 8.6, "shroom1", 1.0), (353.0, 8.75, "bloom1", 1.2), (287.4, 7.4, "shroom2", 1.2)]:
         s.plant("root", x, y, what, size)
     for n in range(10):
         s.motes(k, 286 + n * 7.4, 11.0)

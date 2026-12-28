@@ -23,7 +23,7 @@ at = [2, 14]
 [[bone]]
 name = "fire"
 parent = "head"
-at = [2, 156]
+at = [2, 137]
 
 [[bone]]
 name = "cape1"
@@ -109,14 +109,14 @@ size = [0.72, 0.7]
 name = "head"
 bone = "head"
 image = "hero/head"
-at = [0, -10]
+at = [0, -30]
 pivot = [0.47, 0.0]
 
 [[part]]
 name = "lids"
 bone = "head"
 image = ""
-at = [0, -10]
+at = [0, -30]
 pivot = [0.47, 0.0]
 
 [[box]]
@@ -214,6 +214,7 @@ turn.cape1 = [0, -30, 0.25, -38]
 turn.cape2 = [0, -46, 0.25, -36]
 turn.cape3 = [0, -36, 0.25, -50]
 size.root = [0, 0.95, 1.05]
+show.lids = [0.0, "hero/wide"]
 
 [[clip]]
 name = "land"
@@ -243,6 +244,7 @@ turn.cape1 = [0, -20]
 turn.cape2 = [0, -8, 0.15, -16]
 turn.cape3 = [0, 6, 0.15, -10]
 size.root = [0, 1.32, 0.8, 0.12, 1.2, 0.88, 0.3, 1, 1]
+show.lids = [0.0, "hero/set"]
 
 [[clip]]
 name = "strike_a"
@@ -258,6 +260,7 @@ turn.leg_l = [0, 0, 0.05, 34, 0.28, 6]
 turn.leg_r = [0, 0, 0.05, -32, 0.28, -4]
 turn.cape1 = [0, 8, 0.06, -28, 0.28, -6]
 turn.cape2 = [0, 6, 0.06, -30, 0.28, -6]
+show.lids = [0.0, "hero/set"]
 
 [[clip]]
 name = "strike_b"
@@ -273,6 +276,7 @@ turn.leg_l = [0, 24, 0.05, 30, 0.28, 0]
 turn.leg_r = [0, -24, 0.05, -28, 0.28, 0]
 turn.cape1 = [0, -20, 0.06, 14, 0.28, 0]
 turn.cape2 = [0, -16, 0.06, 20, 0.28, 0]
+show.lids = [0.0, "hero/set"]
 
 [[clip]]
 name = "strike_up"
@@ -285,6 +289,7 @@ turn.arm = [0, 70, 0.05, 158, 0.1, 196, 0.28, 60]
 turn.needle = [0, -40, 0.05, 8, 0.1, 40, 0.28, 50]
 turn.cape1 = [0, 0, 0.08, -10, 0.28, 0]
 size.root = [0, 1.06, 0.92, 0.06, 0.92, 1.1, 0.28, 1, 1]
+show.lids = [0.0, "hero/set"]
 
 [[clip]]
 name = "strike_down"
@@ -299,6 +304,7 @@ turn.leg_l = [0, 40, 0.3, 26]
 turn.leg_r = [0, 30, 0.3, -10]
 turn.cape1 = [0, -40, 0.3, -20]
 turn.cape2 = [0, -40, 0.3, -20]
+show.lids = [0.0, "hero/set"]
 
 [[clip]]
 name = "cling"
@@ -311,6 +317,7 @@ turn.arm = [0, 150]
 turn.needle = [0, 100]
 turn.cape1 = [0, -10, 0.5, -14]
 turn.cape2 = [0, -14, 0.5, -20]
+show.lids = [0.0, "hero/set"]
 
 [[clip]]
 name = "hurt"
@@ -326,6 +333,7 @@ turn.needle = [0, 60]
 turn.cape1 = [0, 40, 0.36, 0]
 turn.cape2 = [0, 40, 0.36, 0]
 size.root = [0, 0.8, 1.15, 0.1, 1.1, 0.92, 0.36, 1, 1]
+show.lids = [0.0, "hero/hurt"]
 
 [[clip]]
 name = "sit"
@@ -340,7 +348,7 @@ turn.needle = [0, 118]
 turn.cape1 = [0, 10]
 turn.cape2 = [0, 24]
 move.hips = [0, 0, -42, 1.5, 0, -44]
-show.lids = [0.0, "", 1.9, "hero/blink", 2.02, ""]
+show.lids = [0.0, "hero/calm"]
 
 [[clip]]
 name = "heal"
@@ -355,6 +363,7 @@ turn.needle = [0, 58]
 turn.cape1 = [0, 10, 0.4, 18]
 turn.cape2 = [0, 24, 0.4, 34]
 move.hips = [0, 0, -26, 0.4, 0, -30]
+show.lids = [0.0, "hero/calm"]
 
 [[clip]]
 name = "swim"

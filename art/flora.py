@@ -99,7 +99,7 @@ def bloom(kind, name, seed, w=120, h=210, heads=3):
 def mushroom(kind, name, seed, w=260, h=240, caps=3):
     k = KINDS[kind]
     a_, b_ = [hexc(c) for c in FLOWER[kind]]
-    cap = [hexc(k["moss"][0]) * 0.8, mix(hexc(k["moss"][1]), a_, 0.25), mix(hexc(k["moss"][2]), a_, 0.5), a_, b_]
+    cap = [mix(hexc(k["moss"][1]), a_, 0.30), mix(hexc(k["moss"][1]), a_, 0.45), mix(hexc(k["moss"][2]), a_, 0.62), a_, b_]
     stem = [hexc(k["rock"][1]), hexc(k["rock"][3]), mix(hexc(k["rock"][4]), b_, 0.45), b_]
     r = rng(seed)
     span, w, h, tall_ = w, int(w * 1.6), int(h * 1.12), h
@@ -114,8 +114,11 @@ def mushroom(kind, name, seed, w=260, h=240, caps=3):
         under = curve([(cx - wide * 0.46, cy + 4), (cx, cy + wide * 0.13), (cx + wide * 0.46, cy + 4), (cx, cy - 6)])
         m = s.solid(under, [mix(a_, [0, 0, 0], 0.5), a_, b_], round_=8, seed=seed + 9, brush=1)
         s.glow = np.maximum(s.glow, m * 0.9)
+        for q in range(9):
+            g = (q - 4) / 4
+            strokes(s, [stroke([(cx + g * wide * 0.10, cy + wide * 0.10 * (1 - g * g)), (cx + g * wide * 0.42, cy + 3)], 2.4, (1, 0.5))], [mix(a_, [0, 0, 0], 0.35)], 3)
         top = curve([(cx - wide * 0.52, cy + 5), (cx - wide * 0.4, cy - wide * 0.2), (cx, cy - wide * 0.40), (cx + wide * 0.4, cy - wide * 0.2), (cx + wide * 0.52, cy + 5), (cx, cy - wide * 0.02)])
-        s.solid(top, cap, round_=wide * 0.3, seed=seed + 20 + n, brush=3, up=0.55, tone=0.10)
+        s.solid(top, cap, round_=wide * 0.3, seed=seed + 20 + n, brush=1, up=0.55, tone=0.12)
         for q in range(7):
             px, py = cx + r.uniform(-0.38, 0.38) * wide, cy - r.uniform(0.17, 0.33) * wide
             rr = r.uniform(2.5, 6.5)

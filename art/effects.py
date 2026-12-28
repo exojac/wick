@@ -22,6 +22,9 @@ FX = {
     "slam": dict(rate=0.0, burst=46, life=0.8, speed=9.0, vary=0.7, spread=80.0, drag=4.0, pull=[0.0, -6.0, 0.0], size=0.24, sizes=[0.6, 1.0, 1.2], color=[0.42, 0.34, 0.52], alpha=0.5),
     "omen": dict(rate=0.0, burst=1, life=0.5, speed=2.6, vary=0.6, spread=6.0, radius=0.25, size=0.05, sizes=[1.0, 0.8, 0.0], color=[0.85, 0.45, 1.0], glow=3.0, stretch=0.04),
     "clang": dict(rate=0.0, burst=14, life=0.24, speed=8.0, vary=0.8, spread=60.0, drag=4.0, size=0.04, sizes=[1.0, 0.2], color=[0.9, 0.96, 1.0], glow=5.0, stretch=0.04),
+    "chunks": dict(rate=0.0, burst=11, life=0.8, speed=6.4, vary=0.5, spread=110.0, pull=[0.0, -19.0, 0.0], size=0.17, sizes=[1.0, 1.0, 0.7, 0.2], spin=10.0, color=[0.16, 0.12, 0.22], material="shard"),
+    "embers": dict(rate=0.0, burst=18, life=0.75, speed=7.0, vary=0.8, spread=180.0, drag=3.4, pull=[0.0, 2.0, 0.0], size=0.07, sizes=[1.0, 0.7, 0.0], color=[1.0, 0.62, 0.28], glow=5.0, stretch=0.04),
+    "star": dict(rate=0.0, burst=1, life=0.10, speed=0.0, vary=0.0, spread=0.0, size=1.15, sizes=[0.7, 1.2, 0.1], color=[1.0, 0.93, 0.78], glow=4.5),
     "kicked": dict(rate=0.0, burst=3, life=0.6, speed=3.4, vary=0.8, spread=55.0, pull=[0.0, -9.0, 0.0], drag=1.4, size=0.09, sizes=[1.0, 0.8, 0.2], color=[0.46, 0.34, 0.6], alpha=0.8),
     "dawn": dict(rate=0.0, burst=150, life=2.4, speed=7.0, vary=0.9, spread=180.0, drag=1.7, pull=[0.0, 1.2, 0.0], size=0.09, sizes=[1.0, 0.9, 0.0], color=[1.0, 0.8, 0.42], glow=5.0),
 }

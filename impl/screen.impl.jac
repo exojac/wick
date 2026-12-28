@@ -18,12 +18,12 @@ impl Screen.draw(panel: Panel, near: str, ask: bool, boss: float, begun: float) 
     }
     self.fresh += 1.0 / 60.0;
     panel.picture(
-        "fx/glow",
-        -230.0 * s,
-        -190.0 * s,
-        760.0 * s,
-        440.0 * s,
-        tone(0x03050aff, seen * 0.85),
+        "ui/shade",
+        -0.1 * panel.width,
+        0.0,
+        1.2 * panel.width,
+        170.0 * s,
+        tone(0x08060eff, seen * 0.62),
     );
     pop = max(0.0, 1.0 - self.since * 3.2);
     (x0, y0) = (34.0 * s, 26.0 * s);
@@ -111,7 +111,7 @@ impl Screen.draw(panel: Panel, near: str, ask: bool, boss: float, begun: float) 
 
 impl Screen._words(panel: Panel, s: float, said: str) {
     (w, h) = panel.measure(said, 24.0 * s);
-    (x, y) = (panel.width / 2.0, panel.height * 0.80);
+    (x, y) = (panel.width / 2.0, panel.height * 0.90);
     panel.box(
         x - w / 2.0 - 28.0 * s,
         y - 13.0 * s,
@@ -131,15 +131,13 @@ impl Screen._title(panel: Panel, s: float) {
     a = min(1.0, tale.shown * 1.1) * min(1.0, max(0.0, (3.6 - tale.shown) * 0.9));
     (x, y) = (panel.width / 2.0, 34.0 * s);
     (w, _) = panel.measure(tale.title, 46.0 * s);
-    (under, _) = panel.measure(tale.under, 22.0 * s) if tale.under else (0.0, 0.0);
-    wide = max(w, under) * 1.5 + 420.0 * s;
     panel.picture(
-        "fx/glow",
-        x - wide * 0.7,
-        y - 190.0 * s,
-        wide * 1.4,
-        470.0 * s,
-        tone(0x04060cff, a * 0.97),
+        "ui/shade",
+        -0.1 * panel.width,
+        0.0,
+        1.2 * panel.width,
+        250.0 * s,
+        tone(0x0c0818ff, a * 0.9),
     );
     panel.text(tale.title, x, y, 46.0 * s, tone(0xfff3dcff, a), "center");
     line = (w * 0.5 + 34.0 * s) * min(1.0, tale.shown * 0.9);
@@ -153,7 +151,7 @@ impl Screen._title(panel: Panel, s: float) {
     );
     if tale.under {
         panel.text(
-            tale.under, x, y + 67.0 * s, 22.0 * s, tone(0xe6d8c4ff, a), "center"
+            tale.under, x, y + 66.0 * s, 25.0 * s, tone(0xe6d8c4ff, a), "center"
         );
     }
 }

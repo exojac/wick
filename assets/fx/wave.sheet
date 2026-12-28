@@ -1,6 +1,6 @@
 format = 1
 cells = [8, 1]
-dots = 140
+dots = 100
 pivot = [0.72, 0.04]
 
 [[clip]]

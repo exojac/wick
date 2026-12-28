@@ -154,8 +154,7 @@ impl Foes._die(stage: Stage, one: Grunt) {
     one.dead = 0.001;
     (x, y) = one.at;
     up = SIZES[one.kind][2] + 0.3;
-    stage.puff(stage.effect("fx/soot"), (x, y + up, -0.1));
-    stage.puff(stage.effect("fx/wisp"), (x, y + up, -0.1));
+    stage.halt(0.09);
     stage.sound("sfx/snuff", (x, y, 0.0), 0.6, 8.0);
     stage.ripple((x, y + up, 0.0), 2.4, 0.0884, 0.4);
     self.strew(stage, (x, y + up), WORTH[one.kind]);
@@ -385,16 +384,24 @@ impl Foes.tick(stage: Stage) {
         one.flash = max(0.0, one.flash - STEP);
         if one.dead > 0.0 {
             one.dead += STEP;
-            if one.dead > 0.75 {
-                stage.hide(one.id);
+            (x, y) = one.at;
+            swell = 1.0 + 0.22 * min(1.0, one.dead / 0.07);
+            if one.dead > 0.09 {
+                if one.id not in stage.hidden {
+                    stage.hide(one.id);
+                    up = SIZES[one.kind][2] + 0.3;
+                    for name in ["fx/chunks", "fx/soot", "fx/wisp", "fx/embers"] {
+                        stage.puff(stage.effect(name), (x, y + up, -0.1));
+                    }
+                }
             } else {
-                stage.dye(
+                stage.place(
                     one.id,
-                    Dye(
-                        look=stage.painter.look("burnt"),
-                        values=(one.dead / 0.7, 0.0, 0.0, 0.0),
-                    ),
+                    (x, y, 0.04),
+                    (0.0 if one.way > 0.0 else 180.0, 0.0, 0.0),
+                    (swell, 2.0 - swell, 1.0),
                 );
+                stage.dye(one.id, Dye(wash=(1.0, 0.95, 0.88), washed=1.0));
             }
             continue;
         }

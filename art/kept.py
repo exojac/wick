@@ -88,24 +88,30 @@ def psd():
         for a, b in zip(o, o[1:]):
             frame_.solid(stroke([a, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), b], wd, (1, 1)), gold, round_=wd / 2, brush=1, rough=0.1, tone=-0.08)
     figures = Sheet(w, h)
-    for k in range(6):
-        x = 170 + k * 112
-        s_ = 1 - 0.10 * abs(k - 2.5)
-        figures.solid(curve([(x, 330 - 40 * s_), (x + 34 * s_, 400), (x + 50 * s_, 540), (x - 50 * s_, 540), (x - 34 * s_, 400)]), [pal[0], pal[1], pal[2]], round_=20, brush=2, rough=0.1, seed=k)
-        figures.solid(curve([(x + 24 * math.cos(q), 300 - 30 * s_ + 28 * math.sin(q)) for q in np.linspace(0, 6.28, 10)[:-1]]), [pal[2], pal[3], pal[4]], round_=16, brush=1, rough=0)
+    crowd = [(150, 0.98, 1), (262, 0.76, 1), (384, 1.16, 1), (508, 0.88, 0), (622, 1.05, 1), (748, 0.66, 1)]
+    for k, (x, s_, lit) in enumerate(crowd):
+        head = 540 - 236 * s_
+        lean = 10 * math.sin(k * 2.1)
+        figures.solid(curve([(x + lean, head + 8), (x + lean + 32 * s_, head + 74 * s_), (x + 54 * s_, 540), (x - 54 * s_, 540), (x + lean - 32 * s_, head + 74 * s_)]), [pal[0], pal[1], pal[2]], round_=20, brush=2, rough=0.1, seed=k)
+        figures.solid(curve([(x + lean + 26 * s_ * math.cos(q), head + 30 * s_ * math.sin(q)) for q in np.linspace(0, 6.28, 10)[:-1]]), [pal[2], pal[3], pal[4]] if lit else [pal[0], pal[1], pal[2]], round_=16, brush=1, rough=0)
+        for d in (-1, 1):
+            figures.lay(fill(h, w, curve([(x + lean + d * 9 * s_ + 4 * math.cos(q), head + 3 + 7 * s_ * math.sin(q)) for q in np.linspace(0, 6.28, 8)[:-1]])), pal[0])
+    for (x, s_, lit), (x2, s2, _) in zip(crowd, crowd[1:]):
+        y, y2 = 540 - 120 * s_, 540 - 120 * s2
+        strokes(figures, [stroke([(x + 24 * s_, y), ((x + x2) / 2, max(y, y2) + 30), (x2 - 24 * s2, y2)], 7, (1, 1))], [gold[1]], 6)
     flames = Sheet(w, h)
-    for k in range(6):
-        x = 170 + k * 112
-        s_ = 1 - 0.10 * abs(k - 2.5)
-        y = 262 - 30 * s_
-        flames.solid(curve([(x, y - 74), (x + 20, y - 22), (x + 15, y + 6), (x - 15, y + 6), (x - 20, y - 22)]), [hexc(c) for c in ("#c8480c", "#ff9a34", "#ffd878", "#fffbe0")], round_=14, brush=1, rough=0)
+    for k, (x, s_, lit) in enumerate(crowd):
+        if lit:
+            x += 10 * math.sin(k * 2.1)
+            y = 540 - 236 * s_ - 30 * s_
+            flames.solid(curve([(x + 5, y - 74 * s_), (x + 20 * s_, y - 22 * s_), (x + 15 * s_, y + 6), (x - 15 * s_, y + 6), (x - 20 * s_, y - 22 * s_)]), [hexc(c) for c in ("#c8480c", "#ff9a34", "#ffd878", "#fffbe0")], round_=14, brush=1, rough=0)
     light = Sheet(w, h)
     yy, xx = np.mgrid[0:h, 0:w]
     g = np.zeros((h, w))
-    for k in range(6):
-        g += np.exp(-(((xx - 170 - k * 112) / 80) ** 2 + ((yy - 210) / 80) ** 2))
+    for x, s_, lit in crowd:
+        g += lit * np.exp(-(((xx - x) / (60 * s_)) ** 2 + ((yy - 540 + 290 * s_) / (64 * s_)) ** 2))
     light.rgb[:] = hexc("#ffb050")
-    light.a = np.clip(g * 0.5, 0, 0.8)
+    light.a = np.clip(g * 0.26, 0, 0.4)
     layers = [("Slab", slab, 255, b"norm"), ("Frame", frame_, 255, b"norm"), ("Carriers", figures, 235, b"norm"), ("Flames", flames, 255, b"norm"), ("Glow", light, 200, b"scrn")]
     recs, chans = b"", b""
     for (name, s, op, blend) in layers:
