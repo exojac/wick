@@ -47,7 +47,7 @@ def island(kind, name, seed, w, h):
         y = top + 16 * max(0, 0.10 - edge) / 0.10
         cx = min(max(cx, x0 + wide * 0.3), x1 - wide * 0.3)
         pts = [(cx - wide * 0.6, y + 10), (cx - wide * 0.3, y - 9), (cx + wide * 0.1, y - 12), (cx + wide * 0.6, y + 8), (cx + wide * 0.42, y + drop * 0.45), (cx + wide * 0.14, y + drop), (cx - wide * 0.1, y + drop * 0.7), (cx - wide * 0.4, y + drop * 0.5)]
-        s.solid(curve(pts), moss, round_=16, seed=int(r.integers(1e6)), brush=2, up=0.95, ragged=5, grain=8, rough=0.6, tone=-0.04 + r.uniform(-0.05, 0.05))
+        s.solid(curve(pts), moss, stuff="moss", round_=16, seed=int(r.integers(1e6)), brush=2, up=0.95, ragged=5, grain=8, rough=0.6, tone=-0.04 + r.uniform(-0.05, 0.05))
     outs, cols = [], []
     for q in range(int(w / 5)):
         x = r.uniform(x0 + 6, x1 - 6)
@@ -277,9 +277,9 @@ def stacks():
     for x, tall, wide, k in rows:
         top = h - tall
         if k % 3 == 1:
-            s.solid(np.array([(x - wide * 0.36, top), (x + wide * 0.36, top), (x + wide * 0.36, h + 8), (x - wide * 0.36, h + 8)], float), iron, light=(-0.8, -0.3), round_=wide * 0.34, grain=40, rough=0.08, seed=k, brush=2, up=0.1)
+            s.solid(np.array([(x - wide * 0.36, top), (x + wide * 0.36, top), (x + wide * 0.36, h + 8), (x - wide * 0.36, h + 8)], float), iron, stuff="metal", light=(-0.8, -0.3), round_=wide * 0.34, grain=40, rough=0.08, seed=k, brush=2, up=0.1)
             for y in range(int(top) + 30, h, 120):
-                s.solid(np.array([(x - wide * 0.42, y), (x + wide * 0.42, y), (x + wide * 0.42, y + 18), (x - wide * 0.42, y + 18)], float), iron, light=(-0.7, -0.6), round_=9, brush=1, rough=0, tone=0.07)
+                s.solid(np.array([(x - wide * 0.42, y), (x + wide * 0.42, y), (x + wide * 0.42, y + 18), (x - wide * 0.42, y + 18)], float), iron, stuff="metal", light=(-0.7, -0.6), round_=9, brush=1, rough=0, tone=0.07)
         else:
             s.solid(np.array([(x - wide * 0.44, top), (x + wide * 0.44, top), (x + wide * 0.56, h + 8), (x - wide * 0.56, h + 8)], float), pal, light=(-0.8, -0.3), round_=wide * 0.36, grain=30, rough=0.12, seed=k, brush=2, up=0.12)
             for j, y in enumerate(range(int(top) + 34, h, 26)):
@@ -415,14 +415,14 @@ def relics():
         done(s, 4)
     iron = [hexc(c) for c in ("#0d090c", "#241a1e", "#43333a", "#745a5a", "#b08e7c")]
     s = Sheet(210, 170)
-    s.solid(np.array([(8, 160), (8, 60), (40, 16), (170, 16), (202, 60), (202, 160)], float), iron, round_=13, brush=2, rough=0.1, seed=3)
+    s.solid(np.array([(8, 160), (8, 60), (40, 16), (170, 16), (202, 60), (202, 160)], float), iron, stuff="metal", round_=13, brush=2, rough=0.1, seed=3)
     mouth = np.array([(26, 146), (26, 66), (50, 34), (160, 34), (184, 66), (184, 146)], float)
     m = fill(s.h, s.w, mouth)
     yy = np.arange(s.h)[:, None] / s.h * np.ones((s.h, s.w))
     s.lay(m, ramp(np.clip(yy * 1.25 - 0.15, 0, 1), [hexc("#2a0a08"), hexc("#a8300c"), hexc("#ff7a22"), hexc("#ffce74")]), 2.0)
     s.glow = m * np.clip(yy * 1.1, 0, 1)
     for k in range(5):
-        s.solid(np.array([(44 + k * 28, 30), (53 + k * 28, 30), (53 + k * 28, 150), (44 + k * 28, 150)], float), iron, round_=4, brush=0, rough=0)
+        s.solid(np.array([(44 + k * 28, 30), (53 + k * 28, 30), (53 + k * 28, 150), (44 + k * 28, 150)], float), iron, stuff="metal", round_=4, brush=0, rough=0)
     s.save("props/vent", glow=True)
 
 

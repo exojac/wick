@@ -90,7 +90,7 @@ def brim(kind, seed, w=1536, h=224):
             cx += turn * w
             y = top + lift
             pts = [(cx - wide * 0.62, y + 9), (cx - wide * 0.3, y - 11), (cx + wide * 0.1, y - 14), (cx + wide * 0.62, y + 6), (cx + wide * 0.44, y + drop * 0.45), (cx + wide * 0.16, y + drop), (cx - wide * 0.1, y + drop * 0.72), (cx - wide * 0.4, y + drop * 0.5)]
-            s.solid(curve(pts), moss, round_=17, seed=int(rr.integers(1e6)), brush=2, up=0.95, ragged=5, grain=8, rough=0.6, tone=-0.05 + rr.uniform(-0.05, 0.05))
+            s.solid(curve(pts), moss, stuff="moss", round_=17, seed=int(rr.integers(1e6)), brush=2, up=0.95, ragged=5, grain=8, rough=0.6, tone=-0.05 + rr.uniform(-0.05, 0.05))
     # blades along the edge
     rr = rng(seed + 13)
     for q in range(int(w / 5.2)):

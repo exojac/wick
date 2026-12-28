@@ -11,7 +11,7 @@ FAR = {
 
 
 def strand(s, pts, width, pal, seed, tone=0.0, taper=(1, 0.5), rough=0.5, brush=4):
-    s.solid(stroke(pts, width, taper, 14), pal, round_=max(6, width * 0.42), grain=44, rough=rough * 0.5, seed=seed, brush=brush, up=0.05, tone=tone, light=(-0.7, -0.35))
+    s.solid(stroke(pts, width, taper, 14), pal, stuff="bark", path=curve(pts, False, 14), round_=max(6, width * 0.42), grain=44, rough=rough * 0.5, seed=seed, brush=brush, up=0.05, tone=tone, light=(-0.7, -0.35))
 
 
 def trunk(kind, name, seed, w=640, h=1500, strands=7, hollow=False):
@@ -33,7 +33,7 @@ def trunk(kind, name, seed, w=640, h=1500, strands=7, hollow=False):
                 u = r.uniform(0.38, 0.88)
                 (bx, by) = line[int(u * (len(line) - 1))]
                 twig(bx, by, sd if r.random() < 0.75 else -sd, long * (1.05 - u) * r.uniform(0.6, 1.0), thick * (1.0 - u) * 0.9, deep - 1, rise * r.choice([-0.5, 0.9, 1.4]))
-        s.solid(stroke(limb, thick, (1, 0.04), 14), pal, round_=max(3, thick * 0.42), grain=26, rough=0.3, seed=int(r.integers(1e6)), brush=3, up=0.4, tone=-0.02, light=(-0.5, -0.8))
+        s.solid(stroke(limb, thick, (1, 0.04), 14), pal, stuff="bark", path=curve(limb, False, 14), round_=max(3, thick * 0.42), grain=26, rough=0.3, seed=int(r.integers(1e6)), brush=3, up=0.4, tone=-0.02, light=(-0.5, -0.8))
     for n in range(6):
         y = (0.08 + 0.13 * n + r.uniform(-0.03, 0.03)) * h
         twig(core(y), y, -1 if n % 2 else 1, r.uniform(200, 330), r.uniform(34, 58), 2, r.uniform(0.2, 0.9))
@@ -69,7 +69,7 @@ def trunk(kind, name, seed, w=640, h=1500, strands=7, hollow=False):
             if not (0 <= int(y) < h and 0 <= int(x) < s.w) or s.a[int(y), int(x)] < 0.9:
                 continue
             t, ww = r.uniform(24, 96), r.uniform(16, 40)
-            s.solid(curve([(x - ww, y), (x, y - 14), (x + ww, y), (x + ww * 0.7, y + t * 0.5), (x + r.normal() * 5, y + t), (x - ww * 0.8, y + t * 0.45)]), moss, round_=11, seed=seed + 160 + c * 20 + n, ragged=6, brush=2, tone=-0.16, up=0.8)
+            s.solid(curve([(x - ww, y), (x, y - 14), (x + ww, y), (x + ww * 0.7, y + t * 0.5), (x + r.normal() * 5, y + t), (x - ww * 0.8, y + t * 0.45)]), moss, stuff="moss", round_=11, seed=seed + 160 + c * 20 + n, ragged=6, brush=2, tone=-0.16, up=0.8)
     s.a = np.minimum(s.a, 1)
     s.light_rim(pal[4], 0.55, (-1, -0.2), 5)
     parts, count = nd.label(s.a > 0.05)
@@ -95,7 +95,7 @@ def arch(kind, name, seed, w=1400, h=900, broken=False):
         y += 6
         if broken and 0.42 * w < x < 0.88 * w:
             continue
-        s.solid(curve([(x - r.uniform(34, 80), y + 8), (x - 20, y - 14), (x + r.uniform(28, 70), y), (x + 24, y + r.uniform(20, 60)), (x - 14, y + r.uniform(14, 44))]), moss, round_=13, seed=seed + 40 + n, ragged=6, brush=2, tone=-0.02, up=0.8)
+        s.solid(curve([(x - r.uniform(34, 80), y + 8), (x - 20, y - 14), (x + r.uniform(28, 70), y), (x + 24, y + r.uniform(20, 60)), (x - 14, y + r.uniform(14, 44))]), moss, stuff="moss", round_=13, seed=seed + 40 + n, ragged=6, brush=2, tone=-0.02, up=0.8)
     for n in range(0 if broken else 12):
         x = r.uniform(0.2, 0.8) * w
         t = r.uniform(80, 300)
@@ -145,7 +145,7 @@ def crag(kind, name, seed, w=1200, h=760):
         s.solid(curve(pts, steps=5), pal, round_=34, grain=40, rough=0.8, seed=seed + n, brush=6, up=0.45, tone=-0.1 + r.uniform(-0.07, 0.05))
         if kind == "kiln":
             continue
-        s.solid(curve([(x - wide * 0.42, h - tall * 0.9), (x, h - tall * 1.02), (x + wide * 0.44, h - tall * 0.87), (x + wide * 0.2, h - tall * 0.78), (x - wide * 0.12, h - tall * 0.8)]), moss, round_=14, ragged=7, seed=seed + 50 + n, brush=3, tone=-0.1, up=0.8)
+        s.solid(curve([(x - wide * 0.42, h - tall * 0.9), (x, h - tall * 1.02), (x + wide * 0.44, h - tall * 0.87), (x + wide * 0.2, h - tall * 0.78), (x - wide * 0.12, h - tall * 0.8)]), moss, stuff="moss", round_=14, ragged=7, seed=seed + 50 + n, brush=3, tone=-0.1, up=0.8)
     faded(s)
     s.save(f"back/{name}")
 
@@ -168,11 +168,11 @@ def stump(name, seed, w=900, h=640):
         strokes(s, [stroke([(x, y), (x + t * 18, y + 50), (x + t * 60, y + 105)], r.uniform(3, 8), (0.2, 0.2))], [pal[0] if n % 3 else pal[3]], 3)
     for n, (x, y, ww) in enumerate([(330, 330, 70), (352, 392, 92), (322, 452, 60), (572, 300, 64), (556, 366, 84)]):
         o = curve([(x - ww, y), (x - ww * 0.4, y - 20), (x + ww * 0.5, y - 18), (x + ww, y + 2), (x + ww * 0.3, y + 17), (x - ww * 0.5, y + 16)])
-        s.solid(o, shelf, round_=12, brush=2, rough=0.1, up=0.7, seed=n)
+        s.solid(o, shelf, stuff="flesh", round_=12, brush=2, rough=0.1, up=0.7, seed=n)
         s.glow = np.maximum(s.glow, fill(h, w, o) * 0.18)
     for n in range(12):
         x, y = w / 2 + r.uniform(-210, 210), h * r.uniform(0.60, 0.84)
-        s.solid(curve([(x - 40, y), (x, y - 18), (x + 44, y + 2), (x + 20, y + 34), (x - 24, y + 28)]), moss, round_=12, ragged=6, seed=seed + 40 + n, brush=2, up=0.8, tone=-0.1)
+        s.solid(curve([(x - 40, y), (x, y - 18), (x + 44, y + 2), (x + 20, y + 34), (x - 24, y + 28)]), moss, stuff="moss", round_=12, ragged=6, seed=seed + 40 + n, brush=2, up=0.8, tone=-0.1)
     faded(s)
     s.save(f"back/{name}", glow=True)
 
@@ -195,13 +195,13 @@ def statue(name, seed, kind="root", w=640, h=1100):
     s.solid(stroke([(400, 420), (500, 520), (470, 640)], 64, (1, 0.7)), pal, round_=26, seed=seed + 3, brush=3, tone=0.05)
     s.solid(stroke([(236, 420), (170, 540), (300, 640), (440, 650)], 60, (1, 0.7)), pal, round_=26, seed=seed + 4, brush=3, tone=0.02)
     iron = [hexc(c) for c in ("#0b0c12", "#1c1f2a", "#383c4a", "#6a6f80")]
-    s.solid(curve([(456, 660), (516, 690), (520, 800), (456, 826), (392, 800), (396, 690)]), iron, round_=20, brush=2, rough=0.1)
+    s.solid(curve([(456, 660), (516, 690), (520, 800), (456, 826), (392, 800), (396, 690)]), iron, stuff="metal", round_=20, brush=2, rough=0.1)
     for x in (418, 456, 494):
         s.lay(fill(h, w, np.array([(x - 12, 704), (x + 12, 704), (x + 12, 790), (x - 12, 790)], float)), iron[0] * 0.6)
     for a, b_, c in [((250, 420), (300, 560), (270, 760)), ((420, 700), (380, 860), (440, 1010)), ((372, 130), (352, 190), (376, 240))]:
         strokes(s, [stroke([a, b_, c], 9, (0.4, 0.3))], [pal[0] * 0.7], 2)
     for x, y, ww in [(320, 92, 70), (246, 120, 40), (182, 556, 46), (232, 404, 50), (420, 412, 56), (478, 590, 44), (150, 860, 54), (510, 850, 50)]:
-        s.solid(curve([(x - ww, y + 6), (x - ww * 0.3, y - 14), (x + ww * 0.6, y - 10), (x + ww, y + 8), (x + ww * 0.5, y + 34), (x + ww * 0.1, y + 62), (x - ww * 0.5, y + 28)]), moss, round_=13, ragged=6, seed=int(x + y), brush=2, up=0.8, tone=-0.06)
+        s.solid(curve([(x - ww, y + 6), (x - ww * 0.3, y - 14), (x + ww * 0.6, y - 10), (x + ww, y + 8), (x + ww * 0.5, y + 34), (x + ww * 0.1, y + 62), (x - ww * 0.5, y + 28)]), moss, stuff="moss", round_=13, ragged=6, seed=int(x + y), brush=2, up=0.8, tone=-0.06)
     faded(s)
     s.save(f"back/{name}")
 
@@ -214,8 +214,8 @@ def greatbell(name, seed, w=1100, h=820):
     t = -0.36
     def at(x, y):
         return (w * 0.5 + x * math.cos(t) - y * math.sin(t), h * 0.60 + x * math.sin(t) + y * math.cos(t))
-    s.solid(curve([at(*p) for p in [(0, -420), (110, -390), (180, -280), (210, -90), (270, 90), (390, 220), (0, 270), (-390, 220), (-270, 90), (-210, -90), (-180, -280), (-110, -390)]]), pal, round_=150, grain=90, rough=0.15, seed=seed, brush=5, up=0.3)
-    s.solid(curve([at(48 * math.cos(a), -446 + 44 * math.sin(a)) for a in np.linspace(0, 6.28, 14)[:-1]]), pal, round_=18, brush=2, tone=0.05)
+    s.solid(curve([at(*p) for p in [(0, -420), (110, -390), (180, -280), (210, -90), (270, 90), (390, 220), (0, 270), (-390, 220), (-270, 90), (-210, -90), (-180, -280), (-110, -390)]]), pal, stuff="metal", round_=150, grain=90, rough=0.15, seed=seed, brush=5, up=0.3)
+    s.solid(curve([at(48 * math.cos(a), -446 + 44 * math.sin(a)) for a in np.linspace(0, 6.28, 14)[:-1]]), pal, stuff="metal", round_=18, brush=2, tone=0.05)
     for y, d, ww in ((-250, 188, 18), (-216, 194, 9), (60, 262, 16), (96, 276, 9), (196, 372, 22)):
         strokes(s, [stroke([at(-d, y), at(0, y + 40), at(d, y)], ww, (1, 1))], [pal[3]], 8)
         strokes(s, [stroke([at(-d, y + ww), at(0, y + 40 + ww), at(d, y + ww)], ww * 0.6, (1, 1))], [pal[0]], 4)
@@ -225,7 +225,7 @@ def greatbell(name, seed, w=1100, h=820):
     s.lay(fill(h, w, np.array([at(60, 262), at(92, 150), at(58, 60), at(110, -40), at(84, -120), at(122, -40), at(84, 64), at(130, 160), at(128, 256)], float)), pal[0] * 0.6, 2.0)
     for x, y, ww in [(-120, -380, 60), (40, -420, 50), (-210, -110, 60), (-300, 140, 70), (200, -60, 44)]:
         (px, py) = at(x, y)
-        s.solid(curve([(px - ww, py + 6), (px - ww * 0.3, py - 14), (px + ww * 0.6, py - 10), (px + ww, py + 8), (px + ww * 0.4, py + 38), (px, py + 74), (px - ww * 0.5, py + 30)]), moss, round_=13, ragged=6, seed=int(x + y + 900), brush=2, up=0.8, tone=-0.06)
+        s.solid(curve([(px - ww, py + 6), (px - ww * 0.3, py - 14), (px + ww * 0.6, py - 10), (px + ww, py + 8), (px + ww * 0.4, py + 38), (px, py + 74), (px - ww * 0.5, py + 30)]), moss, stuff="moss", round_=13, ragged=6, seed=int(x + y + 900), brush=2, up=0.8, tone=-0.06)
     faded(s)
     s.save(f"back/{name}")
 
@@ -352,7 +352,7 @@ def pillar(name, seed, w=460, h=1500):
         for q in range(3):
             t = r.uniform(30, 110)
             strokes(s, [stroke([(x + q * 13 - 12, y + 10), (x + q * 13 - 12 + r.normal() * 6, y + t * 0.6), (x + q * 13 - 12 + r.normal() * 8, y + t)], 5, (1, 0.2))], [moss[1]], 3)
-        s.solid(curve([(x - r.uniform(20, 46), y), (x - 8, y - 14), (x + r.uniform(18, 44), y + 2), (x + 12, y + r.uniform(20, 70)), (x - 14, y + r.uniform(18, 50))]), moss, round_=10, seed=seed + 60 + n, ragged=6, brush=2, tone=-0.14, up=0.7)
+        s.solid(curve([(x - r.uniform(20, 46), y), (x - 8, y - 14), (x + r.uniform(18, 44), y + 2), (x + 12, y + r.uniform(20, 70)), (x - 14, y + r.uniform(18, 50))]), moss, stuff="moss", round_=10, seed=seed + 60 + n, ragged=6, brush=2, tone=-0.14, up=0.7)
     s.a *= nd.binary_dilation(shaft, iterations=24)
     faded(s)
     s.save(f"back/{name}")
@@ -380,7 +380,7 @@ def nave(name, seed, w=1400, h=960):
             s.solid(np.array([(x - 66, y), (x + 66, y), (x + 62, y + 16), (x - 62, y + 16)], float), pal, round_=7, brush=2, rough=0.1, tone=0.04)
     x, y = w * 0.5, h * 0.30
     strokes(s, [stroke([(x, h * 0.05), (x, y - 60)], 9, (1, 1))], [pal[1]], 3)
-    s.solid(curve([(x, y - 74), (x + 40, y - 56), (x + 66, y + 20), (x + 112, y + 100), (x + 118, y + 122), (x, y + 138), (x - 118, y + 122), (x - 112, y + 100), (x - 66, y + 20), (x - 40, y - 56)]), brass, round_=66, grain=40, rough=0.1, brush=3, up=0.3, seed=4)
+    s.solid(curve([(x, y - 74), (x + 40, y - 56), (x + 66, y + 20), (x + 112, y + 100), (x + 118, y + 122), (x, y + 138), (x - 118, y + 122), (x - 112, y + 100), (x - 66, y + 20), (x - 40, y - 56)]), brass, stuff="metal", round_=66, grain=40, rough=0.1, brush=3, up=0.3, seed=4)
     strokes(s, [stroke([(x - 114, y + 104), (x, y + 122), (x + 114, y + 104)], 9, (1, 1))], [brass[3]], 6)
     for n in range(18):
         t = r.uniform(0, 1)
@@ -451,12 +451,12 @@ def chimney(name, seed, w=520, h=1500):
     s.a = s.a * 1.0
     for y in (60, h * 0.30, h * 0.62, h * 0.90):
         ww = f(y) + 16
-        s.solid(np.array([(cx - ww, y), (cx + ww, y), (cx + ww, y + 40), (cx - ww, y + 40)], float), iron, light=(-0.8, -0.4), round_=16, brush=2, rough=0.1)
+        s.solid(np.array([(cx - ww, y), (cx + ww, y), (cx + ww, y + 40), (cx - ww, y + 40)], float), iron, stuff="metal", light=(-0.8, -0.4), round_=16, brush=2, rough=0.1)
         for k in range(7):
-            s.solid(curve([(cx - ww + 16 + k * (ww * 2 - 32) / 6 + 7 * math.cos(a), y + 20 + 7 * math.sin(a)) for a in np.linspace(0, 6.28, 8)[:-1]]), iron, round_=5, brush=0, rough=0, tone=0.16)
+            s.solid(curve([(cx - ww + 16 + k * (ww * 2 - 32) / 6 + 7 * math.cos(a), y + 20 + 7 * math.sin(a)) for a in np.linspace(0, 6.28, 8)[:-1]]), iron, stuff="metal", round_=5, brush=0, rough=0, tone=0.16)
     for y in (h * 0.45, h * 0.77):
         o = curve([(cx - 42, y + 60), (cx - 42, y + 10), (cx, y - 34), (cx + 42, y + 10), (cx + 42, y + 60)], steps=6)
-        s.solid(o, iron, round_=9, brush=1, rough=0)
+        s.solid(o, iron, stuff="metal", round_=9, brush=1, rough=0)
         o2 = curve([(cx - 31, y + 52), (cx - 31, y + 12), (cx, y - 22), (cx + 31, y + 12), (cx + 31, y + 52)], steps=6)
         m = fill(h, w, o2)
         yy = np.arange(h)[:, None]
@@ -495,7 +495,7 @@ def furnace(name, seed, w=1400, h=980):
     for k in range(9):
         x = cx - r_in + 50 + k * (2 * r_in - 100) / 8
         top = cy - math.sqrt(max(0, r_in ** 2 - (x - cx) ** 2)) + 6
-        s.solid(np.array([(x - 11, top), (x + 11, top), (x + 11, h + 10), (x - 11, h + 10)], float), iron, light=(-0.9, -0.2), round_=10, brush=1, rough=0)
+        s.solid(np.array([(x - 11, top), (x + 11, top), (x + 11, h + 10), (x - 11, h + 10)], float), iron, stuff="metal", light=(-0.9, -0.2), round_=10, brush=1, rough=0)
     faded(s)
     s.a = s.a * (1 - smooth(0.80, 0.99, np.arange(h)[:, None] / h))
     s.save(f"back/{name}", glow=True)
@@ -515,11 +515,11 @@ def wheel(name, seed, n=900):
     out = fill(n, n, np.array(pts))
     hole = fill(n, n, curve([(c + math.cos(a) * 318, c + math.sin(a) * 318) for a in np.linspace(0, 6.28, 30)[:-1]]))
     ring = out * (1 - hole)
-    s.solid(ring, iron, round_=30, grain=40, rough=0.15, seed=seed, brush=3, up=0.3)
+    s.solid(ring, iron, stuff="metal", round_=30, grain=40, rough=0.15, seed=seed, brush=3, up=0.3)
     for k in range(6):
         a = k / 6 * 2 * math.pi
-        s.solid(stroke([(c + math.cos(a) * 60, c + math.sin(a) * 60), (c + math.cos(a) * 334, c + math.sin(a) * 334)], 58, (1.1, 0.8)), iron, round_=20, brush=2, rough=0.12, seed=k)
-    s.solid(curve([(c + math.cos(a) * 104, c + math.sin(a) * 104) for a in np.linspace(0, 6.28, 20)[:-1]]), iron, round_=40, brush=2, rough=0.1, tone=0.05)
+        s.solid(stroke([(c + math.cos(a) * 60, c + math.sin(a) * 60), (c + math.cos(a) * 334, c + math.sin(a) * 334)], 58, (1.1, 0.8)), iron, stuff="metal", round_=20, brush=2, rough=0.12, seed=k)
+    s.solid(curve([(c + math.cos(a) * 104, c + math.sin(a) * 104) for a in np.linspace(0, 6.28, 20)[:-1]]), iron, stuff="metal", round_=40, brush=2, rough=0.1, tone=0.05)
     s.lay(fill(n, n, curve([(c + math.cos(a) * 34, c + math.sin(a) * 34) for a in np.linspace(0, 6.28, 14)[:-1]])), iron[0])
     s.save(f"back/{name}")
 

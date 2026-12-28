@@ -152,8 +152,8 @@ class Sheet:
         return self
 
     def solid(self, outline, colors, light=(-0.5, -0.8), round_=18, rough=0.25, grain=14, seed=1, brush=3,
-              glow=None, up=0.35, lift=1.0, soft=0.0, tone=0.0, ragged=0.0):
-        """A shape with volume: rounded at its edges, lit from one side, brushed."""
+              glow=None, up=0.35, lift=1.0, soft=0.0, tone=0.0, ragged=0.0, stuff="stone", path=None):
+        """A shape with volume: rounded at its edges, lit from one side, and painted as what it is made of."""
         mask = outline if isinstance(outline, np.ndarray) and outline.shape == (self.h, self.w) else fill(self.h, self.w, outline)
         if ragged:
             n = noise(self.h, self.w, 9, seed + 90, 3)
@@ -171,8 +171,34 @@ class Sheet:
         d = nd.distance_transform_edt(np.pad(m, 1) > 0.5)[1:-1, 1:-1]
         t = np.clip(d / round_, 0, 1)
         z = np.sqrt(np.clip(1 - (1 - t) ** 2, 0, 1)) * round_ * lift
-        n = noise(m.shape[0], m.shape[1], grain, seed, 4)
-        z = z + n * rough * grain * 0.35
+        (hh, ww) = m.shape
+        pull = dict(bark=(0.22, 5.0), cloth=(0.30, 6.0), wing=(3.0, 0.5)).get(stuff, (1, 1))
+        n = noise(hh, ww, grain, seed, 4, stretch=pull)
+        fibre = None
+        if path is not None:
+            from scipy.spatial import cKDTree
+            line = np.asarray(path, float)
+            long = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(line, axis=0).T))])
+            (py, px) = np.where(m > 0.01)
+            (_, k) = cKDTree(line).query(np.stack([px + x0, py + y0], -1))
+            k0 = np.clip(k - 1, 0, len(line) - 1)
+            k1 = np.clip(k + 1, 0, len(line) - 1)
+            way = line[k1] - line[k0]
+            way = way / np.maximum(1e-6, np.hypot(way[:, 0], way[:, 1]))[:, None]
+            off = np.stack([px + x0, py + y0], -1) - line[k]
+            across = off[:, 0] * -way[:, 1] + off[:, 1] * way[:, 0]
+            along = long[k] + off[:, 0] * way[:, 0] + off[:, 1] * way[:, 1]
+            (tw, th) = (512, 1024)
+            broad = noise(th, tw, 40, seed + 51, 4, stretch=(0.22, 5.0))
+            thin = noise(th, tw, 14, seed + 52, 3, stretch=(0.3, 5.0))
+            (u, w_) = ((across + tw / 2).astype(int) % tw, along.astype(int) % th)
+            n = np.zeros((hh, ww))
+            fibre = np.zeros((hh, ww))
+            n[py, px] = broad[w_, u]
+            fibre[py, px] = thin[w_, u]
+        if stuff != "stone":
+            z = nd.gaussian_filter(z, max(1.2, round_ * (0.16 if stuff == "bark" else 0.30)))
+        z = z + n * rough * grain * (0.35 if stuff in ("stone", "bark") else 0.12)
         z = nd.gaussian_filter(z, 1.2)
         gy, gx = np.gradient(z)
         ln = np.sqrt(gx * gx + gy * gy + 1)
@@ -181,15 +207,64 @@ class Sheet:
         ll = math.sqrt(lx * lx + ly * ly + lz * lz)
         lam = (-gx * lx - gy * ly + lz) / ln / ll
         hgt = 1 - (np.arange(y0, y1) - ys.min()) / max(1, ys.max() - ys.min())
-        v = 0.42 + (lam - 0.55) * 0.85 + (hgt[:, None] - 0.5) * up + n * 0.10 + tone
-        rgb = ramp(v, colors)
-        rgb = kuwahara(rgb, brush)
+        rise = (hgt[:, None] - 0.5) * up
+        if stuff == "metal":
+            fine = noise(hh, ww, max(6, grain * 0.4), seed + 31, 3)
+            edge = np.exp(-((lam - 0.20) / 0.10) ** 2) * 0.16
+            v = 0.30 + (lam - 0.50) * 0.80 + rise * 0.7 + n * 0.07 + fine * 0.035 + tone + edge
+            v = v + np.clip((lam - 0.90) / 0.10, 0, 1) ** 2 * 0.55
+            rgb = ramp(v, colors)
+        elif stuff == "shell":
+            v = 0.34 + (lam - 0.55) * 0.75 + rise + n * 0.05 + tone + np.clip((lam - 0.93) / 0.07, 0, 1) ** 2 * 0.32
+            rgb = ramp(v, colors)
+        elif stuff == "flesh":
+            wrap = lam * 0.62 + 0.36
+            v = 0.42 + (wrap - 0.62) * 0.95 + rise + n * 0.06 + tone
+            rgb = ramp(nd.gaussian_filter(v, 1.6), colors)
+            term = np.exp(-((lam - 0.42) / 0.16) ** 2)[..., None]
+            rgb = np.clip(rgb * (1 + term * np.array([0.16, 0.02, -0.04])), 0, 1)
+        elif stuff == "cloth":
+            v = 0.40 + (lam - 0.55) * 0.80 + rise + n * 0.17 + tone
+            rgb = kuwahara(ramp(v, colors), 1)
+        elif stuff == "bark":
+            fine = fibre if fibre is not None else noise(hh, ww, max(6, grain * 0.3), seed + 33, 3, stretch=(0.3, 4.0))
+            v = 0.40 + (lam - 0.55) * 0.80 + rise + n * 0.20 + fine * 0.12 + tone
+            rgb = kuwahara(ramp(v, colors), max(1, brush - 2))
+        elif stuff == "wing":
+            far_ = np.clip(d / max(1.0, d.max()), 0, 1)
+            v = 0.62 - far_ * 0.42 + n * 0.10 + rise * 0.5 + tone
+            rgb = ramp(nd.gaussian_filter(v, 1.2), colors)
+        elif stuff == "moss":
+            v = 0.33 + (lam - 0.55) * 0.62 + rise * 0.8 + n * 0.10 + tone
+            rgb = kuwahara(ramp(v, colors), 2)
+        else:
+            v = 0.42 + (lam - 0.55) * 0.85 + rise + n * 0.10 + tone
+            rgb = kuwahara(ramp(v, colors), brush)
         full = np.zeros_like(self.rgb)
         full[y0:y1, x0:x1] = rgb
         zz = np.zeros_like(self.z)
         zz[y0:y1, x0:x1] = z
         self.lay(mask, full, zz, glow)
+        if stuff == "moss":
+            self.leaves(m, y0, x0, v, colors, seed)
         return mask
+
+    def leaves(self, m, y0, x0, v, colors, seed):
+        """Small leaves over a clump, the lit ones on top, each hanging a little its own way."""
+        r = rng(seed + 700)
+        (hh, ww) = m.shape
+        count = int(m.sum() / 46)
+        spots = sorted([(r.uniform(0, hh - 1), r.uniform(0, ww - 1), r.normal(), r.random(), r.random()) for _ in range(int(count * hh * ww / max(1.0, m.sum())))], key=lambda q: -q[0])
+        outs, cols = [], []
+        for (y, x, a, size, lit) in spots:
+            if m[int(y), int(x)] < 0.6:
+                continue
+            t = 6.0 + 7.0 * size
+            q = a * 0.6
+            (dx, dy) = (math.sin(q) * t, math.cos(q) * t * 0.8)
+            outs.append(stroke([(x0 + x - dx * 0.5, y0 + y - dy * 0.5), (x0 + x + math.cos(q) * 1.4, y0 + y), (x0 + x + dx * 0.5, y0 + y + dy * 0.5)], 4.2 + 3.2 * size, lambda k: math.sin(math.pi * min(1, 0.18 + 0.82 * k)) ** 0.8, 5))
+            cols.append(ramp(np.array([v[int(y), int(x)] + 0.05 + 0.26 * (lit - 0.4)]), colors)[0])
+        strokes(self, outs, cols, 7)
 
     def light_rim(self, color, amount=0.6, way=(-0.4, -1.0), width=2.0):
         """A bright line where edges face a light."""

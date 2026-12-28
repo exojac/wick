@@ -111,7 +111,7 @@ def mushroom(kind, name, seed, w=260, h=240, caps=3):
         t = tall_ * [0.62, 0.86, 0.5, 0.7][n % 4] * r.uniform(0.92, 1.05)
         wide = t * r.uniform(0.62, 0.78)
         tip = (x + r.normal() * 10, h - t + wide * 0.22)
-        s.solid(stroke([(x + r.normal() * 5, h - 1), (x + r.normal() * 6, h - t * 0.5), tip], wide * 0.17, (1.25, 0.8)), stem, round_=9, seed=seed + n, brush=2)
+        s.solid(stroke([(x + r.normal() * 5, h - 1), (x + r.normal() * 6, h - t * 0.5), tip], wide * 0.17, (1.25, 0.8)), stem, stuff="flesh", round_=9, seed=seed + n, brush=2)
         (cx, cy) = tip
         under = curve([(cx - wide * 0.46, cy + 4), (cx, cy + wide * 0.13), (cx + wide * 0.46, cy + 4), (cx, cy - 6)])
         m = s.solid(under, [mix(a_, [0, 0, 0], 0.5), a_, b_], round_=8, seed=seed + 9, brush=1)
@@ -120,7 +120,7 @@ def mushroom(kind, name, seed, w=260, h=240, caps=3):
             g = (q - 4) / 4
             strokes(s, [stroke([(cx + g * wide * 0.10, cy + wide * 0.10 * (1 - g * g)), (cx + g * wide * 0.42, cy + 3)], 2.4, (1, 0.5))], [mix(a_, [0, 0, 0], 0.35)], 3)
         top = curve([(cx - wide * 0.52, cy + 5), (cx - wide * 0.4, cy - wide * 0.2), (cx, cy - wide * 0.40), (cx + wide * 0.4, cy - wide * 0.2), (cx + wide * 0.52, cy + 5), (cx, cy - wide * 0.02)])
-        s.solid(top, cap, round_=wide * 0.3, seed=seed + 20 + n, brush=1, up=0.55, tone=0.12)
+        s.solid(top, cap, stuff="flesh", round_=wide * 0.3, seed=seed + 20 + n, brush=1, up=0.55, tone=0.12)
         for q in range(7):
             px, py = cx + r.uniform(-0.38, 0.38) * wide, cy - r.uniform(0.17, 0.33) * wide
             rr = r.uniform(2.5, 6.5)

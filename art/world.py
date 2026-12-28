@@ -78,8 +78,8 @@ KIND_AIR = {
 class World(Scene):
     """The scene, with the things this game is made of."""
 
-    def back(self, land, id, at, **sprite):
-        self.add(id, at, Sprite=dict(dict(order=-20), **sprite), Back=dict(land=land))
+    def back(self, land, id, at, turn=None, **sprite):
+        self.add(id, at, turn=turn, Sprite=dict(dict(order=-20), **sprite), Back=dict(land=land))
 
     def deep(self, land, x0, x1, y, seed, art=None, far_y=None, tall=76.0, density=1.0):
         """Everything behind the play, from far to near, over a stretch of a kingdom."""
@@ -118,7 +118,7 @@ class World(Scene):
             x += r.uniform(15, 26) / density
         x = x0 - 4
         while x < x1:
-            self.back(land, f"{land}-ray", (x + r.uniform(0, 5), y + 13, r.uniform(3.0, 13.0)), image="fx/ray", wide=r.uniform(4, 8), tall=r.uniform(14, 18), pivot_y=1.0, color=air["ray"], alpha=r.uniform(0.16, 0.42), add=1.0, lit=0.0, haze=0.15)
+            self.back(land, f"{land}-ray", (x + r.uniform(0, 5), y + 14, r.uniform(3.0, 13.0)), turn=(0.0, 0.0, -19.0), image="fx/ray", wide=r.uniform(4, 8), tall=r.uniform(16, 20), pivot_y=1.0, color=air["ray"], alpha=r.uniform(0.16, 0.42), add=1.0, lit=0.0, haze=0.15)
             x += r.uniform(5, 11)
 
     def ground(self, id, kind, line, deep=12.0, **more):
@@ -524,7 +524,7 @@ def build():
     s.add("air", Ambience=dict(light=[0.5, 0.62, 0.72]))
     s.add("hero", (-15.0, 0.6, 0), Puppet=dict(puppet="hero/wick", lit=0.85, shine=0.5, order=3), Animator=dict(moves="hero/wick"))
     s.add("hero-flame", (-15.0, 2.0, 0), Sprite=dict(sheet="hero/flame", clip="burn", lit=0.0, haze=0.0, add=0.45, shine=0.5, order=2), Animator={})
-    s.add("hero-lamp", (-15.0, 2.0, -0.9), Light=dict(color=[1.0, 0.62, 0.27], power=17.0, reach=7.5))
+    s.add("hero-lamp", (-15.0, 2.0, -0.9), Light=dict(color=[1.0, 0.62, 0.27], power=30.0, reach=9.5))
     s.add("hero-halo", (-15.0, 2.0, 0.3), Sprite=dict(image="fx/glow", wide=3.0, tall=3.0, color=[1.0, 0.55, 0.2], alpha=0.2, add=1.0, lit=0.0, haze=0.0, order=-1))
     root(s)
     drown(s)

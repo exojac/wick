@@ -12,14 +12,14 @@ def head():
     s = Sheet(170, 190)
     # the shape of a drop of wax, a little wider below
     o = curve([(85, 14), (118, 34), (140, 78), (141, 122), (118, 156), (85, 166), (52, 156), (29, 122), (30, 78), (52, 34)])
-    s.solid(o, WAX, light=(-0.35, -0.85), round_=62, rough=0.02, grain=60, seed=3, brush=1, up=0.35)
+    s.solid(o, WAX, stuff="flesh", light=(-0.35, -0.85), round_=62, rough=0.02, grain=60, seed=3, brush=1, up=0.35)
     solid_ = s.a[..., None] > 0.5
     s.rgb = np.where(solid_, nd.gaussian_filter(s.rgb * s.a[..., None], (3, 3, 0)) / np.maximum(nd.gaussian_filter(s.a, 3), 1e-3)[..., None], s.rgb)
     s.z = nd.gaussian_filter(s.z, 2.5)
     # drips
     for (x, y, l, w) in [(60, 40, 30, 13), (74, 24, 40, 11), (112, 44, 38, 12), (97, 22, 24, 11)]:
-        s.solid(stroke([(x, y - 14), (x + 1, y + l * 0.5), (x, y + l)], w, lambda v: 0.55 + 0.45 * v), WAX, round_=6, rough=0, seed=5, brush=1, tone=0.10, up=0.2)
-    s.solid(curve([(85 + 27 * math.cos(a), 20 + 11 * math.sin(a)) for a in np.linspace(0, 6.28, 10)[:-1]]), WAX, round_=9, rough=0, brush=1, tone=0.12)
+        s.solid(stroke([(x, y - 14), (x + 1, y + l * 0.5), (x, y + l)], w, lambda v: 0.55 + 0.45 * v), WAX, stuff="flesh", round_=6, rough=0, seed=5, brush=1, tone=0.10, up=0.2)
+    s.solid(curve([(85 + 27 * math.cos(a), 20 + 11 * math.sin(a)) for a in np.linspace(0, 6.28, 10)[:-1]]), WAX, stuff="flesh", round_=9, rough=0, brush=1, tone=0.12)
     # the wick
     strokes(s, [stroke([(85, 24), (83, 12), (88, 1)], 7, (1, 0.7))], [hexc("#2a1a1c")], 6)
     # eyes: two tall dark ovals, close together, a little to the front
@@ -82,41 +82,42 @@ def cloak():
     s = Sheet(w, h)
     hem = [(24, 214), (44, 232), (60, 212), (78, 238), (98, 216), (118, 242), (138, 218), (158, 236), (174, 212), (206, 218)]
     o = np.concatenate([curve([(96, 12), (72, 40), (50, 100), (30, 170), hem[0]], False, 8), np.array(hem[1:-1]), curve([hem[-1], (196, 160), (176, 100), (152, 40), (128, 12)], False, 8)])
-    s.solid(o, CLOAK, light=(-0.6, -0.6), round_=40, rough=0.10, grain=50, seed=9, brush=2, up=0.5)
+    s.solid(o, CLOAK, stuff="cloth", light=(-0.6, -0.6), round_=40, rough=0.10, grain=50, seed=9, brush=2, up=0.5)
     for (x0, x1, t) in [(104, 66, 0.5), (112, 104, 0.4), (120, 150, 0.45), (98, 44, 0.4), (128, 184, 0.35)]:
         strokes(s, [stroke([(x0, 40), ((x0 + x1) / 2, 120), (x1, 222)], 9, lambda v: math.sin(math.pi * min(1, v + 0.05)))], [mix(CLOAK[1], CLOAK[0], 0.5)], 3)
         strokes(s, [stroke([(x0 - 7, 46), ((x0 + x1) / 2 - 8, 120), (x1 - 9, 216)], 5, lambda v: math.sin(math.pi * min(1, v + 0.05)))], [mix(CLOAK[2], CLOAK[3], t)], 5)
     a = s.a.copy()
     s.a = a
-    s.light_rim(CLOAK[4], 0.55, (-0.7, -0.7), 2.0)
+    s.light_rim(CLOAK[4], 0.7, (-0.7, -0.7), 2.4)
+    s.light_rim(hexc("#ffb878"), 0.55, (0.5, -0.9), 2.4)
     s.save("hero/cloak")
     # the collar, a ruff of wax-spotted cloth
     c = Sheet(150, 74)
     for n in range(7):
         x = 20 + n * 18
-        c.solid(curve([(x - 16, 24), (x, 12), (x + 16, 24), (x + 9, 52 + 7 * (n % 2)), (x - 9, 50 + 7 * (n % 2))]), CLOAK[1:], round_=10, rough=0.05, seed=n, brush=1, up=0.4)
+        c.solid(curve([(x - 16, 24), (x, 12), (x + 16, 24), (x + 9, 52 + 7 * (n % 2)), (x - 9, 50 + 7 * (n % 2))]), CLOAK[1:], stuff="cloth", round_=10, rough=0.05, seed=n, brush=1, up=0.4)
     c.light_rim(CLOAK[4], 0.5, (-0.6, -0.8), 1.5)
     c.save("hero/collar")
 
 
 def limbs():
     s = Sheet(44, 78)
-    s.solid(stroke([(22, 6), (22, 38), (20, 66)], 17, (1.0, 0.72)), DARK, round_=8, rough=0, brush=1)
-    s.solid(curve([(10, 62), (26, 58), (40, 70), (34, 77), (10, 77)]), DARK, round_=7, rough=0, brush=1, tone=0.1)
+    s.solid(stroke([(22, 6), (22, 38), (20, 66)], 17, (1.0, 0.72)), DARK, stuff="flesh", round_=8, rough=0, brush=1)
+    s.solid(curve([(10, 62), (26, 58), (40, 70), (34, 77), (10, 77)]), DARK, stuff="flesh", round_=7, rough=0, brush=1, tone=0.1)
     s.light_rim(CLOAK[3], 0.6, (-0.8, -0.4), 1.4)
     s.save("hero/leg")
     s = Sheet(40, 84)
-    s.solid(stroke([(20, 8), (21, 44), (19, 74)], 14, (1.0, 0.8)), CLOAK[1:], round_=7, rough=0, brush=1, tone=0.12)
-    s.solid(curve([(19 + 8.5 * math.cos(a), 74 + 8 * math.sin(a)) for a in np.linspace(0, 6.28, 9)[:-1]]), WAX, round_=7, rough=0, brush=1)
+    s.solid(stroke([(20, 8), (21, 44), (19, 74)], 14, (1.0, 0.8)), CLOAK[1:], stuff="cloth", round_=7, rough=0, brush=1, tone=0.12)
+    s.solid(curve([(19 + 8.5 * math.cos(a), 74 + 8 * math.sin(a)) for a in np.linspace(0, 6.28, 9)[:-1]]), WAX, stuff="flesh", round_=7, rough=0, brush=1)
     s.light_rim(CLOAK[4], 0.7, (-0.7, -0.5), 1.6)
     s.save("hero/arm")
     # the needle: a long pin with a ring for a head
     s = Sheet(260, 40)
-    s.solid(np.array([(56, 15), (180, 13), (256, 20), (180, 26), (56, 25)]), STEEL, light=(-0.2, -1), round_=6, rough=0, brush=0, up=0.8)
+    s.solid(np.array([(56, 15), (180, 13), (256, 20), (180, 26), (56, 25)]), STEEL, stuff="metal", light=(-0.2, -1), round_=6, rough=0, brush=0, up=0.8)
     s.solid(np.array([(8, 16), (58, 15), (58, 25), (8, 24)]), [hexc(c) for c in ("#2a1a22", "#59323a", "#8d5548")], round_=5, rough=0, brush=0)
     for k in range(5):
         strokes(s, [stroke([(14 + k * 9, 15), (18 + k * 9, 25)], 2.4, (1, 1))], [hexc("#1c1018")], 4)
-    s.solid(np.array([(54, 8), (62, 8), (62, 32), (54, 32)]), STEEL, round_=4, rough=0, brush=0, tone=-0.1)
+    s.solid(np.array([(54, 8), (62, 8), (62, 32), (54, 32)]), STEEL, stuff="metal", round_=4, rough=0, brush=0, tone=-0.1)
     s.light_rim([1, 1, 1], 0.5, (-0.1, -1), 1.2)
     s.save("hero/needle")
 
@@ -199,8 +200,8 @@ def fmt(rows):
 CLIPS = {
     "idle": dict(time=2.4, turn=dict(chest=[(0, 0), (1.2, 1.5)], head=[(0, 0), (1.3, -2.5)], arm=[(0, 14), (1.2, 18)], needle=[(0, 58)], cape1=[(0, 0), (1.2, 2)], cape2=[(0, 0), (1.4, 3)]), move=dict(hips=[(0, 0, 0), (1.2, 0, -3)], head=[(0, 0, 0), (1.3, 0, -2)])),
     "run": dict(time=0.46, turn=dict(hips=[(0, -17)], chest=[(0, -7), (0.115, -4), (0.23, -7), (0.345, -4)], head=[(0, 17), (0.115, 13), (0.23, 17), (0.345, 13)], leg_l=[(0, 60), (0.115, 14), (0.23, -52), (0.345, 4)], leg_r=[(0, -52), (0.115, 4), (0.23, 60), (0.345, 14)], arm=[(0, -46), (0.23, -28)], needle=[(0, -104), (0.23, -112)], cape1=[(0, -26), (0.115, -20), (0.23, -26), (0.345, -20)], cape2=[(0, -16), (0.115, -26), (0.23, -16), (0.345, -26)], cape3=[(0, -14), (0.115, -26), (0.23, -14), (0.345, -26)]), move=dict(hips=[(0, 0, -6), (0.115, 0, 6), (0.23, 0, -6), (0.345, 0, 6)], leg_l=[(0, 0, 0), (0.115, 0, 0), (0.23, 0, 0), (0.345, 0, 13)], leg_r=[(0, 0, 0), (0.115, 0, 13), (0.23, 0, 0), (0.345, 0, 0)]), marks=dict(step=[0.05, 0.28])),
-    "rise": dict(time=0.4, loop=False, turn=dict(hips=[(0, -6), (0.12, -14)], head=[(0, 6), (0.12, 20)], leg_l=[(0, 14), (0.12, 62)], leg_r=[(0, -10), (0.12, -40)], arm=[(0, 20), (0.12, -44)], needle=[(0, -60), (0.12, -98)], cape1=[(0, -6), (0.15, 4)], cape2=[(0, 4), (0.15, 6)]), size=dict(root=[(0, 0.82, 1.22), (0.16, 0.95, 1.06), (0.4, 1, 1)])),
-    "fall": dict(time=0.5, turn=dict(hips=[(0, 4)], head=[(0, -8), (0.25, -6)], leg_l=[(0, 40), (0.25, 48)], leg_r=[(0, -30), (0.25, -38)], arm=[(0, 112), (0.25, 126)], needle=[(0, -40), (0.25, -34)], cape1=[(0, -30), (0.25, -38)], cape2=[(0, -46), (0.25, -36)], cape3=[(0, -36), (0.25, -50)]), size=dict(root=[(0, 0.95, 1.05)])),
+    "rise": dict(time=0.4, loop=False, turn=dict(cape3=[(0, 0), (0.15, -26)], hips=[(0, -10), (0.12, -24)], head=[(0, 8), (0.12, 24)], leg_l=[(0, 20), (0.12, 88)], leg_r=[(0, -20), (0.12, -54)], arm=[(0, 20), (0.12, -58)], needle=[(0, -60), (0.12, -92)], cape1=[(0, -6), (0.15, -30)], cape2=[(0, 4), (0.15, -22)]), size=dict(root=[(0, 0.80, 1.24), (0.16, 0.92, 1.10), (0.4, 0.95, 1.06)])),
+    "fall": dict(time=0.5, turn=dict(hips=[(0, 8), (0.25, 10)], head=[(0, -8), (0.25, -6)], leg_l=[(0, 58), (0.25, 66)], leg_r=[(0, -34), (0.25, -44)], arm=[(0, 112), (0.25, 126)], needle=[(0, -40), (0.25, -34)], cape1=[(0, -58), (0.25, -70)], cape2=[(0, -52), (0.25, -40)], cape3=[(0, -34), (0.25, -54)]), size=dict(root=[(0, 0.95, 1.05)])),
     "land": dict(time=0.2, loop=False, ease="smooth", turn=dict(head=[(0, 6), (0.2, 0)], leg_l=[(0, -22), (0.2, 0)], leg_r=[(0, 22), (0.2, 0)], arm=[(0, 40), (0.2, 14)], needle=[(0, 50), (0.2, 58)]), move=dict(hips=[(0, 0, -22), (0.09, 0, -12), (0.2, 0, 0)]), size=dict(root=[(0, 1.24, 0.76), (0.09, 0.95, 1.07), (0.2, 1, 1)])),
     "dash": dict(time=0.3, loop=False, turn=dict(hips=[(0, -52), (0.3, -46)], chest=[(0, -10)], head=[(0, 42), (0.3, 40)], leg_l=[(0, -34)], leg_r=[(0, -20)], arm=[(0, -70)], needle=[(0, 96)], cape1=[(0, -20)], cape2=[(0, -8), (0.15, -16)], cape3=[(0, 6), (0.15, -10)]), size=dict(root=[(0, 1.32, 0.80), (0.12, 1.2, 0.88), (0.3, 1.0, 1.0)])),
     "strike_a": dict(time=0.28, loop=False, ease="smooth", turn=dict(hips=[(0, 8), (0.05, -18), (0.16, -16), (0.28, -4)], chest=[(0, 10), (0.05, -18), (0.28, -2)], head=[(0, -8), (0.05, 16), (0.28, 2)], arm=[(0, 178), (0.05, 100), (0.09, 70), (0.16, 60), (0.28, 24)], needle=[(0, 74), (0.05, -30), (0.09, -52), (0.16, -54), (0.28, 46)], leg_l=[(0, 0), (0.05, 46), (0.16, 42), (0.28, 6)], leg_r=[(0, 0), (0.05, -44), (0.16, -40), (0.28, -4)], cape1=[(0, 8), (0.06, -28), (0.28, -6)], cape2=[(0, 6), (0.06, -30), (0.28, -6)])),

@@ -20,12 +20,12 @@ def candle(s, x, y, w, h, seed=1):
 def perch():
     """Where Wick rests: an iron stand with candles, and a cushion of wax."""
     s = Sheet(420, 330)
-    s.solid(curve([(60, 322), (74, 292), (210, 282), (346, 292), (360, 322)], steps=5), IRON, round_=16, rough=0.1, brush=2, up=0.6)
+    s.solid(curve([(60, 322), (74, 292), (210, 282), (346, 292), (360, 322)], steps=5), IRON, stuff="metal", round_=16, rough=0.1, brush=2, up=0.6)
     s.solid(curve([(104, 288), (120, 262), (210, 254), (300, 262), (316, 288)], steps=6), WAX, round_=15, rough=0.02, brush=1)
     for sd in (-1, 1):
-        s.solid(stroke([(210 + sd * 126, 300), (210 + sd * 152, 220), (210 + sd * 132, 140), (210 + sd * 158, 96)], 12, (1.2, 0.7)), IRON, round_=6, brush=1, rough=0)
-        s.solid(stroke([(210 + sd * 132, 146), (210 + sd * 100, 116), (210 + sd * 88, 134), (210 + sd * 104, 146)], 8, (1, 0.5)), IRON, round_=4, brush=0, rough=0)
-        s.solid(np.array([(210 + sd * 158 - 27, 92), (210 + sd * 158 + 27, 92), (210 + sd * 158 + 17, 106), (210 + sd * 158 - 17, 106)], float), IRON, round_=6, brush=0, rough=0, tone=0.1)
+        s.solid(stroke([(210 + sd * 126, 300), (210 + sd * 152, 220), (210 + sd * 132, 140), (210 + sd * 158, 96)], 12, (1.2, 0.7)), IRON, stuff="metal", round_=6, brush=1, rough=0)
+        s.solid(stroke([(210 + sd * 132, 146), (210 + sd * 100, 116), (210 + sd * 88, 134), (210 + sd * 104, 146)], 8, (1, 0.5)), IRON, stuff="metal", round_=4, brush=0, rough=0)
+        s.solid(np.array([(210 + sd * 158 - 27, 92), (210 + sd * 158 + 27, 92), (210 + sd * 158 + 17, 106), (210 + sd * 158 - 17, 106)], float), IRON, stuff="metal", round_=6, brush=0, rough=0, tone=0.1)
         candle(s, 210 + sd * 158, 93, 24, 52)
     s.light_rim(IRON[4], 0.55, (-0.4, -0.9), 1.8)
     s.save("props/perch")
@@ -34,7 +34,7 @@ def perch():
 def lantern():
     s = Sheet(110, 260)
     strokes(s, [stroke([(55, 0), (55, 92)], 5, (1, 1))], [IRON[2]], 3)
-    s.solid(curve([(55, 84), (84, 112), (90, 122), (20, 122), (26, 112)], steps=5), IRON, round_=10, brush=1, rough=0)
+    s.solid(curve([(55, 84), (84, 112), (90, 122), (20, 122), (26, 112)], steps=5), IRON, stuff="metal", round_=10, brush=1, rough=0)
     g = curve([(24, 124), (86, 124), (92, 180), (80, 214), (30, 214), (18, 180)], steps=6)
     m = fill(s.h, s.w, g)
     yy, xx = np.mgrid[0:s.h, 0:s.w]
@@ -42,7 +42,7 @@ def lantern():
     s.lay(m * 0.92, ramp(core, [hexc("#7a3b16"), hexc("#e08a2c"), hexc("#ffd277"), hexc("#fff8d8")]), 4.0, core)
     for x in (22, 43, 67, 88):
         strokes(s, [stroke([(x + (55 - x) * 0.14, 122), (x, 172), (x + (55 - x) * 0.2, 216)], 5, (1, 1))], [IRON[1]], 5)
-    s.solid(np.array([(24, 212), (86, 212), (78, 230), (32, 230)], float), IRON, round_=6, brush=0, rough=0)
+    s.solid(np.array([(24, 212), (86, 212), (78, 230), (32, 230)], float), IRON, stuff="metal", round_=6, brush=0, rough=0)
     s.light_rim(IRON[4], 0.4, (-0.4, -0.9), 1.4)
     s.save("props/lantern", glow=True)
 
@@ -83,12 +83,12 @@ def gate():
     s = Sheet(150, 620)
     for k in range(4):
         x = 24 + k * 34
-        s.solid(np.array([(x - 9, 34), (x + 9, 34), (x + 9, 560), (x, 606), (x - 9, 560)], float), IRON, light=(-0.8, -0.3), round_=8, brush=1, rough=0.05)
+        s.solid(np.array([(x - 9, 34), (x + 9, 34), (x + 9, 560), (x, 606), (x - 9, 560)], float), IRON, stuff="metal", light=(-0.8, -0.3), round_=8, brush=1, rough=0.05)
     for y in (60, 210, 360, 500):
-        s.solid(np.array([(6, y), (144, y), (144, y + 20), (6, y + 20)], float), IRON, round_=7, brush=1, rough=0.05, tone=0.05)
+        s.solid(np.array([(6, y), (144, y), (144, y + 20), (6, y + 20)], float), IRON, stuff="metal", round_=7, brush=1, rough=0.05, tone=0.05)
         for k in range(4):
-            s.solid(circle(24 + k * 34, y + 10, 7), IRON, round_=5, brush=0, rough=0, tone=0.12)
-    s.solid(circle(75, 290, 34), BRASS, round_=22, brush=1, rough=0)
+            s.solid(circle(24 + k * 34, y + 10, 7), IRON, stuff="metal", round_=5, brush=0, rough=0, tone=0.12)
+    s.solid(circle(75, 290, 34), BRASS, stuff="metal", round_=22, brush=1, rough=0)
     m = fill(s.h, s.w, curve([(75, 268), (86, 290), (75, 312), (64, 290)]))
     s.lay(m, EYE, None, 1.0)
     s.light_rim(IRON[4], 0.5, (-0.8, -0.5), 1.6)
@@ -116,10 +116,10 @@ def thorns():
 
 def lift():
     s = Sheet(420, 110)
-    s.solid(np.array([(14, 16), (406, 16), (396, 52), (330, 66), (90, 66), (24, 52)], float), IRON, round_=16, brush=2, rough=0.1, up=0.7)
+    s.solid(np.array([(14, 16), (406, 16), (396, 52), (330, 66), (90, 66), (24, 52)], float), IRON, stuff="metal", round_=16, brush=2, rough=0.1, up=0.7)
     for k in range(9):
-        s.solid(circle(40 + k * 42.5, 34, 7), BRASS, round_=5, brush=0, rough=0)
-    s.solid(circle(210, 70, 30), BRASS, round_=20, brush=1, rough=0)
+        s.solid(circle(40 + k * 42.5, 34, 7), BRASS, stuff="metal", round_=5, brush=0, rough=0)
+    s.solid(circle(210, 70, 30), BRASS, stuff="metal", round_=20, brush=1, rough=0)
     m = fill(s.h, s.w, circle(210, 70, 13))
     s.lay(m, HOT, None, 1.0)
     s.light_rim(IRON[4], 0.6, (-0.3, -1), 2)
@@ -182,7 +182,7 @@ def shown():
     brass = [hexc(c) for c in ("#1c110a", "#4c321a", "#8c6430", "#d0a05a", "#fff0c4")]
     wax = [hexc(c) for c in ("#8a6a58", "#c8a688", "#f1e3cc", "#fff8ea")]
     s = Sheet(96, 120)
-    s.solid(curve([(26, 116), (24, 92), (34, 84), (62, 84), (72, 92), (70, 116)]), wax, round_=12, brush=1, rough=0)
+    s.solid(curve([(26, 116), (24, 92), (34, 84), (62, 84), (72, 92), (70, 116)]), wax, stuff="flesh", round_=12, brush=1, rough=0)
     flame_mark(s, 48, 90, 82, 50)
     s.save("ui/flame", normal=False, glow=False)
     s = Sheet(96, 120)
@@ -195,20 +195,20 @@ def shown():
     d = np.sqrt((xx - 110) ** 2 + (yy - 110) ** 2)
     s.lay(smooth(83, 80, d), hexc("#120d18"), None, 0.82)
     ring = np.linspace(0, 6.28, 40)
-    s.solid(stroke([(110 + 88 * math.cos(a), 110 + 88 * math.sin(a)) for a in ring], 15, (1, 1)), brass, round_=7, brush=1, rough=0.12, seed=3)
+    s.solid(stroke([(110 + 88 * math.cos(a), 110 + 88 * math.sin(a)) for a in ring], 15, (1, 1)), brass, stuff="metal", round_=7, brush=1, rough=0.12, seed=3)
     for k in range(6):
         a = k / 6 * math.tau - math.pi / 2
-        s.solid(curve([(110 + 88 * math.cos(a) + 15 * math.cos(q), 110 + 88 * math.sin(a) + 15 * math.sin(q)) for q in np.linspace(0, 6.28, 12)[:-1]]), brass, round_=8, brush=1, rough=0, tone=-0.04)
+        s.solid(curve([(110 + 88 * math.cos(a) + 15 * math.cos(q), 110 + 88 * math.sin(a) + 15 * math.sin(q)) for q in np.linspace(0, 6.28, 12)[:-1]]), brass, stuff="metal", round_=8, brush=1, rough=0, tone=-0.04)
         s.lay(fill(220, 220, curve([(110 + 88 * math.cos(a) + 9 * math.cos(q), 110 + 88 * math.sin(a) + 9 * math.sin(q)) for q in np.linspace(0, 6.28, 12)[:-1]])), hexc("#1a1018"))
     s.save("ui/housing", normal=False, glow=False)
     s = Sheet(1240, 120)
-    s.solid(np.array([(90, 42), (1150, 42), (1150, 78), (90, 78)], float), brass, round_=8, brush=2, rough=0.1, seed=5)
+    s.solid(np.array([(90, 42), (1150, 42), (1150, 78), (90, 78)], float), brass, stuff="metal", round_=8, brush=2, rough=0.1, seed=5)
     s.lay(fill(120, 1240, np.array([(100, 50), (1140, 50), (1140, 70), (100, 70)], float)), hexc("#0c0812"))
     for sd, x in ((-1, 90), (1, 1150)):
-        s.solid(stroke([(x, 60), (x + sd * 34, 26), (x + sd * 66, 40), (x + sd * 54, 62), (x + sd * 38, 54)], 13, (1, 0.35)), brass, round_=6, brush=1, rough=0)
-        s.solid(stroke([(x, 60), (x + sd * 34, 94), (x + sd * 66, 80), (x + sd * 54, 60), (x + sd * 38, 66)], 13, (1, 0.35)), brass, round_=6, brush=1, rough=0)
-        s.solid(curve([(x - 17, 60), (x, 32), (x + 17, 60), (x, 88)]), brass, round_=9, brush=1, rough=0, tone=0.05)
-    s.solid(curve([(620, 8), (650, 40), (662, 46), (578, 46), (590, 40)]), brass, round_=9, brush=1, rough=0)
+        s.solid(stroke([(x, 60), (x + sd * 34, 26), (x + sd * 66, 40), (x + sd * 54, 62), (x + sd * 38, 54)], 13, (1, 0.35)), brass, stuff="metal", round_=6, brush=1, rough=0)
+        s.solid(stroke([(x, 60), (x + sd * 34, 94), (x + sd * 66, 80), (x + sd * 54, 60), (x + sd * 38, 66)], 13, (1, 0.35)), brass, stuff="metal", round_=6, brush=1, rough=0)
+        s.solid(curve([(x - 17, 60), (x, 32), (x + 17, 60), (x, 88)]), brass, stuff="metal", round_=9, brush=1, rough=0, tone=0.05)
+    s.solid(curve([(620, 8), (650, 40), (662, 46), (578, 46), (590, 40)]), brass, stuff="metal", round_=9, brush=1, rough=0)
     s.save("ui/rail", normal=False, glow=False)
 
 

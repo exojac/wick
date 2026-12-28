@@ -6,6 +6,7 @@ SOOT = [hexc(c) for c in ("#07060d", "#14111f", "#282338", "#463e5c", "#75688f")
 ASH = [hexc(c) for c in ("#2a2735", "#5a5468", "#9c94a6", "#dcd3dc", "#fffaf4")]
 BRASS = [hexc(c) for c in ("#1f1518", "#4d3524", "#8f6a35", "#d2a958", "#fff0b8")]
 ROBE = [hexc(c) for c in ("#0a0713", "#1a1029", "#331a45", "#5a2c66", "#9a5a98")]
+WEED = [hexc(c) for c in ("#0a1214", "#17282a", "#2c4745", "#4d736c", "#93bcae")]
 EYE = hexc("#d07cff")
 RIM = hexc("#a9b8ff")
 HOT = hexc("#ff9a3a")
@@ -71,15 +72,15 @@ def moves(name, start, acts, turns):
 
 def mite():
     s = Sheet(210, 150)
-    s.solid(curve([(14, 132), (20, 78), (62, 28), (118, 16), (168, 44), (196, 98), (198, 132), (104, 142)]), SOOT, round_=52, rough=0.12, seed=2, brush=2, up=0.55)
+    s.solid(curve([(14, 132), (20, 78), (62, 28), (118, 16), (168, 44), (196, 98), (198, 132), (104, 142)]), SOOT, stuff="shell", round_=52, rough=0.12, seed=2, brush=2, up=0.55)
     for (a, b) in [((60, 32), (46, 128)), ((112, 18), (112, 138)), ((158, 40), (176, 126))]:
         strokes(s, [stroke([a, ((a[0] + b[0]) / 2 + (a[0] - 112) * 0.16, 80), b], 5, (0.6, 0.4))], [SOOT[0]], 2)
     for (x, y, r) in [(84, 60, 9), (136, 66, 11), (92, 98, 7), (150, 100, 8), (60, 84, 6)]:
-        s.solid(circle(x, y, r, r * 0.8), SOOT[1:], round_=6, brush=1, rough=0, tone=0.12)
+        s.solid(circle(x, y, r, r * 0.8), SOOT[1:], stuff="shell", round_=6, brush=1, rough=0, tone=0.12)
     s.light_rim(RIM, 0.95, (-0.5, -0.9), 2.8)
     s.save("foes/mite_shell")
     s = Sheet(96, 84)
-    s.solid(circle(46, 44, 38, 33), SOOT, round_=26, brush=1, rough=0.05, up=0.5, tone=0.04)
+    s.solid(circle(46, 44, 38, 33), SOOT, stuff="shell", round_=26, brush=1, rough=0.05, up=0.5, tone=0.04)
     s.solid(stroke([(58, 60), (86, 58), (92, 80)], 13, (1, 0.12)), [SOOT[2], SOOT[3], RIM], round_=4, brush=0, rough=0)
     s.solid(stroke([(40, 66), (62, 68), (68, 83)], 11, (1, 0.12)), [SOOT[2], SOOT[3], RIM], round_=4, brush=0, rough=0)
     s.light_rim(RIM, 0.95, (-0.4, -0.9), 2.4)
@@ -87,10 +88,10 @@ def mite():
     eye(s, 36, 38, 8, ry=8)
     for x, y, rr in ((66, 41, 5.0), (39, 39, 3.2)):
         s.lay(fill(s.h, s.w, circle(x, y, rr * 0.6, rr * 1.7)), SOOT[0])
-    s.solid(np.array([(20, 22), (44, 26), (82, 34), (80, 26), (50, 14), (26, 12)], float), SOOT, round_=6, brush=1, rough=0, tone=0.1)
+    s.solid(np.array([(20, 22), (44, 26), (82, 34), (80, 26), (50, 14), (26, 12)], float), SOOT, stuff="shell", round_=6, brush=1, rough=0, tone=0.1)
     s.save("foes/mite_head", glow=True)
     s = Sheet(34, 74)
-    s.solid(stroke([(16, 5), (22, 34), (12, 68)], 13, (1, 0.35)), SOOT, round_=6, brush=0, rough=0, tone=0.08)
+    s.solid(stroke([(16, 5), (22, 34), (12, 68)], 13, (1, 0.35)), SOOT, stuff="shell", round_=6, brush=0, rough=0, tone=0.08)
     s.light_rim(RIM, 0.75, (-0.8, -0.4), 1.8)
     s.save("foes/mite_leg")
     d = Doll("foes/mite", 190)
@@ -115,7 +116,7 @@ def mite():
 
 def moth():
     s = Sheet(90, 104)
-    s.solid(circle(44, 58, 30, 40), SOOT, round_=26, brush=1, rough=0.15, up=0.6)
+    s.solid(circle(44, 58, 30, 40), SOOT, stuff="shell", round_=26, brush=1, rough=0.15, up=0.6)
     for k in range(5):
         strokes(s, [stroke([(18, 50 + k * 10), (44, 58 + k * 10), (70, 50 + k * 10)], 5, lambda v: math.sin(math.pi * v))], [mix(SOOT[2], ASH[1], 0.35)], 3)
     s.solid(circle(48, 30, 27, 24), ASH[:4], round_=20, brush=1, rough=0.05, up=0.5)
@@ -126,10 +127,17 @@ def moth():
     eye(s, 38, 31, 6, ry=9)
     s.save("foes/moth_body", glow=True)
     s = Sheet(190, 150)
-    s.solid(curve([(12, 92), (60, 26), (130, 6), (182, 20), (176, 66), (142, 98), (150, 128), (106, 142), (56, 124)]), [mix(a, b, 0.4) for a, b in zip(SOOT, ASH)], round_=20, rough=0.2, brush=2, up=0.5, seed=4)
+    s.solid(curve([(12, 92), (60, 26), (130, 6), (182, 20), (176, 66), (142, 98), (150, 128), (106, 142), (56, 124)]), [mix(a, b, 0.4) for a, b in zip(SOOT, ASH)], stuff="wing", round_=20, rough=0.2, brush=2, up=0.5, seed=4)
+    wing = s.a.copy()
     for k in range(6):
         a = -0.95 + k * 0.36
         strokes(s, [stroke([(18, 92), (18 + math.cos(a) * 80, 92 + math.sin(a) * 70), (18 + math.cos(a) * 146, 92 + math.sin(a) * 118)], 4, (1, 0.3))], [SOOT[1]], 3)
+    s.a = s.a * (wing > 0.4) * np.minimum(1, wing + 0.0)
+    yy, xx = np.mgrid[0:s.h, 0:s.w]
+    s.a = s.a * (0.74 + 0.26 * np.clip(1 - np.hypot(xx - 12, yy - 92) / 110, 0, 1))
+    for k in range(9):
+        x = 60 + k * 14
+        s.lay(fill(s.h, s.w, circle(x, 118 - 0.0065 * (x - 110) ** 2 + 6 * math.sin(k * 2.0), 5, 7)) * 0.5 * s.a, ASH[3])
     s.solid(circle(128, 54, 17), [SOOT[0], EYE * 0.5, EYE], round_=10, brush=0, rough=0)
     s.glow = np.maximum(s.glow, fill(s.h, s.w, circle(128, 54, 11)) * 0.7)
     s.light_rim(ASH[4], 0.45, (-0.3, -1), 1.6)
@@ -154,7 +162,7 @@ def bulb():
     for k in range(5):
         x = 34 + k * 20
         strokes(s, [stroke([(75, 14), (x, 76), (x + (x - 75) * 0.05, 152)], 5, lambda v: math.sin(math.pi * v))], [hexc("#2a1838")], 3)
-    s.solid(circle(75, 20, 25, 13), SOOT, round_=9, brush=0, rough=0)
+    s.solid(circle(75, 20, 25, 13), SOOT, stuff="shell", round_=9, brush=0, rough=0)
     m = fill(s.h, s.w, circle(75, 21, 15, 7))
     s.lay(m, EYE, None, 1.0)
     s.light_rim(hexc("#ffb8ea"), 0.5, (-0.5, -0.9), 2)
@@ -182,19 +190,19 @@ def acolyte():
     s = Sheet(190, 210)
     hem = [(20, 196), (52, 206), (84, 194), (116, 207), (150, 195), (176, 200)]
     o = np.concatenate([curve([(80, 8), (58, 50), (34, 120), hem[0]], False), np.array(hem[1:-1], float), curve([hem[-1], (156, 116), (128, 50), (108, 8)], False)])
-    s.solid(o, ROBE, light=(-0.6, -0.6), round_=44, rough=0.10, grain=40, seed=9, brush=2, up=0.4)
+    s.solid(o, WEED, stuff="cloth", light=(-0.6, -0.6), round_=44, rough=0.10, grain=40, seed=9, brush=2, up=0.4)
     for (x0, x1) in [(88, 56), (94, 98), (102, 142)]:
-        strokes(s, [stroke([(x0, 30), ((x0 + x1) / 2, 110), (x1, 196)], 8, lambda v: math.sin(math.pi * min(1, v + 0.05)))], [ROBE[0]], 3)
+        strokes(s, [stroke([(x0, 30), ((x0 + x1) / 2, 110), (x1, 196)], 8, lambda v: math.sin(math.pi * min(1, v + 0.05)))], [WEED[0]], 3)
     strokes(s, [stroke([(48, 118), (94, 132), (142, 116)], 11, (1, 1))], [BRASS[2]], 6)
-    s.light_rim(ROBE[4], 0.6, (-0.7, -0.7), 2.2)
+    s.light_rim(WEED[4], 0.6, (-0.7, -0.7), 2.2)
     s.save("foes/acolyte_robe")
     s = Sheet(170, 190)
     s.solid(curve([(85, 58), (124, 84), (150, 158), (85, 176), (20, 158), (46, 84)]), [SOOT[0]] * 2 + [SOOT[1]], round_=20, brush=0, rough=0)
     bell = curve([(85, 10), (106, 22), (122, 74), (150, 128), (156, 146), (85, 158), (14, 146), (20, 128), (48, 74), (64, 22)])
-    s.solid(bell, BRASS, light=(-0.6, -0.6), round_=40, rough=0.06, seed=4, brush=2, up=0.35, tone=-0.06)
+    s.solid(bell, BRASS, stuff="metal", light=(-0.6, -0.6), round_=40, rough=0.06, seed=4, brush=2, up=0.35, tone=-0.06)
     strokes(s, [stroke([(18, 132), (85, 146), (152, 132)], 8, (1, 1))], [BRASS[3]], 4)
     strokes(s, [stroke([(46, 82), (85, 90), (124, 82)], 5, (1, 1))], [BRASS[1]], 3)
-    s.solid(circle(85, 10, 9), BRASS, round_=7, brush=0, rough=0, tone=0.1)
+    s.solid(circle(85, 10, 9), BRASS, stuff="metal", round_=7, brush=0, rough=0, tone=0.1)
     s.lay(fill(s.h, s.w, curve([(56, 148), (85, 142), (122, 148), (112, 172), (85, 178), (62, 172)])), SOOT[0])
     s.light_rim(BRASS[4], 0.5, (-0.6, -0.8), 2)
     eye(s, 104, 161, 6.5, ry=5)
@@ -202,13 +210,13 @@ def acolyte():
     s.save("foes/acolyte_head", glow=True)
     s = Sheet(330, 74)
     s.solid(stroke([(6, 40), (160, 38), (282, 38)], 10, (1, 0.9)), [hexc(c) for c in ("#1a1014", "#3a2420", "#6e4a34")], round_=5, brush=0, rough=0)
-    s.solid(curve([(270, 38), (296, 14), (324, 6), (316, 38), (324, 68), (296, 62)]), BRASS, round_=10, brush=1, rough=0)
+    s.solid(curve([(270, 38), (296, 14), (324, 6), (316, 38), (324, 68), (296, 62)]), BRASS, stuff="metal", round_=10, brush=1, rough=0)
     s.light_rim(BRASS[4], 0.5, (-0.2, -1), 1.4)
     s.save("foes/acolyte_pole")
     s = Sheet(52, 96)
-    s.solid(stroke([(24, 8), (26, 50), (24, 84)], 30, (1, 0.62)), ROBE, round_=13, brush=1, rough=0, tone=0.05)
-    s.solid(circle(24, 86, 9), SOOT[1:], round_=7, brush=0, rough=0)
-    s.light_rim(ROBE[4], 0.5, (-0.8, -0.4), 1.5)
+    s.solid(stroke([(24, 8), (26, 50), (24, 84)], 30, (1, 0.62)), WEED, stuff="cloth", round_=13, brush=1, rough=0, tone=0.05)
+    s.solid(circle(24, 86, 9), SOOT[1:], stuff="shell", round_=7, brush=0, rough=0)
+    s.light_rim(WEED[4], 0.5, (-0.8, -0.4), 1.5)
     s.save("foes/acolyte_arm")
     d = Doll("foes/acolyte", 185)
     d.bone("root", "", 0, 0).bone("robe", "root", 0, 0).bone("chest", "robe", 0, 176).bone("head", "chest", 6, 6).bone("arm", "chest", 16, -26).bone("pole", "arm", 0, -76)
@@ -229,7 +237,7 @@ def acolyte():
 def chime():
     """A drowned bell that swims, and rings."""
     s = Sheet(170, 170)
-    s.solid(curve([(85, 8), (112, 22), (132, 70), (160, 122), (166, 142), (85, 156), (4, 142), (10, 122), (38, 70), (58, 22)]), [hexc(c) for c in ("#0b1730", "#1d3a5e", "#38708c", "#76b8bc", "#d8fff0")], round_=46, rough=0.1, brush=2, up=0.4, seed=3)
+    s.solid(curve([(85, 8), (112, 22), (132, 70), (160, 122), (166, 142), (85, 156), (4, 142), (10, 122), (38, 70), (58, 22)]), [hexc(c) for c in ("#0b1730", "#1d3a5e", "#38708c", "#76b8bc", "#d8fff0")], stuff="metal", round_=46, rough=0.1, brush=2, up=0.4, seed=3)
     strokes(s, [stroke([(10, 128), (85, 144), (160, 128)], 8, (1, 1)), stroke([(38, 74), (85, 82), (132, 74)], 5, (1, 1))], [hexc("#8fd8d0"), hexc("#1d3a5e")], 4)
     eye(s, 104, 104, 10, ry=13)
     eye(s, 70, 104, 8, ry=12)
@@ -298,7 +306,7 @@ def snuffer():
     r = rng(77)
     hem = [(18, 612)] + [(18 + 524 * q / 26 + r.normal() * 5, (650 + r.uniform(-8, 9)) if q % 2 else (598 + r.uniform(-30, 26))) for q in range(1, 26)] + [(544, 610)]
     o = np.concatenate([curve([(228, 14), (176, 110), (120, 300), (60, 520), hem[0]], False), np.array(hem[1:-1], float), curve([hem[-1], (516, 500), (462, 330), (424, 200), (372, 96), (334, 14)], False)])
-    s.solid(o, ROBE, light=(-0.6, -0.6), round_=120, rough=0.12, grain=90, seed=19, brush=4, up=0.35)
+    s.solid(o, ROBE, stuff="cloth", light=(-0.6, -0.6), round_=120, rough=0.12, grain=90, seed=19, brush=4, up=0.35)
     for (x0, x1, w) in [(240, 110, 22), (262, 190, 18), (284, 276, 24), (304, 360, 18), (322, 450, 22), (250, 60, 14), (326, 510, 14)]:
         f = lambda v: math.sin(math.pi * min(1, v + 0.04))
         strokes(s, [stroke([(x0, 60), ((x0 + x1) / 2 + 6, 320), (x1, 640)], w, f)], [ROBE[0]], 5)
@@ -311,9 +319,9 @@ def snuffer():
     for y, a in ((210, 1.0), (236, 0.7)):
         strokes(s, [stroke([(150, y), (280, y + 34), (408, y)], 15 * a, (1, 1))], [BRASS[2] * a], 10)
     flap = curve([(296, 70), (396, 150), (452, 300), (478, 470), (470, 560), (436, 520), (404, 556), (392, 430), (352, 260)], steps=6)
-    s.solid(flap, ROBE, light=(-0.6, -0.6), round_=40, rough=0.12, grain=60, seed=21, brush=4, up=0.4, tone=0.05)
+    s.solid(flap, ROBE, stuff="cloth", light=(-0.6, -0.6), round_=40, rough=0.12, grain=60, seed=21, brush=4, up=0.4, tone=0.05)
     strokes(s, [stroke([(330, 130), (404, 300), (432, 510)], 12, (0.4, 1))], [ROBE[0]], 5)
-    s.solid(circle(280, 246, 26), BRASS, round_=16, brush=1, rough=0)
+    s.solid(circle(280, 246, 26), BRASS, stuff="metal", round_=16, brush=1, rough=0)
     eye(s, 280, 246, 10)
     s.light_rim(ROBE[4], 0.8, (-0.7, -0.7), 4)
     s.light_rim(ROBE[4], 0.45, (0.9, -0.3), 3)
@@ -321,14 +329,14 @@ def snuffer():
     s = Sheet(420, 470)
     s.lay(fill(s.h, s.w, curve([(110, 330), (210, 300), (310, 330), (290, 430), (210, 452), (130, 430)])), SOOT[0])
     cone = curve([(210, 6), (228, 30), (252, 130), (310, 270), (392, 372), (396, 396), (210, 424), (24, 396), (28, 372), (110, 270), (168, 130), (192, 30)])
-    s.solid(cone, BRASS, light=(-0.6, -0.55), round_=110, rough=0.10, grain=60, seed=4, brush=4, up=0.30, tone=-0.10)
+    s.solid(cone, BRASS, stuff="metal", light=(-0.6, -0.55), round_=110, rough=0.10, grain=60, seed=4, brush=4, up=0.30, tone=-0.10)
     for y, w, x in ((388, 15, 188), (300, 8, 116), (160, 7, 50)):
         strokes(s, [stroke([(210 - x, y - 14), (210, y + 16), (210 + x, y - 14)], w, (1, 1))], [BRASS[3]], 9)
         strokes(s, [stroke([(210 - x, y), (210, y + 30), (210 + x, y)], w * 0.6, (1, 1))], [BRASS[1]], 5)
     r = rng(5)
     for k in range(11):
         x = 60 + k * 30
-        s.solid(circle(x, 352 + 14 * math.sin(math.pi * (x - 60) / 300), 7), BRASS, round_=5, brush=0, rough=0, tone=0.1)
+        s.solid(circle(x, 352 + 14 * math.sin(math.pi * (x - 60) / 300), 7), BRASS, stuff="metal", round_=5, brush=0, rough=0, tone=0.1)
     s.lay(fill(s.h, s.w, curve([(112, 408), (210, 392), (308, 408), (292, 440), (210, 456), (128, 440)])), SOOT[0])
     s.light_rim(BRASS[4], 0.5, (-0.6, -0.8), 3)
     for x, rr, sd in ((256, 17, 1), (196, 15, -1)):
@@ -343,12 +351,14 @@ def snuffer():
         s.glow *= 1 - fill(s.h, s.w, np.array([(x - sd * (rr + 5), 426), (x + sd * (rr + 6), 414), (x + sd * (rr + 6), 404), (x - sd * (rr + 5), 404)], float))
     s.save("boss/head", glow=True)
     s = Sheet(120, 330)
-    s.solid(stroke([(58, 200), (56, 270)], 26, (0.9, 0.8)), SOOT[1:], round_=11, brush=1, rough=0)
-    s.solid(circle(56, 280, 27, 25), SOOT[1:], round_=12, brush=1, rough=0)
+    s.solid(stroke([(58, 200), (56, 270)], 26, (0.9, 0.8)), SOOT[1:], stuff="shell", round_=11, brush=1, rough=0)
+    s.solid(circle(56, 280, 27, 25), SOOT[1:], stuff="shell", round_=12, brush=1, rough=0)
     for k in range(4):
-        s.solid(stroke([(30, 268 + k * 11), (56, 264 + k * 11), (82, 270 + k * 11)], 13, (0.7, 0.8)), SOOT[1:], round_=6, brush=0, rough=0, tone=0.10 + 0.03 * k)
+        s.solid(stroke([(26, 274 + k * 12), (44, 262 + k * 12), (66, 262 + k * 12), (84, 272 + k * 11)], 9.5, (0.8, 0.45)), SOOT[1:], stuff="flesh", round_=5, brush=0, rough=0, tone=0.06 + 0.05 * k)
+        s.solid(circle(47, 262 + k * 12, 5.5), SOOT[1:], stuff="flesh", round_=5, brush=0, rough=0, tone=0.22)
+    s.solid(stroke([(30, 300), (22, 284), (34, 268)], 11, (1, 0.5)), SOOT[1:], stuff="flesh", round_=5, brush=0, rough=0, tone=0.16)
     cuff = [(56, 8), (86, 40), (92, 110), (104, 196), (114, 262), (96, 238), (88, 262), (70, 236), (58, 258), (42, 234), (26, 256), (8, 246), (18, 180), (26, 100), (30, 36)]
-    s.solid(np.concatenate([curve([cuff[0], cuff[1], cuff[2], cuff[3], cuff[4]], False), np.array(cuff[5:12], float), curve(cuff[11:] + cuff[:1], False)]), ROBE, round_=36, brush=3, rough=0.14, tone=0.04, up=0.35)
+    s.solid(np.concatenate([curve([cuff[0], cuff[1], cuff[2], cuff[3], cuff[4]], False), np.array(cuff[5:12], float), curve(cuff[11:] + cuff[:1], False)]), ROBE, stuff="cloth", round_=36, brush=3, rough=0.14, tone=0.04, up=0.35)
     for a, b_, c in [((58, 40), (74, 140), (92, 236)), ((52, 50), (52, 150), (56, 238)), ((46, 60), (34, 150), (26, 236))]:
         strokes(s, [stroke([a, b_, c], 8, (0.3, 1))], [ROBE[0]], 3)
         strokes(s, [stroke([(a[0] - 6, a[1]), (b_[0] - 6, b_[1]), (c[0] - 7, c[1])], 3.5, (0.3, 1))], [ROBE[3]], 4)
@@ -357,8 +367,8 @@ def snuffer():
     s = Sheet(980, 230)
     s.solid(stroke([(10, 118), (400, 112), (770, 112)], 24, (0.8, 1)), [hexc(c) for c in ("#120b0e", "#2c1a18", "#5a3a2a", "#8e6444")], round_=11, brush=1, rough=0.1)
     for x in (120, 330, 540, 740):
-        s.solid(np.array([(x, 94), (x + 26, 94), (x + 26, 132), (x, 132)], float), BRASS, round_=8, brush=0, rough=0)
-    s.solid(curve([(752, 96), (800, 92), (900, 26), (960, 8), (972, 40), (974, 112), (972, 184), (960, 216), (900, 198), (800, 134), (752, 130)]), BRASS, light=(-0.4, -0.9), round_=52, brush=3, rough=0.08, tone=-0.04, up=0.5)
+        s.solid(np.array([(x, 94), (x + 26, 94), (x + 26, 132), (x, 132)], float), BRASS, stuff="metal", round_=8, brush=0, rough=0)
+    s.solid(curve([(752, 96), (800, 92), (900, 26), (960, 8), (972, 40), (974, 112), (972, 184), (960, 216), (900, 198), (800, 134), (752, 130)]), BRASS, stuff="metal", light=(-0.4, -0.9), round_=52, brush=3, rough=0.08, tone=-0.04, up=0.5)
     m = fill(s.h, s.w, curve([(950, 20), (972, 60), (974, 112), (972, 164), (950, 204), (938, 112)]))
     s.lay(m, SOOT[0], None, 0.0)
     strokes(s, [stroke([(955, 12), (969, 44), (973, 112), (969, 180), (955, 212)], 8, (0.8, 0.8))], [BRASS[3]], 9)
