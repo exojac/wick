@@ -2312,7 +2312,7 @@ reach = 3.4
 [[entity]]
 id = "mite"
 name = "mite"
-at = [18.0, 1.7, 0.04]
+at = [18.0, 1.7, 0.0]
 
 [entity.Puppet]
 puppet = "foes/mite"
@@ -2411,7 +2411,7 @@ fade = 2.4
 [[entity]]
 id = "mite-2"
 name = "mite-2"
-at = [32.5, 0.8, 0.04]
+at = [32.5, 0.8, 0.0]
 
 [entity.Puppet]
 puppet = "foes/mite"
@@ -2429,7 +2429,7 @@ roam = 3.4
 [[entity]]
 id = "moth"
 name = "moth"
-at = [38.0, 4.6, 0.04]
+at = [38.0, 4.6, 0.0]
 
 [entity.Puppet]
 puppet = "foes/moth"
@@ -2632,7 +2632,7 @@ spread = 0.35
 [[entity]]
 id = "moth-2"
 name = "moth-2"
-at = [50.0, 6.2, 0.04]
+at = [50.0, 6.2, 0.0]
 
 [entity.Puppet]
 puppet = "foes/moth"
@@ -2802,7 +2802,7 @@ reach = 0.1
 [[entity]]
 id = "bulb"
 name = "bulb"
-at = [71.0, 0.95, 0.04]
+at = [71.0, 0.95, 0.0]
 
 [entity.Puppet]
 puppet = "foes/bulb"
@@ -2848,7 +2848,7 @@ embers = 3
 [[entity]]
 id = "guard1"
 name = "guard1"
-at = [80.0, 0.7, 0.04]
+at = [80.0, 0.7, 0.0]
 
 [entity.Puppet]
 puppet = "foes/mite"
@@ -2866,7 +2866,7 @@ roam = 4.0
 [[entity]]
 id = "guard2"
 name = "guard2"
-at = [84.5, 0.7, 0.04]
+at = [84.5, 0.7, 0.0]
 
 [entity.Puppet]
 puppet = "foes/acolyte"
@@ -2884,7 +2884,7 @@ roam = 4.0
 [[entity]]
 id = "guard3"
 name = "guard3"
-at = [82.0, 5.0, 0.04]
+at = [82.0, 5.0, 0.0]
 
 [entity.Puppet]
 puppet = "foes/moth"
@@ -6161,7 +6161,7 @@ reach = 4.2
 [[entity]]
 id = "chime"
 name = "chime"
-at = [128.0, -19.6, 0.04]
+at = [128.0, -19.6, 0.0]
 
 [entity.Puppet]
 puppet = "foes/chime"
@@ -6179,7 +6179,7 @@ roam = 4.0
 [[entity]]
 id = "acolyte"
 name = "acolyte"
-at = [130.0, -22.9, 0.04]
+at = [130.0, -22.9, 0.0]
 
 [entity.Puppet]
 puppet = "foes/acolyte"
@@ -6259,7 +6259,7 @@ spread = 0.35
 [[entity]]
 id = "chime-2"
 name = "chime-2"
-at = [143.5, -26.4, 0.04]
+at = [143.5, -26.4, 0.0]
 
 [entity.Puppet]
 puppet = "foes/chime"
@@ -6277,7 +6277,7 @@ roam = 4.0
 [[entity]]
 id = "moth-3"
 name = "moth-3"
-at = [146.5, -17.2, 0.04]
+at = [146.5, -17.2, 0.0]
 
 [entity.Puppet]
 puppet = "foes/moth"
@@ -6323,7 +6323,7 @@ embers = 6
 [[entity]]
 id = "acolyte-2"
 name = "acolyte-2"
-at = [157.5, -22.8, 0.04]
+at = [157.5, -22.8, 0.0]
 
 [entity.Puppet]
 puppet = "foes/acolyte"
@@ -6341,7 +6341,7 @@ roam = 3.0
 [[entity]]
 id = "mite-3"
 name = "mite-3"
-at = [160.5, -22.9, 0.04]
+at = [160.5, -22.9, 0.0]
 
 [entity.Puppet]
 puppet = "foes/mite"
@@ -6404,7 +6404,7 @@ fade = 2.4
 [[entity]]
 id = "chime-3"
 name = "chime-3"
-at = [176.5, -27.6, 0.04]
+at = [176.5, -27.6, 0.0]
 
 [entity.Puppet]
 puppet = "foes/chime"
@@ -10010,7 +10010,7 @@ haze = 0.0
 [[entity]]
 id = "cinder"
 name = "cinder"
-at = [206.6, 4.0, 0.04]
+at = [206.6, 4.0, 0.0]
 
 [entity.Puppet]
 puppet = "foes/cinder"
@@ -10159,7 +10159,7 @@ loop = true
 [[entity]]
 id = "moth-4"
 name = "moth-4"
-at = [214.0, 9.6, 0.04]
+at = [214.0, 9.6, 0.0]
 
 [entity.Puppet]
 puppet = "foes/moth"
@@ -10403,7 +10403,7 @@ embers = 5
 [[entity]]
 id = "bulb-2"
 name = "bulb-2"
-at = [227.6, 6.0, 0.04]
+at = [227.6, 6.0, 0.0]
 
 [entity.Puppet]
 puppet = "foes/bulb"
@@ -10421,7 +10421,7 @@ roam = 4.0
 [[entity]]
 id = "cinder-2"
 name = "cinder-2"
-at = [232.6, 3.0, 0.04]
+at = [232.6, 3.0, 0.0]
 
 [entity.Puppet]
 puppet = "foes/cinder"
@@ -10583,7 +10583,7 @@ haze = 0.0
 [[entity]]
 id = "acolyte-3"
 name = "acolyte-3"
-at = [240.0, 3.0, 0.04]
+at = [240.0, 3.0, 0.0]
 
 [entity.Puppet]
 puppet = "foes/acolyte"
@@ -10635,7 +10635,7 @@ spread = 0.35
 [[entity]]
 id = "cinder-3"
 name = "cinder-3"
-at = [250.6, 2.3, 0.04]
+at = [250.6, 2.3, 0.0]
 
 [entity.Puppet]
 puppet = "foes/cinder"
@@ -10653,7 +10653,7 @@ roam = 1.4
 [[entity]]
 id = "acolyte-4"
 name = "acolyte-4"
-at = [255.4, 2.4, 0.04]
+at = [255.4, 2.4, 0.0]
 
 [entity.Puppet]
 puppet = "foes/acolyte"
@@ -10830,7 +10830,7 @@ oneway = true
 [[entity]]
 id = "moth-5"
 name = "moth-5"
-at = [266.0, 12.0, 0.04]
+at = [266.0, 12.0, 0.0]
 
 [entity.Puppet]
 puppet = "foes/moth"
@@ -10893,7 +10893,7 @@ order = 2
 [[entity]]
 id = "guard4"
 name = "guard4"
-at = [276.0, 7.4, 0.04]
+at = [276.0, 7.4, 0.0]
 
 [entity.Puppet]
 puppet = "foes/acolyte"
@@ -10911,7 +10911,7 @@ roam = 3.0
 [[entity]]
 id = "guard5"
 name = "guard5"
-at = [279.0, 7.4, 0.04]
+at = [279.0, 7.4, 0.0]
 
 [entity.Puppet]
 puppet = "foes/cinder"
@@ -13130,7 +13130,7 @@ away = 0.0
 [[entity]]
 id = "relic-26"
 name = "relic-26"
-at = [287.6918, 5.7781, -0.017]
+at = [287.6918, 5.7781, -0.012]
 turn = [0.0, 0.0, 10.7586]
 
 [entity.Sprite]
@@ -13142,7 +13142,7 @@ order = 1
 [[entity]]
 id = "relic-27"
 name = "relic-27"
-at = [297.57, 6.0179, -0.017]
+at = [297.57, 6.0179, -0.012]
 turn = [0.0, 0.0, -7.3314]
 
 [entity.Sprite]
@@ -13154,7 +13154,7 @@ order = 1
 [[entity]]
 id = "relic-28"
 name = "relic-28"
-at = [303.8414, 5.8945, -0.017]
+at = [303.8414, 5.8945, -0.012]
 turn = [0.0, 0.0, 20.1545]
 
 [entity.Sprite]
@@ -13166,7 +13166,7 @@ order = 1
 [[entity]]
 id = "relic-29"
 name = "relic-29"
-at = [311.0809, 5.6834, -0.017]
+at = [311.0809, 5.6834, -0.012]
 turn = [0.0, 0.0, -18.5899]
 
 [entity.Sprite]
@@ -13178,7 +13178,7 @@ order = 1
 [[entity]]
 id = "relic-30"
 name = "relic-30"
-at = [318.9479, 6.0473, -0.017]
+at = [318.9479, 6.0473, -0.012]
 turn = [0.0, 0.0, -15.8797]
 
 [entity.Sprite]
@@ -13190,7 +13190,7 @@ order = 1
 [[entity]]
 id = "relic-31"
 name = "relic-31"
-at = [328.3157, 5.5916, -0.017]
+at = [328.3157, 5.5916, -0.012]
 turn = [0.0, 0.0, 21.8936]
 
 [entity.Sprite]
@@ -13202,7 +13202,7 @@ order = 1
 [[entity]]
 id = "relic-32"
 name = "relic-32"
-at = [336.7217, 5.8412, -0.017]
+at = [336.7217, 5.8412, -0.012]
 turn = [0.0, 0.0, 5.7332]
 
 [entity.Sprite]
@@ -13214,7 +13214,7 @@ order = 1
 [[entity]]
 id = "relic-33"
 name = "relic-33"
-at = [345.6056, 6.5172, -0.017]
+at = [345.6056, 6.5172, -0.012]
 turn = [0.0, 0.0, 21.9736]
 
 [entity.Sprite]
@@ -13226,7 +13226,7 @@ order = 1
 [[entity]]
 id = "relic-34"
 name = "relic-34"
-at = [354.7357, 7.0112, -0.017]
+at = [354.7357, 7.0112, -0.012]
 turn = [0.0, 0.0, 0.077]
 
 [entity.Sprite]
@@ -13238,7 +13238,7 @@ order = 1
 [[entity]]
 id = "relic-35"
 name = "relic-35"
-at = [362.1772, 7.4505, -0.017]
+at = [362.1772, 7.4505, -0.012]
 turn = [0.0, 0.0, 23.3558]
 
 [entity.Sprite]
@@ -13250,7 +13250,7 @@ order = 1
 [[entity]]
 id = "hallfloor"
 name = "hallfloor"
-at = [0.0, 0.0, -0.005]
+at = [0.0, 0.0, 0.0]
 
 [entity.Bank]
 points = [284.4, 7.0, 285.6, 7.38, 290.0, 7.4, 298.0, 7.4, 312.0, 7.4, 327.0, 7.4, 334.0, 7.45, 342.0, 8.0, 350.0, 8.6, 358.0, 9.0, 372.0, 9.4, 372.0, -5.0, 284.4, -5.0]
@@ -13261,6 +13261,7 @@ dots = 110.0
 lip = 0.3125
 inside = [0.62, 0.68, 0.76]
 fade = 2.4
+order = 1
 
 [entity.Body]
 
@@ -13569,13 +13570,13 @@ fade = 2.4
 [[entity]]
 id = "snuffer"
 name = "snuffer"
-at = [318.0, 7.4, 0.12]
+at = [318.0, 7.4, 0.0]
 
 [entity.Puppet]
 puppet = "boss/snuffer"
 lit = 0.95
 shine = 1.5
-order = 1
+order = 2
 
 [entity.Animator]
 moves = "boss/snuffer"

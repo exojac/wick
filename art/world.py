@@ -170,7 +170,7 @@ class World(Scene):
 
     def foe(self, kind, x, y, roam=4.0, id=None):
         doll = f"foes/{kind}"
-        return self.add(id or kind, (x, y, 0.04), Puppet=dict(puppet=doll, lit=0.92, shine=1.3, order=2), Animator=dict(moves=doll), Foe=dict(kind=kind, roam=roam))
+        return self.add(id or kind, (x, y, 0.0), Puppet=dict(puppet=doll, lit=0.92, shine=1.3, order=2), Animator=dict(moves=doll), Foe=dict(kind=kind, roam=roam))
 
     def thorns(self, kind, x, y, wide, turn=None, tall=0.95):
         self.add("thorns", (x, y - 0.12, 0.12), Sprite=dict(image=f"props/{kind}_thorns", wide=wide, tall=1.08, tiled=True, dots=120.0, pivot_y=0.0, order=1), Thorn=dict(wide=wide - 0.3, tall=tall))
@@ -489,7 +489,7 @@ def hall(s):
     s.frame(281.5, 299.0, 3.4, 20.0)
     s.frame(299.0, 326.0, 5.6, 21.0, 15.0)
     s.frame(326.0, 362.0, 3.4, 20.0)
-    s.ground("hallfloor", "root", [(284.4, 7.0), (285.6, 7.38), (290, 7.4), (298, 7.4), (312, 7.4), (327, 7.4), (334, 7.45), (342, 8.0), (350, 8.6), (358, 9.0), (372, 9.4)], deep=12, grows=False, z=-0.005)
+    s.ground("hallfloor", "root", [(284.4, 7.0), (285.6, 7.38), (290, 7.4), (298, 7.4), (312, 7.4), (327, 7.4), (334, 7.45), (342, 8.0), (350, 8.6), (358, 9.0), (372, 9.4)], deep=12, grows=False, order=1)
     for n, (x, y, d) in enumerate([(284.9, 3.9, 215.0), (285.5, 1.4, 190.0), (284.5, -0.9, 200.0)]):
         s.add("rubble", (x, y, -0.02 - 0.01 * n), Sprite=dict(image="back/root_crag", dots=d, pivot_y=0.0, mirror=bool(n % 2), order=1))
     s.ground("morning", "root", [(328.2, 7.44), (334, 7.47), (342, 8.02), (350, 8.62), (358, 9.02), (371, 9.4)], deep=2, solid=False, order=1, color=[1.25, 1.02, 0.62])
@@ -499,7 +499,7 @@ def hall(s):
     s.gate("gate-in", 299.4, 7.35, "arena", 4.6)
     s.gate("gate-out", 325.6, 7.35, "won", 4.6)
     s.roof("hallroof", "root", [(281, 18.4), (290, 17.6), (298.4, 17.0), (299.2, 12.6), (300.4, 12.4), (301.6, 17.4), (312, 18.6), (323.4, 17.6), (324.6, 12.4), (326.4, 12.4), (327.2, 14.0), (328.4, 22.0)], high=8.0)
-    s.add("snuffer", (318.0, 7.4, 0.12), Puppet=dict(puppet="boss/snuffer", lit=0.95, shine=1.5, order=1), Animator=dict(moves="boss/snuffer"), Tyrant=dict(left=-17.4, right=6.4, gates="gate-in"))
+    s.add("snuffer", (318.0, 7.4, 0.0), Puppet=dict(puppet="boss/snuffer", lit=0.95, shine=1.5, order=2), Animator=dict(moves="boss/snuffer"), Tyrant=dict(left=-17.4, right=6.4, gates="gate-in"))
     s.add("gloom", (318.0, 12.0, -1.2), Light=dict(color=[0.72, 0.4, 1.0], power=0.1, reach=11.0))
     for x in (303.4, 308.4, 316.6, 321.6):
         s.add("pillar", (x, 6.4 - (x % 3) * 0.9, 2.2), Sprite=dict(image="back/drown_trunk%d" % (1 + int(x) % 2), dots=104.0 - (x % 2) * 9, pivot_y=0.0, color=[0.36, 0.32, 0.52], mirror=int(x * 10) % 4 < 2, order=-10))

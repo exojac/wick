@@ -70,12 +70,22 @@ def ember():
 
 
 def gift():
-    s = Sheet(200, 200)
-    for k in range(8):
-        a = k / 8 * 6.283
-        s.solid(stroke([(100 + math.cos(a) * 34, 100 + math.sin(a) * 34), (100 + math.cos(a) * 62, 100 + math.sin(a) * 62), (100 + math.cos(a) * 92, 100 + math.sin(a) * 92)], 26, lambda v: math.sin(math.pi * min(1, 0.12 + v * 0.88))), [hexc(c) for c in ("#a8480c", "#f0902c", "#ffd064", "#fff8c8")], round_=9, brush=1, rough=0, seed=k)
-    s.solid(circle(100, 100, 38), [hexc(c) for c in ("#c8641c", "#ffb544", "#fff0b0", "#ffffff")], round_=30, brush=1, rough=0)
-    s.glow = s.a * 0.8
+    """What an ability is kept in: a brass cup on a stem, a flame of its own standing in it."""
+    brass = [hexc(c) for c in ("#1c110a", "#4c321a", "#8c6430", "#d0a05a", "#fff0c4")]
+    s = Sheet(150, 210)
+    yy, xx = np.mgrid[0:210, 0:150]
+    s.solid(np.array([(46, 204), (52, 192), (68, 184), (82, 184), (98, 192), (104, 204)], float), brass, stuff="metal", round_=8, rough=0.1, seed=4)
+    s.solid(stroke([(75, 188), (72, 166), (75, 146)], 13, (1, 0.8)), brass, stuff="metal", round_=6, rough=0)
+    s.solid(curve([(75 + 11 * math.cos(a), 168 + 6 * math.sin(a)) for a in np.linspace(0, 6.28, 10)[:-1]]), brass, stuff="metal", round_=5, rough=0, tone=0.06)
+    s.solid(curve([(30, 104), (75, 114), (120, 104), (112, 132), (92, 149), (75, 153), (58, 149), (38, 132)]), brass, stuff="metal", round_=20, rough=0.1, seed=6)
+    for d in (-1, 1):
+        s.solid(stroke([(75 + d * 42, 112), (75 + d * 62, 104), (75 + d * 60, 124), (75 + d * 38, 134)], 7, (0.8, 0.6)), brass, stuff="metal", round_=3, rough=0)
+    strokes(s, [stroke([(34, 116), (75, 127), (116, 116)], 4, (1, 1))], [brass[4]], 2)
+    s.lay(fill(210, 150, curve([(75 + 42 * math.cos(a), 105 + 8 * math.sin(a)) for a in np.linspace(0, 6.28, 14)[:-1]])), hexc("#ffcf72"), None, 0.8)
+    s.ink(4.0)
+    flame_mark(s, 75, 108, 96, 54)
+    lit = np.exp(-(((xx - 75) / 26) ** 2 + ((yy - 74) / 40) ** 2))
+    s.glow = np.maximum(s.glow, lit * s.a)
     s.save("props/gift", glow=True)
 
 

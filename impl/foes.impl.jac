@@ -397,7 +397,7 @@ impl Foes.tick(stage: Stage) {
             } else {
                 stage.place(
                     one.id,
-                    (x, y, 0.04),
+                    (x, y, 0.0),
                     (0.0 if one.way > 0.0 else 180.0, 0.0, 0.0),
                     (swell, 2.0 - swell, 1.0),
                 );
@@ -436,7 +436,7 @@ impl Foes.tick(stage: Stage) {
         }
         stage.place(
             one.id,
-            (one.at[0], one.at[1], 0.04),
+            (one.at[0], one.at[1], 0.0),
             (0.0 if one.way > 0.0 else 180.0, 0.0, 0.0),
         );
         stage.dye(one.id, Dye(tint=(2.8, 2.0, 1.3)) if one.flash > 0.0 else None);
