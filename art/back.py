@@ -15,56 +15,63 @@ def strand(s, pts, width, pal, seed, tone=0.0, taper=(1, 0.5), rough=0.5, brush=
 
 
 def trunk(kind, name, seed, w=640, h=1500, strands=7, hollow=False):
-    """A great root that climbs out of sight, wound of many."""
+    """A great tree that climbs out of sight, wound of many roots, lit from one side."""
     pal = [hexc(c) for c in KINDS[kind]["rock"]]
     moss = [hexc(c) for c in KINDS[kind]["moss"]]
     r = rng(seed)
-    s = Sheet(w, h)
-    lean = r.uniform(-0.1, 0.1) * w
-    order = list(range(strands))
-    r.shuffle(order)
+    m = 320
+    s = Sheet(w + 2 * m, h)
+    mid = m + w / 2
+    lean = r.uniform(-0.14, 0.14) * w
+    def core(y):
+        return mid + lean * (1 - y / h) + 16 * math.sin(y / h * 7 + seed)
+    def twig(x, y, sd, long, thick, deep, rise):
+        limb = [(x, y), (x + sd * long * 0.36, y - long * rise * 0.10), (x + sd * long * 0.70, y - long * rise * 0.46), (x + sd * long, y - long * rise * r.uniform(0.6, 1.0))]
+        if deep:
+            line = curve(limb, False, 12)
+            for q in range(3 if deep == 2 else 2):
+                u = r.uniform(0.38, 0.88)
+                (bx, by) = line[int(u * (len(line) - 1))]
+                twig(bx, by, sd if r.random() < 0.75 else -sd, long * (1.05 - u) * r.uniform(0.6, 1.0), thick * (1.0 - u) * 0.9, deep - 1, rise * r.choice([-0.5, 0.9, 1.4]))
+        s.solid(stroke(limb, thick, (1, 0.04), 14), pal, round_=max(3, thick * 0.42), grain=26, rough=0.3, seed=int(r.integers(1e6)), brush=3, up=0.4, tone=-0.02, light=(-0.5, -0.8))
+    for n in range(6):
+        y = (0.08 + 0.13 * n + r.uniform(-0.03, 0.03)) * h
+        twig(core(y), y, -1 if n % 2 else 1, r.uniform(200, 330), r.uniform(34, 58), 2, r.uniform(0.2, 0.9))
+    order = sorted(range(strands), key=lambda n: -abs(n - (strands - 1) / 2) + r.uniform(-0.6, 0.6))
     for n in order:
-        t = (n / (strands - 1) - 0.5)
-        foot = w / 2 + t * w * 0.94
-        waist = w / 2 + t * w * 0.24 + lean * 0.4
-        top = w / 2 - t * w * 0.42 * r.uniform(0.4, 1.2) + lean
-        pts = [(foot, h + 30), (mix(foot, waist, 0.55), h * 0.86), (waist + r.normal() * 14, h * 0.6), (w / 2 + t * w * 0.05 + r.normal() * 22 + lean * 0.7, h * 0.36), (top, h * 0.12), (top + r.normal() * 30, -40)]
-        strand(s, pts, r.uniform(66, 128), pal, seed + n, tone=-0.06 - 0.16 * abs(t) + r.uniform(-0.05, 0.05), taper=(1.0, 0.8))
+        t = n / (strands - 1) - 0.5
+        spread = w * 0.98 * t + r.normal() * 16
+        body = w * 0.30 * t
+        pts = [(mid + spread * 1.12, h + 30), (mid + spread * 0.72, h * 0.93), (core(h * 0.8) + mix(spread, body, 0.72), h * 0.80), (core(h * 0.6) + body + r.normal() * 12, h * 0.6), (core(h * 0.36) + body * 0.7 + r.normal() * 22, h * 0.36), (core(h * 0.14) + body * 1.2 + r.normal() * 16, h * 0.14), (core(0) + body * 1.7, -40)]
+        knot = r.uniform(0.2, 0.8)
+        strand(s, pts, r.uniform(84, 142), pal, seed + n, tone=0.05 - 0.30 * (t + 0.5) + r.uniform(-0.05, 0.05), taper=lambda v, k=knot: 1.0 - 0.10 * v + 0.30 * math.exp(-((v - k) / 0.05) ** 2))
     bark = []
-    for n in range(70):
-        t, y = r.uniform(-0.46, 0.46), r.uniform(0.02, 0.92) * h
-        long = r.uniform(60, 220)
-        wide = lambda v: w * (0.10 + 0.30 * abs(v / h - 0.36) ** 1.5 * 3.0)
-        way = lambda v: w / 2 + lean * (1 - v / h) + t * 2 * wide(v)
-        bark.append(stroke([(way(y), y), (way(y + long / 2) + r.normal() * 7, y + long / 2), (way(y + long), y + long)], r.uniform(3, 9), (0.2, 0.2)))
-    strokes(s, bark, [pal[0] if n % 3 else mix(pal[2], pal[3], 0.5) for n in range(70)], 4)
+    for n in range(150):
+        t, y = r.uniform(-0.5, 0.5), r.uniform(0.0, 0.94) * h
+        long = r.uniform(36, 170)
+        def way(v):
+            return core(v) + t * (w * 0.36 + w * 0.62 * smooth(0.72, 1.0, v / h))
+        bark.append(stroke([(way(y), y), (way(y + long / 2) + r.normal() * 8, y + long / 2), (way(y + long), y + long)], r.uniform(3, 11), (0.15, 0.15)))
+    inked = Sheet(s.w, s.h)
+    strokes(inked, bark, [pal[0] * 0.8 if n % 5 < 3 else mix(pal[2], pal[4], 0.45) for n in range(150)], 3)
+    k_ = (inked.a * (s.a > 0.95))[..., None] * 0.85
+    s.rgb = s.rgb * (1 - k_) + inked.rgb * k_
     if hollow:
-        x, y = w / 2 + lean * 0.45, h * 0.60
+        x, y = core(h * 0.6), h * 0.60
         ring = [(x + 62 * math.cos(q) * (1 + 0.16 * math.sin(3 * q)), y + 118 * math.sin(q)) for q in np.linspace(0, 6.28, 15)[:-1]]
         s.solid(curve(ring), pal[1:], round_=26, brush=3, rough=0.3, seed=seed + 5, tone=0.05)
-        s.lay(fill(h, w, curve([(x + (a - x) * 0.68, y + (b_ - y) * 0.76) for a, b_ in ring])), pal[0] * 0.55, 5.0)
-    for n in range(5):
-        a = r.uniform(0.1, 0.9) * h
-        sd = r.choice([-1, 1])
-        x = w / 2 + lean * (1 - a / h)
-        lg = r.uniform(120, 250)
-        limb = [(x, a + 30), (x + sd * lg * 0.4, a - r.uniform(0, 40)), (x + sd * lg * 0.75, a - r.uniform(10, 90)), (x + sd * lg * 1.15, a + r.uniform(-150, 60))]
-        strand(s, limb, r.uniform(26, 46), pal, seed + 30 + n, taper=(1, 0.05), tone=-0.04)
-        line = curve(limb, False, 12)
-        for q in range(int(r.integers(2, 5))):
-            u = r.uniform(0.35, 0.85)
-            (bx, by) = line[int(u * (len(line) - 1))]
-            t = lg * (1.0 - u) * r.uniform(0.7, 1.3)
-            up = r.choice([-1, -1, 1])
-            strand(s, [(bx, by), (bx + sd * t * 0.45, by + up * t * 0.22), (bx + sd * t * 0.85, by + up * t * 0.62)], 15 * (1.1 - u), pal, seed + 90 + n * 4 + q, taper=(1, 0.05), tone=-0.04)
-    for n in range(30):
-        ys, xs = np.where(s.a > 0.9)
-        k = r.integers(len(ys))
-        x, y = xs[k], ys[k]
-        t = r.uniform(26, 110)
-        ww = r.uniform(10, 26)
-        s.solid(curve([(x - ww, y), (x, y - 14), (x + ww, y), (x + ww * 0.7, y + t * 0.5), (x + r.normal() * 5, y + t), (x - ww * 0.8, y + t * 0.45)]) , moss, round_=9, seed=seed + 60 + n, ragged=6, brush=2, tone=-0.20, up=0.8)
-        s.a = np.minimum(s.a, 1)
+        s.lay(fill(h, s.w, curve([(x + (a - x) * 0.68, y + (b_ - y) * 0.76) for a, b_ in ring])), pal[0] * 0.55, 5.0)
+    for c in range(4):
+        y0 = (0.16 + 0.24 * c + r.uniform(-0.06, 0.06)) * h
+        x0 = core(y0) + r.uniform(-0.2, 0.1) * w * (0.8 + 1.0 * (y0 / h > 0.75))
+        for n in range(int(r.integers(7, 14))):
+            x, y = x0 + r.normal() * 42, y0 + r.normal() * 54
+            if not (0 <= int(y) < h and 0 <= int(x) < s.w) or s.a[int(y), int(x)] < 0.9:
+                continue
+            t, ww = r.uniform(24, 96), r.uniform(16, 40)
+            s.solid(curve([(x - ww, y), (x, y - 14), (x + ww, y), (x + ww * 0.7, y + t * 0.5), (x + r.normal() * 5, y + t), (x - ww * 0.8, y + t * 0.45)]), moss, round_=11, seed=seed + 160 + c * 20 + n, ragged=6, brush=2, tone=-0.16, up=0.8)
+    s.a = np.minimum(s.a, 1)
+    s.light_rim(pal[4], 0.55, (-1, -0.2), 5)
     parts, count = nd.label(s.a > 0.05)
     s.a[(parts > 0) & (parts != 1 + int(np.argmax(nd.sum(s.a > 0.05, parts, range(1, count + 1)))))] = 0
     faded(s)

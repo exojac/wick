@@ -50,16 +50,18 @@ def fern(kind, name, seed, w=300, h=240, fronds=7):
                 p, d = spine[k], spine[min(15, k + 1)] - spine[k - 1]
                 d = d / np.linalg.norm(d)
                 nrm = np.array([-d[1], d[0]]) * side
-                size = math.sin(math.pi * min(1, (k / 15) ** 0.8)) * 36 + 5
+                size = (math.sin(math.pi * min(1, (k / 15) ** 0.8)) * 36 + 5) * r.uniform(0.74, 1.16)
                 tip = p + nrm * size + d * size * 0.55
                 mid = p + nrm * size * 0.55 + d * size * 0.1
-                outs.append(stroke([p, mid, tip], 9.5, lambda v: math.sin(math.pi * min(1, v * 0.85 + 0.15)) ** 0.8))
+                outs.append(stroke([p, mid, tip], 9.5, lambda v: math.sin(math.pi * min(1, v * 0.85 + 0.15)) ** 0.8 * (0.72 + 0.3 * ((k * 7 + n) % 5) / 5)))
                 cols.append(ramp(np.array([level + (0.10 if side * a < 0 else -0.06) + r.uniform(-0.06, 0.06)]), pal)[0])
         outs.append(stroke(spine, 5, (1, 0.2)))
         cols.append(ramp(np.array([level - 0.15]), pal)[0])
         strokes(s, outs, cols, 4 + n)
     yy = np.arange(h)[:, None] / foot
     s.times(0.5 + 0.6 * (1 - smooth(0.35, 1.0, yy)) * np.ones((h, w)))
+    dabs = np.clip(noise(h, w, 18, seed + 3, 3) * 0.24 + noise(h, w, 60, seed + 4, 2) * 0.16, -0.22, 0.3)
+    s.rgb = kuwahara(np.clip(s.rgb * (1 + dabs[..., None]), 0, 1), 1)
     s.light_rim(pal[-1], 0.45, (-0.5, -0.9), 1.2)
     s.a[foot + 6:] = 0
     s.a *= 1 - smooth(foot - 16, foot + 5, np.arange(h))[:, None]

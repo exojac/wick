@@ -99,6 +99,12 @@ def masonry():
     out = Sheet(n, n)
     for f in ("rgb", "a", "z", "glow"):
         setattr(out, f, getattr(s, f)[:, n:2 * n].copy())
+    yy, xx = np.mgrid[0:n, 0:n]
+    stain = noise(n, n, 260, 217, 3, wrap=True)
+    drip = noise(n, n, 34, 218, 3, wrap=True, stretch=(0.35, 3.0))
+    soot_ = np.clip(1.0 + 0.62 * stain + 0.30 * drip, 0.35, 1.45)[..., None]
+    burnt = smooth(0.12, 0.50, stain + 0.4 * drip)[..., None]
+    out.rgb = np.clip(out.rgb * soot_ * (1 - 0.35 * burnt) + hexc("#a04a20") * 0.16 * burnt * out.rgb.mean(-1, keepdims=True) * 4, 0, 1)
     out.save("ground/brick_in")
     # the top: capstones, worn and broken, with soot and ash drifted over them
     w, h, top = 1152, 170, 52
@@ -209,15 +215,15 @@ def lava():
     yy = np.arange(h)[:, None] / h * np.ones((1, w))
     n = noise(h, w, 70, 71, 4, wrap=True, stretch=(2.6, 1))
     fine = noise(h, w, 22, 72, 3, wrap=True, stretch=(2.2, 1))
-    crust = smooth(0.10, 0.26, n + fine * 0.25) * smooth(0.02, 0.10, yy)
-    heat = np.clip(0.92 - yy * 0.85 + fine * 0.10 - n * 0.16, 0, 1)
+    crust = smooth(-0.16, 0.02, n + fine * 0.5) * smooth(0.05, 0.09, yy)
+    heat = np.clip(0.70 - yy * 0.6 + fine * 0.16 - n * 0.3, 0, 1)
     rgb = ramp(heat, [hexc("#3a0703"), hexc("#a81f06"), hexc("#ff5a12"), hexc("#ffb23c"), hexc("#fff0a8")])
     dark = ramp(np.clip(0.35 + fine * 0.4 - yy * 0.3, 0, 1), [hexc("#120405"), hexc("#2a0c0a"), hexc("#5a1c12")])
     k = (crust * 0.86)[..., None]
     s.rgb = kuwahara(rgb * (1 - k) + dark * k, 2)
     top = 12 + 5 * np.sin(np.arange(w) / w * 2 * np.pi * 5) + 3 * np.sin(np.arange(w) / w * 2 * np.pi * 11 + 1)
     s.a = smooth(-1.5, 1.5, np.arange(h)[:, None] - top[None]) * smooth(h - 3, h - 14, np.arange(h))[:, None]
-    skin = np.exp(-((np.arange(h)[:, None] - top[None] - 5) / 6.0) ** 2)[..., None]
+    skin = np.exp(-((np.arange(h)[:, None] - top[None] - 3) / 3.4) ** 2)[..., None]
     s.rgb = np.clip(s.rgb * (1 - skin) + hexc("#ffc45c") * skin, 0, 1)
     s.save("fx/lava", normal=False, glow=False)
 
@@ -319,40 +325,51 @@ def niche():
 
 
 def shock():
-    """The blow of the great bell on stone: a crown of hard light that leaps and tears."""
-    frames, w, h = 7, 640, 330
+    """The blow of the great bell on stone: light torn upward in streaks, and the dust it lifts."""
+    frames, w, h = 8, 700, 360
     out = Sheet(w * frames, h)
     r = rng(611)
-    teeth = [(-1.45 + 2.9 * (k + r.uniform(-0.3, 0.3)) / 16, r.uniform(0.45, 1.0) * (0.7 + 0.3 * abs(math.sin(k * 1.7))), r.uniform(0.05, 0.10)) for k in range(17)]
     yy, xx = np.mgrid[0:h, 0:w]
-    grain = noise(h, w, 26, 612, 3)
+    dx, dy = xx - w / 2, h - 16.0 - yy
+    d = np.sqrt((dx / 1.25) ** 2 + (dy * 1.02) ** 2)
+    puff = noise(h, w, 80, 615, 5)
+    fine = noise(h, w, 20, 616, 3)
+    streaks = [(r.uniform(-1.5, 1.5), r.uniform(0.35, 1.0) ** 0.8, r.uniform(0.6, 1.0) * (15 if k % 4 == 0 else 6), r.uniform(-0.25, 0.25), r.uniform(0, 0.28)) for k in range(74)]
     for f in range(frames):
         t = f / (frames - 1)
-        grow = 1 - (1 - t) ** 2.6
-        light, body = np.zeros((h, w)), np.zeros((h, w))
-        for a, tall, wide in teeth:
-            inner = 30 + 210 * grow ** 1.4
-            outer = 60 + (90 + 190 * tall) * (0.35 + 0.65 * grow)
-            if inner > outer - 6:
+        grow = 1 - (1 - t) ** 2.8
+        streak, lead = np.zeros((h, w)), np.zeros((h, w))
+        for (a, tall, wide, bend, late) in streaks:
+            u = np.clip((t - late * 0.5) / (1 - late * 0.5) + 0.10, 0, 1)
+            g_ = 1 - (1 - u) ** 2.4
+            outer = 40 + 290 * tall * g_
+            inner = 26 + 270 * tall * g_ ** 2.2
+            if outer - inner < 7:
                 continue
-            c, d = math.sin(a) * 1.12, -math.cos(a) * 0.92
-            n_ = (-d, c)
-            def p(u, v):
-                return (w / 2 + c * u + n_[0] * v, h - 14 + d * u + n_[1] * v)
-            ww = wide * (inner + outer) * (1.1 - 0.8 * t)
-            body = np.maximum(body, fill(h, w, np.array([p(inner, -ww * 0.4), p(mix(inner, outer, 0.4), -ww), p(outer, 0), p(mix(inner, outer, 0.4), ww), p(inner, ww * 0.4)], float)))
-            light = np.maximum(light, fill(h, w, np.array([p(inner + 8, 0), p(mix(inner, outer, 0.5), -ww * 0.55), p(outer - 4, 0), p(mix(inner, outer, 0.6), ww * 0.2)], float)))
-        ring = 60 + 240 * grow
-        dd = np.sqrt(((xx - w / 2) / 1.0) ** 2 + ((yy - h + 14) * 4.4) ** 2)
-        band = smooth(ring + 5, ring - 3, dd) * smooth(ring - 60 * (1 - t) - 10, ring - 6, dd) * (yy < h - 8)
-        a = np.clip(np.maximum(body * np.clip(1.15 - t * 0.9 + grain * 0.8 * t, 0, 1), band * (1 - t)), 0, 1) * (1 - smooth(0.62, 1.0, np.full((h, w), t)))
-        heat = np.clip(0.32 * body + 0.68 * light * (1 - t * 0.6) + band * 0.8, 0, 1)
+            def p(v):
+                q = a + bend * (v / 300)
+                return (w / 2 + math.sin(q) * v * 1.12, h - 16 - abs(math.cos(q)) * v - 4)
+            body = fill(h, w, stroke([p(inner), p(mix(inner, outer, 0.6)), p(outer)], wide * (1.15 - 0.7 * u), lambda v: math.sin(math.pi * min(1, 0.08 + 0.92 * v) ** 1.6), 8))
+            streak = np.maximum(streak, body * (1 - 0.35 * late))
+            lead = np.maximum(lead, fill(h, w, stroke([p(mix(inner, outer, 0.45)), p(mix(inner, outer, 0.8)), p(outer)], wide * 0.5 * (1.1 - 0.7 * u), lambda v: math.sin(math.pi * min(1, 0.08 + 0.92 * v) ** 1.6), 8)))
+        streak = np.maximum(streak, 0.55 * nd.gaussian_filter(streak, 5)) * np.clip(1.0 + 0.6 * fine, 0.4, 1)
+        roll = 90 + 230 * grow
+        low = np.exp(-(dy / (26 + 46 * grow)) ** 2) * smooth(roll + 20, roll - 70, np.abs(dx) + 60 * puff) * smooth(-0.35, 0.25, puff + 0.6 * fine - 0.7 * t + 0.42)
+        core = np.exp(-(d / (70 * (1 - t) + 6)) ** 2) * (1 - t) ** 1.6
+        heat = np.clip(0.30 * streak + 0.65 * lead * (1 - 0.6 * t) + core * 1.2 + 0.16 * fine * streak, 0, 1)
+        glow = ramp(heat, [hexc("#3a1a78"), hexc("#7a3cd0"), hexc("#bf90ff"), hexc("#fff4ff")])
+        dust = ramp(np.clip(0.42 + 0.5 * puff + 0.35 * fine + 0.25 * dy / 90, 0, 1), [hexc("#1c1430"), hexc("#3a2c58"), hexc("#6a5a88"), hexc("#a898bc")])
+        light = np.clip(np.maximum(streak * (1 - 0.5 * t), core), 0, 1) * (1 - smooth(0.70, 1.0, t))
+        dim = np.clip(low * 1.0, 0, 1) * (1 - smooth(0.55, 1.0, t))
+        al = light + dim * (1 - light)
+        k = np.where(al > 1e-4, light / np.maximum(al, 1e-4), 0)[..., None]
         s_ = (slice(None), slice(f * w, (f + 1) * w))
-        out.rgb[s_] = ramp(heat, [hexc("#3a1470"), hexc("#7a34d0"), hexc("#c08cff"), hexc("#fff6ff")])
-        out.a[s_] = a
-        out.glow[s_] = np.clip(light * 0.8 + band * 0.6, 0, 1)
+        edge = smooth(0, 14, yy) * smooth(0, 14, xx) * smooth(w, w - 14, xx)
+        out.rgb[s_] = kuwahara(glow * k + dust * (1 - k), 3)
+        out.a[s_] = al * edge * smooth(h, h - 8, yy)
+        out.glow[s_] = np.clip(lead * 0.7 + core, 0, 1)
     out.save("fx/shock", normal=False, glow=True)
-    lines = ["format = 1", f"cells = [{frames}, 1]", "dots = 96", "pivot = [0.5, 0.04]", "", "[[clip]]", 'name = "burst"', f"frames = {list(range(frames))}", "time = 0.045", "loop = false", ""]
+    lines = ["format = 1", f"cells = [{frames}, 1]", "dots = 92", "pivot = [0.5, 0.045]", "", "[[clip]]", 'name = "burst"', f"frames = {list(range(frames))}", "time = 0.045", "loop = false", ""]
     open(os.path.join(OUT, "fx/shock.sheet"), "w").write("\n".join(lines))
 
 
@@ -362,7 +379,9 @@ def relics():
         rock = [hexc(c) for c in KINDS[kind]["rock"]]
         pal = [mix(rock[0], rock[1], 0.4), rock[1], mix(rock[1], rock[2], 0.7), rock[2], rock[3]]
         def done(s, n):
-            s.a = s.a * 0.92
+            worn = noise(s.h, s.w, 60, n * 7 + 3, 4)
+            s.rgb = s.rgb * (0.62 + 0.3 * worn)[..., None].clip(0.35, 1)
+            s.a = s.a * np.clip(0.80 + 0.9 * worn, 0.0, 0.92)
             s.save(f"ground/{kind}_relic{n}")
         s = Sheet(330, 300)
         turns = np.linspace(0, 6.28 * 2.6, 44)

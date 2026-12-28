@@ -165,18 +165,48 @@ def plain():
     Image.new("RGBA", (8, 8), (255, 255, 255, 255)).save(os.path.join(OUT, "ui/plain.png"))
 
 
+def flame_mark(s, cx, foot, tall, wide):
+    """A small flame, soft at its edge, that leans as it burns."""
+    yy, xx = np.mgrid[0:s.h, 0:s.w]
+    for size, col in ((1.0, "#e0521a"), (0.80, "#ff9226"), (0.58, "#ffcf62"), (0.34, "#fffbe4")):
+        t, ww = tall * size, wide * size
+        o = curve([(cx + ww * 0.10, foot - t), (cx + ww * 0.28, foot - t * 0.62), (cx + ww * 0.50, foot - t * 0.30), (cx + ww * 0.34, foot - t * 0.05), (cx, foot), (cx - ww * 0.36, foot - t * 0.06), (cx - ww * 0.48, foot - t * 0.32), (cx - ww * 0.16, foot - t * 0.62)])
+        s.lay(nd.gaussian_filter(fill(s.h, s.w, o), 1.2), hexc(col))
+
+
 def shown():
-    """What is drawn over the picture."""
+    """What is drawn over the picture: flames, a cold wick, and the brass that holds them."""
+    brass = [hexc(c) for c in ("#1c110a", "#4c321a", "#8c6430", "#d0a05a", "#fff0c4")]
+    wax = [hexc(c) for c in ("#8a6a58", "#c8a688", "#f1e3cc", "#fff8ea")]
     s = Sheet(96, 120)
-    s.solid(curve([(48, 8), (72, 44), (80, 76), (48, 112), (16, 76), (24, 44)]), [hexc(c) for c in ("#c8480c", "#ff8a24", "#ffc85a", "#fff4c0")], round_=36, brush=1, rough=0)
-    s.lay(fill(s.h, s.w, curve([(48, 50), (62, 78), (48, 102), (34, 78)])), hexc("#fffce8"))
+    s.solid(curve([(26, 116), (24, 92), (34, 84), (62, 84), (72, 92), (70, 116)]), wax, round_=12, brush=1, rough=0)
+    flame_mark(s, 48, 90, 82, 50)
     s.save("ui/flame", normal=False, glow=False)
     s = Sheet(96, 120)
-    m = fill(s.h, s.w, curve([(48, 8), (72, 44), (80, 76), (48, 112), (16, 76), (24, 44)]))
-    rim = np.clip(nd.gaussian_filter(m, 2.2) - nd.binary_erosion(m > 0.5, iterations=5) * 1.0, 0, 1)
-    s.rgb[:] = hexc("#b9a8c8")
-    s.a = np.clip(rim * 1.3, 0, 1) * 0.8 + m * 0.22
+    s.solid(curve([(26, 116), (24, 92), (34, 84), (62, 84), (72, 92), (70, 116)]), [mix(c, hexc("#3a3448"), 0.62) for c in wax], round_=12, brush=1, rough=0)
+    strokes(s, [stroke([(48, 88), (47, 76), (53, 66)], 6, (1, 0.7))], [hexc("#1c1622")], 2)
+    strokes(s, [stroke([(53, 60), (46, 46), (56, 32), (49, 16)], 5, (0.8, 0.1))], [hexc("#8f86a6")], 0)
     s.save("ui/spent", normal=False, glow=False)
+    s = Sheet(220, 220)
+    yy, xx = np.mgrid[0:220, 0:220]
+    d = np.sqrt((xx - 110) ** 2 + (yy - 110) ** 2)
+    s.lay(smooth(83, 80, d), hexc("#120d18"), None, 0.82)
+    ring = np.linspace(0, 6.28, 40)
+    s.solid(stroke([(110 + 88 * math.cos(a), 110 + 88 * math.sin(a)) for a in ring], 15, (1, 1)), brass, round_=7, brush=1, rough=0.12, seed=3)
+    for k in range(6):
+        a = k / 6 * math.tau - math.pi / 2
+        s.solid(curve([(110 + 88 * math.cos(a) + 15 * math.cos(q), 110 + 88 * math.sin(a) + 15 * math.sin(q)) for q in np.linspace(0, 6.28, 12)[:-1]]), brass, round_=8, brush=1, rough=0, tone=-0.04)
+        s.lay(fill(220, 220, curve([(110 + 88 * math.cos(a) + 9 * math.cos(q), 110 + 88 * math.sin(a) + 9 * math.sin(q)) for q in np.linspace(0, 6.28, 12)[:-1]])), hexc("#1a1018"))
+    s.save("ui/housing", normal=False, glow=False)
+    s = Sheet(1240, 120)
+    s.solid(np.array([(90, 42), (1150, 42), (1150, 78), (90, 78)], float), brass, round_=8, brush=2, rough=0.1, seed=5)
+    s.lay(fill(120, 1240, np.array([(100, 50), (1140, 50), (1140, 70), (100, 70)], float)), hexc("#0c0812"))
+    for sd, x in ((-1, 90), (1, 1150)):
+        s.solid(stroke([(x, 60), (x + sd * 34, 26), (x + sd * 66, 40), (x + sd * 54, 62), (x + sd * 38, 54)], 13, (1, 0.35)), brass, round_=6, brush=1, rough=0)
+        s.solid(stroke([(x, 60), (x + sd * 34, 94), (x + sd * 66, 80), (x + sd * 54, 60), (x + sd * 38, 66)], 13, (1, 0.35)), brass, round_=6, brush=1, rough=0)
+        s.solid(curve([(x - 17, 60), (x, 32), (x + 17, 60), (x, 88)]), brass, round_=9, brush=1, rough=0, tone=0.05)
+    s.solid(curve([(620, 8), (650, 40), (662, 46), (578, 46), (590, 40)]), brass, round_=9, brush=1, rough=0)
+    s.save("ui/rail", normal=False, glow=False)
 
 
 ALL = dict(perch=perch, lantern=lantern, jar=jar, ember=ember, gift=gift, gate=gate, thorns=thorns, lift=lift, arc=arc, shown=shown)

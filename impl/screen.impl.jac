@@ -27,6 +27,14 @@ impl Screen.draw(panel: Panel, near: str, ask: bool, boss: float, begun: float) 
     );
     pop = max(0.0, 1.0 - self.since * 3.2);
     (x0, y0) = (34.0 * s, 26.0 * s);
+    panel.picture(
+        "ui/housing",
+        x0 - 3.75 * s,
+        y0 + 0.25 * s,
+        67.5 * s,
+        67.5 * s,
+        tone(0xffffffff, seen),
+    );
     for k in range(6) {
         full = k < round(self.wax * 6.0 + 0.2);
         turn = k / 6.0 * math.tau - math.pi / 2.0;
@@ -77,16 +85,12 @@ impl Screen.draw(panel: Panel, near: str, ask: bool, boss: float, begun: float) 
     );
     if boss > 0.0 {
         (w, x, y) = (520.0 * s, panel.width / 2.0, panel.height - 62.0 * s);
-        panel.text("The Snuffer", x, y - 32.0 * s, 24.0 * s, 0xe8d8ffff, "center");
-        panel.box(
-            x - w / 2.0 - 3.0 * s,
-            y - 3.0 * s,
-            w + 6.0 * s,
-            12.0 * s,
-            0x0a0612cc,
-            6.0 * s,
+        panel.text("The Snuffer", x, y - 52.0 * s, 24.0 * s, 0xe8d8ffff, "center");
+        panel.picture(
+            "ui/rail", x - w * 0.5962, y - 27.0 * s, w * 1.1923, 60.0 * s, 0xffffffff
         );
-        panel.box(x - w / 2.0, y, w * boss, 6.0 * s, 0xc88cffff, 3.0 * s);
+        panel.box(x - w / 2.0, y - 1.5 * s, w * boss, 9.0 * s, 0xb070f0ff, 2.0 * s);
+        panel.box(x - w / 2.0, y - 1.5 * s, w * boss, 3.0 * s, 0xe8ccffff, 1.5 * s);
     }
     said = near;
     if ask {

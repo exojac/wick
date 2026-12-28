@@ -418,8 +418,8 @@ impl Hero._pose(stage: Stage) {
                 values=(gone, 0.0, 0.0, 0.0),
             ),
         );
-    } elif self.dazed > 0.16 {
-        stage.dye("hero", Dye(tint=(1.7, 1.2, 1.1), wash=(1.0, 0.5, 0.3), washed=0.25));
+    } elif self.dazed > 0.2 {
+        stage.dye("hero", Dye(tint=(1.9, 1.8, 1.7)));
     } elif self.safe > 0.0
         and self.dashing <= 0.0
         and self.tale.clock * 11.0 % 1.0 < 0.45

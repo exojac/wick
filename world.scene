@@ -58,7 +58,7 @@ image = "fx/glow"
 wide = 3.0
 tall = 3.0
 color = [1.0, 0.55, 0.2]
-alpha = 0.34
+alpha = 0.2
 add = 1.0
 lit = 0.0
 haze = 0.0
@@ -2060,8 +2060,8 @@ at = [-29.6063, 5.3803, -0.012]
 turn = [0.0, 0.0, -8.2091]
 
 [entity.Sprite]
-image = "ground/root_relic3"
-dots = 135.6378
+image = "ground/root_relic1"
+dots = 128.7193
 mirror = false
 order = 1
 
@@ -2069,47 +2069,47 @@ order = 1
 id = "relic-2"
 name = "relic-2"
 at = [-13.3659, -1.5304, -0.012]
-turn = [0.0, 0.0, 13.9803]
+turn = [0.0, 0.0, 13.7279]
 
 [entity.Sprite]
-image = "ground/root_relic1"
-dots = 155.3699
+image = "ground/root_relic2"
+dots = 130.9894
 mirror = false
 order = 1
 
 [[entity]]
 id = "relic-3"
 name = "relic-3"
-at = [-7.0566, -1.6677, -0.012]
-turn = [0.0, 0.0, 21.075]
+at = [-4.3053, -1.4399, -0.012]
+turn = [0.0, 0.0, -12.9495]
 
 [entity.Sprite]
-image = "ground/root_relic4"
-dots = 130.3598
-mirror = false
+image = "ground/root_relic3"
+dots = 148.8112
+mirror = true
 order = 1
 
 [[entity]]
 id = "relic-4"
 name = "relic-4"
-at = [1.157, -1.6371, -0.012]
-turn = [0.0, 0.0, 18.1833]
+at = [5.4205, -1.6464, -0.012]
+turn = [0.0, 0.0, 13.1889]
 
 [entity.Sprite]
-image = "ground/root_relic3"
-dots = 140.9411
-mirror = true
+image = "ground/root_relic4"
+dots = 143.7549
+mirror = false
 order = 1
 
 [[entity]]
 id = "relic-5"
 name = "relic-5"
-at = [18.9916, -0.1974, -0.012]
-turn = [0.0, 0.0, 2.5726]
+at = [13.0146, -0.0897, -0.012]
+turn = [0.0, 0.0, -0.0931]
 
 [entity.Sprite]
-image = "ground/root_relic4"
-dots = 148.4039
+image = "ground/root_relic1"
+dots = 146.213
 mirror = true
 order = 1
 
@@ -2317,8 +2317,8 @@ at = [31.657, -0.8884, -0.012]
 turn = [0.0, 0.0, -4.735]
 
 [entity.Sprite]
-image = "ground/root_relic3"
-dots = 149.8227
+image = "ground/root_relic2"
+dots = 138.9925
 mirror = false
 order = 1
 
@@ -2326,11 +2326,11 @@ order = 1
 id = "relic-7"
 name = "relic-7"
 at = [37.7343, -0.5575, -0.012]
-turn = [0.0, 0.0, -17.9903]
+turn = [0.0, 0.0, 18.8639]
 
 [entity.Sprite]
-image = "ground/root_relic1"
-dots = 160.1849
+image = "ground/root_relic3"
+dots = 145.3179
 mirror = true
 order = 1
 
@@ -2479,8 +2479,8 @@ at = [46.4347, -5.7845, -0.012]
 turn = [0.0, 0.0, 9.9595]
 
 [entity.Sprite]
-image = "ground/root_relic2"
-dots = 143.1673
+image = "ground/root_relic4"
+dots = 136.5714
 mirror = false
 order = 1
 
@@ -2637,8 +2637,8 @@ at = [59.3296, -0.5514, -0.012]
 turn = [0.0, 0.0, 8.2295]
 
 [entity.Sprite]
-image = "ground/root_relic2"
-dots = 142.9913
+image = "ground/root_relic1"
+dots = 138.9697
 mirror = false
 order = 1
 
@@ -2646,47 +2646,35 @@ order = 1
 id = "relic-10"
 name = "relic-10"
 at = [66.7723, -0.2729, -0.012]
-turn = [0.0, 0.0, 21.4583]
+turn = [0.0, 0.0, -7.0366]
 
 [entity.Sprite]
-image = "ground/root_relic4"
-dots = 135.9032
-mirror = false
+image = "ground/root_relic2"
+dots = 140.3171
+mirror = true
 order = 1
 
 [[entity]]
 id = "relic-11"
 name = "relic-11"
-at = [72.9972, -0.958, -0.012]
-turn = [0.0, 0.0, -12.8523]
+at = [76.534, -0.781, -0.012]
+turn = [0.0, 0.0, -23.764]
 
 [entity.Sprite]
-image = "ground/root_relic2"
-dots = 120.2212
+image = "ground/root_relic3"
+dots = 147.7517
 mirror = false
 order = 1
 
 [[entity]]
 id = "relic-12"
 name = "relic-12"
-at = [79.3161, -1.0738, -0.012]
-turn = [0.0, 0.0, 10.2311]
+at = [83.0791, -0.8025, -0.012]
+turn = [0.0, 0.0, 8.5533]
 
 [entity.Sprite]
-image = "ground/root_relic3"
-dots = 159.2747
-mirror = true
-order = 1
-
-[[entity]]
-id = "relic-13"
-name = "relic-13"
-at = [85.1807, -1.1536, -0.012]
-turn = [0.0, 0.0, 16.1003]
-
-[entity.Sprite]
-image = "ground/root_relic3"
-dots = 154.9546
+image = "ground/root_relic4"
+dots = 150.0194
 mirror = false
 order = 1
 
@@ -2984,15 +2972,15 @@ words = ""
 reach = 0.1
 
 [[entity]]
-id = "relic-14"
-name = "relic-14"
+id = "relic-13"
+name = "relic-13"
 at = [94.017, -6.1487, -0.012]
 turn = [0.0, 0.0, 0.3599]
 
 [entity.Sprite]
-image = "ground/root_relic3"
-dots = 137.0229
-mirror = true
+image = "ground/root_relic1"
+dots = 144.8176
+mirror = false
 order = 1
 
 [[entity]]
@@ -5704,99 +5692,123 @@ tall = 46.0
 away = 0.0
 
 [[entity]]
-id = "relic-15"
-name = "relic-15"
+id = "relic-14"
+name = "relic-14"
 at = [101.6754, -11.5462, -0.012]
 turn = [0.0, 0.0, -11.362]
 
 [entity.Sprite]
-image = "ground/drown_relic1"
-dots = 132.1448
-mirror = true
+image = "ground/drown_relic2"
+dots = 144.1625
+mirror = false
+order = 1
+
+[[entity]]
+id = "relic-15"
+name = "relic-15"
+at = [108.1338, -24.1695, -0.012]
+turn = [0.0, 0.0, -11.9615]
+
+[entity.Sprite]
+image = "ground/drown_relic3"
+dots = 131.7948
+mirror = false
 order = 1
 
 [[entity]]
 id = "relic-16"
 name = "relic-16"
-at = [108.1338, -24.1695, -0.012]
-turn = [0.0, 0.0, 23.5643]
+at = [118.093, -24.8985, -0.012]
+turn = [0.0, 0.0, 6.5284]
 
 [entity.Sprite]
 image = "ground/drown_relic4"
-dots = 131.2861
+dots = 159.1049
 mirror = false
 order = 1
 
 [[entity]]
 id = "relic-17"
 name = "relic-17"
-at = [117.6939, -24.8801, -0.012]
-turn = [0.0, 0.0, 21.1945]
+at = [127.83, -24.5506, -0.012]
+turn = [0.0, 0.0, -23.2398]
 
 [entity.Sprite]
 image = "ground/drown_relic1"
-dots = 148.6203
+dots = 154.5185
 mirror = false
 order = 1
 
 [[entity]]
 id = "relic-18"
 name = "relic-18"
-at = [125.4748, -24.6415, -0.012]
-turn = [0.0, 0.0, -17.0495]
+at = [140.6377, -30.448, -0.012]
+turn = [0.0, 0.0, -7.759]
 
 [entity.Sprite]
 image = "ground/drown_relic2"
-dots = 131.5611
+dots = 140.6147
 mirror = false
 order = 1
 
 [[entity]]
 id = "relic-19"
 name = "relic-19"
-at = [142.5967, -30.2447, -0.012]
-turn = [0.0, 0.0, -19.0033]
+at = [149.1502, -29.257, -0.012]
+turn = [0.0, 0.0, -4.6436]
 
 [entity.Sprite]
-image = "ground/drown_relic1"
-dots = 150.1252
+image = "ground/drown_relic3"
+dots = 145.9974
 mirror = false
 order = 1
 
 [[entity]]
 id = "relic-20"
 name = "relic-20"
-at = [158.0111, -24.2887, -0.012]
-turn = [0.0, 0.0, 2.7999]
+at = [155.74, -24.289, -0.012]
+turn = [0.0, 0.0, 20.578]
 
 [entity.Sprite]
-image = "ground/drown_relic2"
+image = "ground/drown_relic4"
 dots = 148.2745
-mirror = false
+mirror = true
 order = 1
 
 [[entity]]
 id = "relic-21"
 name = "relic-21"
-at = [167.6903, -32.0069, -0.012]
-turn = [0.0, 0.0, 17.08]
+at = [169.0258, -31.9635, -0.012]
+turn = [0.0, 0.0, -6.6886]
 
 [entity.Sprite]
-image = "ground/drown_relic2"
-dots = 125.2275
-mirror = false
+image = "ground/drown_relic1"
+dots = 158.5125
+mirror = true
 order = 1
 
 [[entity]]
 id = "relic-22"
 name = "relic-22"
-at = [174.8133, -32.2074, -0.012]
-turn = [0.0, 0.0, -0.6519]
+at = [175.8582, -32.2778, -0.012]
+turn = [0.0, 0.0, 4.2566]
+
+[entity.Sprite]
+image = "ground/drown_relic2"
+dots = 143.1222
+mirror = false
+order = 1
+
+[[entity]]
+id = "relic-23"
+name = "relic-23"
+at = [183.9047, -24.6485, -0.012]
+turn = [0.0, 0.0, 1.0771]
 
 [entity.Sprite]
 image = "ground/drown_relic3"
-dots = 143.1222
-mirror = true
+dots = 133.0041
+mirror = false
 order = 1
 
 [[entity]]
@@ -5849,7 +5861,7 @@ wide = 19.4
 deep = 6.4
 color = [0.035, 0.15, 0.36]
 low = [0.006, 0.02, 0.09]
-alpha = 0.34
+alpha = 0.2
 gleam = [0.45, 0.75, 1.0]
 bend = 0.012
 
@@ -5863,7 +5875,7 @@ wide = 22.4
 deep = 8.6
 color = [0.05, 0.13, 0.38]
 low = [0.008, 0.015, 0.08]
-alpha = 0.34
+alpha = 0.2
 gleam = [0.55, 0.68, 1.0]
 bend = 0.012
 
@@ -6588,6 +6600,178 @@ mirror = true
 land = "drown"
 
 [[entity]]
+id = "bubbles-3"
+name = "bubbles-3"
+at = [143.4, -28.2, -0.2]
+
+[entity.Particles]
+rate = 9.0
+life = 4.6
+speed = 0.9
+vary = 0.6
+spread = 16.0
+radius = 8.0
+pull = [0.0, 0.25, 0.0]
+size = 0.07
+sizes = [0.5, 1.0, 1.1]
+color = [0.62, 0.86, 1.0]
+alpha = 0.55
+
+[[entity]]
+id = "shaft-5"
+name = "shaft-5"
+at = [137.0, -23.2, 0.5]
+
+[entity.Sprite]
+image = "fx/ray"
+wide = 2.4
+tall = 7.5
+pivot_y = 1.0
+color = [0.55, 0.85, 1.0]
+alpha = 0.34
+add = 1.0
+lit = 0.0
+haze = 0.0
+order = -1
+
+[[entity]]
+id = "shaft-6"
+name = "shaft-6"
+at = [141.16, -23.2, 0.9]
+
+[entity.Sprite]
+image = "fx/ray"
+wide = 3.4
+tall = 7.5
+pivot_y = 1.0
+color = [0.55, 0.85, 1.0]
+alpha = 0.34
+add = 1.0
+lit = 0.0
+haze = 0.0
+order = -1
+
+[[entity]]
+id = "shaft-7"
+name = "shaft-7"
+at = [145.32, -23.2, 0.5]
+
+[entity.Sprite]
+image = "fx/ray"
+wide = 2.4
+tall = 7.5
+pivot_y = 1.0
+color = [0.55, 0.85, 1.0]
+alpha = 0.34
+add = 1.0
+lit = 0.0
+haze = 0.0
+order = -1
+
+[[entity]]
+id = "shaft-8"
+name = "shaft-8"
+at = [149.48, -23.2, 0.9]
+
+[entity.Sprite]
+image = "fx/ray"
+wide = 3.4
+tall = 7.5
+pivot_y = 1.0
+color = [0.55, 0.85, 1.0]
+alpha = 0.34
+add = 1.0
+lit = 0.0
+haze = 0.0
+order = -1
+
+[[entity]]
+id = "bubbles-4"
+name = "bubbles-4"
+at = [172.6, -30.2, -0.2]
+
+[entity.Particles]
+rate = 9.0
+life = 4.6
+speed = 0.9
+vary = 0.6
+spread = 16.0
+radius = 9.0
+pull = [0.0, 0.25, 0.0]
+size = 0.07
+sizes = [0.5, 1.0, 1.1]
+color = [0.62, 0.86, 1.0]
+alpha = 0.55
+
+[[entity]]
+id = "shaft-9"
+name = "shaft-9"
+at = [165.4, -25.2, 0.5]
+
+[entity.Sprite]
+image = "fx/ray"
+wide = 2.4
+tall = 7.5
+pivot_y = 1.0
+color = [0.55, 0.85, 1.0]
+alpha = 0.34
+add = 1.0
+lit = 0.0
+haze = 0.0
+order = -1
+
+[[entity]]
+id = "shaft-10"
+name = "shaft-10"
+at = [170.08, -25.2, 0.9]
+
+[entity.Sprite]
+image = "fx/ray"
+wide = 3.4
+tall = 7.5
+pivot_y = 1.0
+color = [0.55, 0.85, 1.0]
+alpha = 0.34
+add = 1.0
+lit = 0.0
+haze = 0.0
+order = -1
+
+[[entity]]
+id = "shaft-11"
+name = "shaft-11"
+at = [174.76, -25.2, 0.5]
+
+[entity.Sprite]
+image = "fx/ray"
+wide = 2.4
+tall = 7.5
+pivot_y = 1.0
+color = [0.55, 0.85, 1.0]
+alpha = 0.34
+add = 1.0
+lit = 0.0
+haze = 0.0
+order = -1
+
+[[entity]]
+id = "shaft-12"
+name = "shaft-12"
+at = [179.44, -25.2, 0.9]
+
+[entity.Sprite]
+image = "fx/ray"
+wide = 3.4
+tall = 7.5
+pivot_y = 1.0
+color = [0.55, 0.85, 1.0]
+alpha = 0.34
+add = 1.0
+lit = 0.0
+haze = 0.0
+order = -1
+
+[[entity]]
 id = "sign-7"
 name = "sign-7"
 at = [184.4, -20.0, 0.0]
@@ -6690,7 +6874,7 @@ reach = 5.0
 [[entity]]
 id = "shroom2-3"
 name = "shroom2-3"
-at = [124.4, -22.9, 0.3]
+at = [130.6, -23.0, 0.3]
 
 [entity.Sprite]
 image = "flora/drown_shroom2"
@@ -6705,7 +6889,7 @@ mirror = false
 [[entity]]
 id = "glow-17"
 name = "glow-17"
-at = [124.4, -21.22, -0.5]
+at = [130.6, -21.32, -0.5]
 
 [entity.Light]
 color = [0.72, 0.5, 1.0]
@@ -7337,7 +7521,7 @@ haze = 0.0
 [[entity]]
 id = "chain-8"
 name = "chain-8"
-at = [156.6, -13.4, 0.35]
+at = [160.4, -13.4, 0.35]
 
 [entity.Sprite]
 wide = 0.05
@@ -7350,7 +7534,7 @@ order = -3
 [[entity]]
 id = "lantern-8"
 name = "lantern-8"
-at = [156.6, -17.6, 0.35]
+at = [160.4, -17.6, 0.35]
 
 [entity.Sprite]
 image = "props/lantern"
@@ -7363,7 +7547,7 @@ order = -2
 [[entity]]
 id = "lanternlight-8"
 name = "lanternlight-8"
-at = [156.6, -18.8, -0.7]
+at = [160.4, -18.8, -0.7]
 
 [entity.Light]
 color = [1.0, 0.66, 0.3]
@@ -7373,7 +7557,7 @@ reach = 7.0
 [[entity]]
 id = "halo-10"
 name = "halo-10"
-at = [156.6, -18.8, 0.5]
+at = [160.4, -18.8, 0.5]
 
 [entity.Sprite]
 image = "fx/glow"
@@ -9298,15 +9482,15 @@ tall = 19.5
 away = 0.0
 
 [[entity]]
-id = "relic-23"
-name = "relic-23"
+id = "relic-24"
+name = "relic-24"
 at = [191.3516, 2.1713, -0.012]
 turn = [0.0, 0.0, 20.2382]
 
 [entity.Sprite]
-image = "ground/kiln_relic1"
-dots = 161.7528
-mirror = true
+image = "ground/kiln_relic4"
+dots = 162.2252
+mirror = false
 order = 1
 
 [[entity]]
@@ -9442,11 +9626,11 @@ roam = 2.0
 [[entity]]
 id = "fire1"
 name = "fire1"
-at = [216.0, 0.35, 0.3]
+at = [216.0, 0.42, -0.07]
 
 [entity.Sprite]
 image = "fx/lava"
-wide = 16.0
+wide = 13.96
 tall = 3.0
 tiled = true
 dots = 100.0
@@ -9948,15 +10132,15 @@ kind = "acolyte"
 roam = 2.0
 
 [[entity]]
-id = "relic-24"
-name = "relic-24"
+id = "relic-25"
+name = "relic-25"
 at = [249.6515, 0.927, -0.012]
 turn = [0.0, 0.0, -11.1526]
 
 [entity.Sprite]
-image = "ground/kiln_relic3"
-dots = 147.7771
-mirror = true
+image = "ground/kiln_relic1"
+dots = 159.5999
+mirror = false
 order = 1
 
 [[entity]]
@@ -10082,11 +10266,11 @@ tall = 0.95
 [[entity]]
 id = "fire2"
 name = "fire2"
-at = [266.4, 0.75, 0.3]
+at = [266.5, 0.82, -0.07]
 
 [entity.Sprite]
 image = "fx/lava"
-wide = 11.0
+wide = 8.96
 tall = 3.0
 tiled = true
 dots = 100.0
@@ -12367,122 +12551,122 @@ tall = 16.6
 away = 0.0
 
 [[entity]]
-id = "relic-25"
-name = "relic-25"
+id = "relic-26"
+name = "relic-26"
 at = [287.6918, 5.7781, -0.017]
 turn = [0.0, 0.0, 10.7586]
 
 [entity.Sprite]
 image = "ground/root_relic2"
-dots = 154.5215
+dots = 128.4282
 mirror = false
-order = 1
-
-[[entity]]
-id = "relic-26"
-name = "relic-26"
-at = [297.57, 6.0179, -0.017]
-turn = [0.0, 0.0, -15.7722]
-
-[entity.Sprite]
-image = "ground/root_relic4"
-dots = 135.6268
-mirror = true
 order = 1
 
 [[entity]]
 id = "relic-27"
 name = "relic-27"
-at = [304.4699, 5.8643, -0.017]
-turn = [0.0, 0.0, -5.4447]
+at = [297.57, 6.0179, -0.017]
+turn = [0.0, 0.0, -7.3314]
 
 [entity.Sprite]
 image = "ground/root_relic3"
-dots = 161.3949
-mirror = false
+dots = 143.8379
+mirror = true
 order = 1
 
 [[entity]]
 id = "relic-28"
 name = "relic-28"
-at = [313.2695, 5.7519, -0.017]
-turn = [0.0, 0.0, -23.7365]
+at = [303.8414, 5.8945, -0.017]
+turn = [0.0, 0.0, 20.1545]
 
 [entity.Sprite]
-image = "ground/root_relic2"
-dots = 143.6695
-mirror = false
+image = "ground/root_relic4"
+dots = 136.7168
+mirror = true
 order = 1
 
 [[entity]]
 id = "relic-29"
 name = "relic-29"
-at = [320.7115, 5.9107, -0.017]
-turn = [0.0, 0.0, 20.9068]
+at = [311.0809, 5.6834, -0.017]
+turn = [0.0, 0.0, -18.5899]
 
 [entity.Sprite]
-image = "ground/root_relic2"
-dots = 158.6776
+image = "ground/root_relic1"
+dots = 146.8304
 mirror = false
 order = 1
 
 [[entity]]
 id = "relic-30"
 name = "relic-30"
-at = [329.2222, 5.5878, -0.017]
-turn = [0.0, 0.0, -14.7228]
+at = [318.9479, 6.0473, -0.017]
+turn = [0.0, 0.0, -15.8797]
 
 [entity.Sprite]
-image = "ground/root_relic4"
-dots = 160.1291
-mirror = true
+image = "ground/root_relic2"
+dots = 139.4202
+mirror = false
 order = 1
 
 [[entity]]
 id = "relic-31"
 name = "relic-31"
-at = [339.0215, 6.1355, -0.017]
-turn = [0.0, 0.0, 6.9601]
+at = [328.3157, 5.5916, -0.017]
+turn = [0.0, 0.0, 21.8936]
 
 [entity.Sprite]
-image = "ground/root_relic1"
-dots = 156.2929
-mirror = true
+image = "ground/root_relic3"
+dots = 150.1074
+mirror = false
 order = 1
 
 [[entity]]
 id = "relic-32"
 name = "relic-32"
-at = [348.8315, 6.759, -0.017]
-turn = [0.0, 0.0, -15.2791]
+at = [336.7217, 5.8412, -0.017]
+turn = [0.0, 0.0, 5.7332]
 
 [entity.Sprite]
 image = "ground/root_relic4"
-dots = 156.2955
-mirror = true
+dots = 128.6973
+mirror = false
 order = 1
 
 [[entity]]
 id = "relic-33"
 name = "relic-33"
-at = [356.5887, 7.3637, -0.017]
-turn = [0.0, 0.0, 23.3558]
+at = [345.6056, 6.5172, -0.017]
+turn = [0.0, 0.0, 21.9736]
 
 [entity.Sprite]
-image = "ground/root_relic3"
-dots = 143.6134
+image = "ground/root_relic1"
+dots = 149.0251
 mirror = true
 order = 1
 
 [[entity]]
 id = "relic-34"
 name = "relic-34"
-at = [363.8263, 7.7016, -0.017]
-turn = [0.0, 0.0, 6.6921]
+at = [354.7357, 7.0112, -0.017]
+turn = [0.0, 0.0, 0.077]
+
+[entity.Sprite]
+image = "ground/root_relic2"
+dots = 156.2955
+mirror = true
+order = 1
+
+[[entity]]
+id = "relic-35"
+name = "relic-35"
+at = [362.1772, 7.4505, -0.017]
+turn = [0.0, 0.0, 23.3558]
 
 [entity.Sprite]
 image = "ground/root_relic3"
-dots = 131.437
+dots = 143.6134
 mirror = false
 order = 1
 

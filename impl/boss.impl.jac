@@ -67,7 +67,7 @@ impl Boss._wave(stage: Stage, x: float) {
                 lit=0.0,
                 haze=0.0,
                 shine=1.4,
-                order=7,
+                order=2,
             ),
             "Animator": Animator(clip="burst"),
         },

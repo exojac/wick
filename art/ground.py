@@ -43,6 +43,8 @@ def inside(kind, seed):
     tone = (r.random(46)[who] - 0.5) * 0.16
     v = 0.30 + (lam - 0.5) * 0.55 + tone + noise(n, n, 60, seed + 5, 4, wrap=True) * 0.09
     v -= (1 - smooth(0, 9, gap)) * 0.22
+    warp = noise(n, n, 240, seed + 7, 3, wrap=True)
+    v += 0.075 * np.sin(yy / n * 2 * np.pi * 3 + warp * 3.0) + 0.11 * noise(n, n, 300, seed + 8, 2, wrap=True)
     rgb = ramp(np.clip(v, 0.02, 0.8), pal)
     big = np.pad(rgb, ((12, 12), (12, 12), (0, 0)), mode="wrap")
     rgb = kuwahara(big, 5)[12:-12, 12:-12]
