@@ -14,7 +14,7 @@ A painted 2D game of running, leaping and striking, written in Jac on JacGame, t
 - **Three gifts that open the way:** Draft, to dash. Drip, to hold to a wall and leap from it. Updraft, to leap again in the air.
 - **Six kinds of the Dimmed to strike,** wax to mend with, and the Snuffer, who put the lights out.
 - **Places to rest,** where the light is kept, and a map that fills in as you go.
-- **Pictures made by code:** the Python in `art/` painted every picture, wrote every sound but the scores, and laid the world out.
+- **Pictures made by code:** the program in `art/` painted every picture, wrote every sound and score, and laid the world out. It is Jac too, on NumPy, SciPy and Pillow.
 - **A bot that finishes it:** the test carries the light from the first step to the last.
 
 ## Play it
@@ -52,9 +52,20 @@ exojac test          # the bot plays it to the end
 | `menus.jac`, `screen.jac` | The opening, the map and what is drawn over the picture |
 | `rules.jac` | The game, a step at a time |
 | `trial.jac`, `trial.test.jac` | The bot, and the test that plays the game with it |
-| `art` | The Python that made the pictures, the sounds and the world. It needs NumPy, SciPy and Pillow |
+| `art` | The program that makes the pictures, the sounds, the music and the world. The game doesn't need it to run |
 
-`art/world.py` writes `world.scene` anew. Once the scene is edited by hand, leave that script alone.
+## Paint it again
+
+`art` is a project of its own, in a space that runs on Python so that it can use NumPy, SciPy and Pillow. It needs an exojac newer than 0.8.10: up to that one, SciPy could not be imported in an app.
+
+```sh
+cd art
+exojac install                   # NumPy, SciPy and Pillow, as jac.lock has them
+exojac run art -- flora          # every plant
+exojac run art -- flora drown    # the Drowned Choir's alone
+```
+
+The parts are `ground`, `back`, `flora`, `props`, `extra`, `hero`, `foes`, `kept`, `effects`, `music`, `sound` and `world`. Each writes over what is in `assets`, and some of what is there was made with earlier versions of these programs, so a picture made again may differ a little from the one it replaces. `world` writes `world.scene` anew: once the scene is edited by hand, leave that part alone.
 
 ## License
 
