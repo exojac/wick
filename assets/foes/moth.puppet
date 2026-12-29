@@ -50,39 +50,37 @@ at = [-46, -54, 92, 106]
 
 [[clip]]
 name = "fly"
-time = 0.26
+seconds = 0.26
 loop = true
-ease = "flow"
-turn.wing_a = [0, -46, 0.13, 34]
-turn.wing_b = [0, 46, 0.13, -34]
-turn.body = [0, 3, 0.13, -3]
-move.body = [0, 0, 10, 0.13, 0, -8]
+turn.wing_a = [[0, -46], [0.13, 34]]
+turn.wing_b = [[0, 46], [0.13, -34]]
+turn.body = [[0, 3], [0.13, -3]]
+move.body = [[0, 0, 10], [0.13, 0, -8]]
 
 [[clip]]
 name = "windup"
-time = 0.45
+seconds = 0.45
 loop = false
-ease = "smooth"
-turn.wing_a = [0, 0, 0.45, -74]
-turn.wing_b = [0, 0, 0.45, 74]
-turn.body = [0, 0, 0.45, 26]
-move.body = [0, 0, 0, 0.45, -12, 26]
+ease = "both"
+turn.wing_a = [[0, 0], [0.45, -74]]
+turn.wing_b = [[0, 0], [0.45, 74]]
+turn.body = [[0, 0], [0.45, 26]]
+move.body = [[0, 0, 0], [0.45, -12, 26]]
 
 [[clip]]
 name = "dive"
-time = 0.2
+seconds = 0.2
 loop = true
-ease = "flow"
-turn.wing_a = [0, 58, 0.1, 50]
-turn.wing_b = [0, -58, 0.1, -50]
-turn.body = [0, -34]
+turn.wing_a = [[0, 58], [0.1, 50]]
+turn.wing_b = [[0, -58], [0.1, -50]]
+turn.body = [[0, -34]]
 
 [[clip]]
 name = "hurt"
-time = 0.24
+seconds = 0.24
 loop = false
-ease = "smooth"
-turn.body = [0, 60, 0.24, 0]
-turn.wing_a = [0, -80, 0.24, 0]
-turn.wing_b = [0, 80, 0.24, 0]
-size.root = [0, 1.2, 0.8, 0.24, 1, 1]
+ease = "both"
+turn.body = [[0, 60], [0.24, 0]]
+turn.wing_a = [[0, -80], [0.24, 0]]
+turn.wing_b = [[0, 80], [0.24, 0]]
+size.root = [[0, 1.2, 0.8], [0.24, 1, 1]]

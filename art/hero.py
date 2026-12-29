@@ -209,8 +209,11 @@ BONES = [
 CAPE = [5, 6, 7]
 
 
+EASES = {"smooth": "both", "linear": "linear", "hold": "hold"}
+
+
 def fmt(rows):
-    return "[" + ", ".join(f"{v:g}" for r in rows for v in r) + "]"
+    return "[" + ", ".join("[" + ", ".join(f"{v:g}" for v in r) + "]" for r in rows) + "]"
 
 
 CLIPS = {
@@ -252,17 +255,17 @@ def write():
     for clip, at in (("strike_a", [0, 14, 350, 230]), ("strike_b", [0, 14, 350, 230]), ("strike_up", [-140, 170, 280, 290]), ("strike_down", [-130, -200, 260, 260])):
         out += ['[[box]]', 'name = "blade"', 'bone = "root"', f"at = {at}", f'clip = "{clip}"', "from = 0.0", "to = 0.14", ""]
     for name, c in CLIPS.items():
-        out += ["[[clip]]", f'name = "{name}"', f"time = {c['time']}"] + (["loop = false"] if c.get("loop") is False else []) + ([f'ease = "{c["ease"]}"'] if "ease" in c else [])
+        out += ["[[clip]]", f'name = "{name}"', f"seconds = {c['time']}"] + (["loop = false"] if c.get("loop") is False else []) + ([f'ease = "{EASES[c["ease"]]}"'] if EASES.get(c.get("ease")) else [])
         for what in ("turn", "move", "size"):
             for bone, rows in c.get(what, {}).items():
                 out.append(f"{what}.{bone} = {fmt(rows)}")
         for m, at in c.get("marks", {}).items():
             out.append(f"marks.{m} = {at}")
         if name == "idle":
-            out.append('show.lids = [0.0, "", 1.9, "hero/blink", 2.02, ""]')
+            out.append('show.lids = [[0.0, ""], [1.9, "hero/blink"], [2.02, ""]]')
         face = dict(strike_a="set", strike_b="set", strike_up="set", strike_down="set", dash="set", cling="set", hurt="hurt", fall="wide", sit="calm", heal="calm", run="set").get(name)
         if face:
-            out.append(f'show.lids = [0.0, "hero/{face}"]')
+            out.append(f'show.lids = [[0.0, "hero/{face}"]]')
         out.append("")
     open(os.path.join(OUT, "hero/wick.puppet"), "w").write("\n".join(out))
     m = ['format = 1', 'start = "stand"', '', '[[act]]', 'name = "stand"', 'by = "speed"', 'clips = [["idle", 0.0], ["run", 5.5]]', '']

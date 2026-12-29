@@ -25,6 +25,9 @@ def eye(s, x, y, r, color=EYE, ry=None):
     s.glow = np.maximum(s.glow, np.maximum(m, halo))
 
 
+EASES = {"smooth": "both", "linear": "linear", "hold": "hold"}
+
+
 class Doll:
     """A puppet being written."""
 
@@ -45,10 +48,10 @@ class Doll:
         return self
 
     def clip(self, name, time, loop=True, ease="flow", marks=None, **tracks):
-        self.out += ["[[clip]]", f'name = "{name}"', f"time = {time}", f"loop = {'true' if loop else 'false'}", f'ease = "{ease}"']
+        self.out += ["[[clip]]", f'name = "{name}"', f"seconds = {time}"] + ([] if loop else ["loop = false"]) + ([f'ease = "{EASES[ease]}"'] if ease in EASES else [])
         for what, bones in tracks.items():
             for b, rows in bones.items():
-                self.out.append(f"{what}.{b} = [" + ", ".join(f"{v:g}" for r in rows for v in r) + "]")
+                self.out.append(f"{what}.{b} = [" + ", ".join("[" + ", ".join(f"{v:g}" for v in r) + "]" for r in rows) + "]")
         for m, at in (marks or {}).items():
             self.out.append(f"marks.{m} = {at}")
         self.out.append("")

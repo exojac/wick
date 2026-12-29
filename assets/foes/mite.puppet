@@ -90,43 +90,41 @@ at = [-96, -54, 200, 146]
 
 [[clip]]
 name = "walk"
-time = 0.3
+seconds = 0.3
 loop = true
-ease = "flow"
-turn.head = [0, 4, 0.15, -4]
-turn.body = [0, 2, 0.15, -2]
-turn.leg0 = [0, -30, 0.15, 30]
-turn.leg1 = [0, 30, 0.15, -30]
-turn.leg2 = [0, -30, 0.15, 30]
-turn.leg3 = [0, 30, 0.15, -30]
-move.body = [0, 0, 0, 0.15, 0, 7]
+turn.head = [[0, 4], [0.15, -4]]
+turn.body = [[0, 2], [0.15, -2]]
+turn.leg0 = [[0, -30], [0.15, 30]]
+turn.leg1 = [[0, 30], [0.15, -30]]
+turn.leg2 = [[0, -30], [0.15, 30]]
+turn.leg3 = [[0, 30], [0.15, -30]]
+move.body = [[0, 0, 0], [0.15, 0, 7]]
 
 [[clip]]
 name = "windup"
-time = 0.42
+seconds = 0.42
 loop = false
-ease = "smooth"
-turn.body = [0, 0, 0.42, 16]
-turn.head = [0, 0, 0.42, 24]
-move.body = [0, 0, 0, 0.42, -22, 6]
+ease = "both"
+turn.body = [[0, 0], [0.42, 16]]
+turn.head = [[0, 0], [0.42, 24]]
+move.body = [[0, 0, 0], [0.42, -22, 6]]
 
 [[clip]]
 name = "rush"
-time = 0.16
+seconds = 0.16
 loop = true
-ease = "flow"
-turn.body = [0, -10, 0.08, -6]
-turn.head = [0, -8]
-turn.leg0 = [0, -30, 0.075, 30]
-turn.leg1 = [0, 30, 0.075, -30]
-turn.leg2 = [0, -30, 0.075, 30]
-turn.leg3 = [0, 30, 0.075, -30]
+turn.body = [[0, -10], [0.08, -6]]
+turn.head = [[0, -8]]
+turn.leg0 = [[0, -30], [0.075, 30]]
+turn.leg1 = [[0, 30], [0.075, -30]]
+turn.leg2 = [[0, -30], [0.075, 30]]
+turn.leg3 = [[0, 30], [0.075, -30]]
 
 [[clip]]
 name = "hurt"
-time = 0.24
+seconds = 0.24
 loop = false
-ease = "smooth"
-turn.body = [0, 22, 0.24, 0]
-turn.head = [0, 34, 0.24, 0]
-size.root = [0, 1.2, 0.78, 0.1, 0.92, 1.1, 0.24, 1, 1]
+ease = "both"
+turn.body = [[0, 22], [0.24, 0]]
+turn.head = [[0, 34], [0.24, 0]]
+size.root = [[0, 1.2, 0.78], [0.1, 0.92, 1.1], [0.24, 1, 1]]
