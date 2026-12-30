@@ -1,0 +1,7 @@
+# Written by exojac: what each ecosystem's own resolver pinned for jac.toml.
+# `exojac install --frozen` installs exactly this.
+version = 2
+
+[pypi]
+resolved = ["numpy==2.6.0", "pillow==13.0.0", "scipy==1.18.1"]
+inputs = "4c4fccdc445a6f575ea421cd9074bc9c4af0bf3970a99299baf090448bc0bc41"
