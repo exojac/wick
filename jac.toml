@@ -10,3 +10,14 @@ plugin = "dom"
 [spaces.page.document]
 title = "Wick"
 lang = "en"
+
+[spaces.desktop]
+files = ["world.scene", "assets"]
+
+[apps.wick_desktop]
+name = "Wick"
+identifier = "app.exojac.wick"
+category = "games"
+description = "A small candle carries its light down into a kingdom that put its own out"
+homepage = "https://github.com/exojac/wick"
+desktop = true
