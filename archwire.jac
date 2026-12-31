@@ -15,7 +15,7 @@ graph spaces {
 
     app Wick { serve page, web; }
 
-    app window { run desktop; }
+    app wick_desktop { run desktop; }
 }
 
 graph import {

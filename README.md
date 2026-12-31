@@ -24,9 +24,10 @@ You need [exojac](https://github.com/exojac/exojac/releases). Wick is checked wi
 ```sh
 git clone https://github.com/exojac/wick
 cd wick
-exojac dev Wick      # in a browser with WebGPU, built again at each edit
-exojac dev window    # in a window of its own
-exojac test          # the bot plays it to the end
+exojac dev Wick             # in a browser with WebGPU, built again at each edit
+exojac dev wick_desktop     # in a window of its own
+exojac build wick_desktop   # an installer for this system, in dist/
+exojac test                 # the bot plays it to the end
 ```
 
 | | Keyboard and mouse | Gamepad |
